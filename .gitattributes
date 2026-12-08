@@ -1,0 +1,15 @@
+# 文本统一使用 LF，避免 Windows/Linux 换行差异
+* text=auto eol=lf
+
+# 图片走 Git LFS（需要先执行 git lfs install）
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.gif filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+
+# 矢量与字体按文本处理
+*.svg text
+*.woff text
+*.woff2 text
