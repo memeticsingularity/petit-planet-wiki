@@ -57,7 +57,7 @@ Category 分类
       └─ Entry 条目
 ```
 
-- `total_count`：游戏内官方图鉴总数；
+- `total_count`：当前图鉴总条目数（目前为 BWIKI 收录数）；
 - `entry_count`：本站已经整理并录入的条目数；
 - `status=planned`：分类尚未开放详情；
 - `is_stub=true`：条目缺少部分游戏内资料，前端显示“待补”。

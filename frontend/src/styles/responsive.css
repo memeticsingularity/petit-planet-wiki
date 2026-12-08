@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    响应式：1100 / 980 / 880 / 720 / 560
    ========================================================================== */
 @media (max-width: 1180px) {
@@ -79,11 +79,6 @@
 
   .collection-hero__panel {
     max-width: 520px;
-  }
-
-  .category-hero {
-    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.65fr);
-    padding: 36px 38px;
   }
 
   .entry-detail__hero {
@@ -176,40 +171,6 @@
   .journal-note__number {
     display: block;
     margin-bottom: 7px;
-  }
-
-  .category-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-  }
-
-  .category-hero__panel {
-    display: grid;
-    grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.2fr);
-    gap: 10px;
-    align-items: stretch;
-  }
-
-  .category-hero__art {
-    height: 100%;
-    min-height: 170px;
-  }
-
-  .category-hero__stats {
-    margin-top: 0;
-    grid-template-columns: 1fr;
-  }
-
-  .category-hero__stats > div {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: 8px 12px;
-  }
-
-  .section-block__head {
-    grid-template-columns: minmax(0, 1fr) 165px;
-    gap: 24px;
   }
 
   .entry-grid {
@@ -352,10 +313,6 @@
 
   .hero__stats > div {
     padding: 0 18px;
-  }
-
-  .section-tabs {
-    top: 86px;
   }
 
   .search-dialog__footer {
@@ -608,113 +565,6 @@
   .collection-hero__panel {
     padding: 22px;
     border-radius: 23px;
-  }
-
-  .category-hero {
-    padding: 27px 22px;
-    border-radius: 27px;
-  }
-
-  .category-hero h1 {
-    font-size: clamp(3rem, 12vw, 4rem);
-  }
-
-  .category-hero__icon {
-    width: 46px;
-    height: 46px;
-  }
-
-  .category-hero__panel {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .category-hero__art {
-    min-height: 160px;
-    height: 180px;
-  }
-
-  .category-hero__stats {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .category-hero__stats > div {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 2px;
-  }
-
-  .section-tabs {
-    top: 82px;
-    margin-top: 18px;
-    padding: 8px;
-    border-radius: 18px;
-  }
-
-  .section-tabs__label {
-    display: none;
-  }
-
-  .section-tabs button {
-    min-height: 31px;
-    padding: 0 10px;
-    font-size: 10.5px;
-  }
-
-  .section-block {
-    padding: 38px 0 35px;
-  }
-
-  .section-block__head {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    margin-bottom: 23px;
-  }
-
-  .section-block__title {
-    gap: 11px;
-  }
-
-  .section-number {
-    font-size: 1.55rem;
-  }
-
-  .section-block__title h2 {
-    font-size: 1.8rem;
-  }
-
-  .section-block__coverage {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-top: 0;
-    text-align: left;
-  }
-
-  .section-block__coverage > div:first-child {
-    justify-content: flex-start;
-  }
-
-  .section-block__coverage .progress-track {
-    flex: 1;
-    margin-top: 0;
-  }
-
-  .section-block__coverage small {
-    display: none;
-  }
-
-  .group-block {
-    padding: 15px 13px 14px;
-    border-radius: 18px;
-  }
-
-  .group-block__head {
-    margin-bottom: 11px;
-  }
-
-  .group-block__title h3 {
-    font-size: 1.18rem;
   }
 
   .entry-grid {
@@ -1031,10 +881,6 @@
     min-height: 16px;
     padding: 0 5px;
     font-size: 8.5px;
-  }
-
-  .section-tabs__scroll {
-    width: 100%;
   }
 
   .entry-detail__actions {

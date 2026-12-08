@@ -30,12 +30,12 @@ GET /api/v1/search?q=%E7%95%AA%E8%8C%84&limit=20 HTTP/1.1
 Host: 127.0.0.1:8000
 ```
 
-`q` 的原始值为“番茄”。
+`q` 的原始值为“番茄”。示例仅展示前 3 条，实际 `total` 为 12。
 
 ```json
 {
   "query": "番茄",
-  "total": 3,
+  "total": 12,
   "items": [
     {
       "slug": "tomato",

@@ -33,7 +33,7 @@ Host: 127.0.0.1:8000
   "status": "ok",
   "version": "0.1.0",
   "database": "sqlite",
-  "entry_count": 35
+  "entry_count": 720
 }
 ```
 

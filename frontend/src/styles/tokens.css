@@ -54,8 +54,8 @@
   --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun",
     Georgia, serif;
 
-  --page-max: 1240px;
-  --page-gutter: 32px;
+  --page-max: 1480px;
+  --page-gutter: 36px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }

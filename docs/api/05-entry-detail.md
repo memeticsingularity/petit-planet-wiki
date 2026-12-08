@@ -29,7 +29,7 @@
 `Fact`：
 
 ```json
-{"label": "成熟周期", "value": "2 天"}
+{"label": "成熟周期", "value": "2 天成熟"}
 ```
 
 ## 示例
@@ -43,30 +43,31 @@ Host: 127.0.0.1:8000
 {
   "slug": "tomato",
   "name": "番茄",
-  "number": "002",
+  "number": null,
   "rarity": 1,
   "kind_label": null,
   "image": "/static/images/entries/tomato.png",
   "summary": "从番茄株上采摘下来的果实，很常见，看起来，生了“一堆”气。",
-  "tags": ["作物", "番茄", "可种植"],
+  "tags": ["作物", "番茄", "一般果实"],
   "is_new": false,
   "is_stub": false,
   "category": {"slug": "plants", "name": "植物", "icon": "sprout", "accent": "fern"},
   "section": {"slug": "crops", "name": "作物"},
-  "group": {"slug": "tomato", "name": "番茄"},
+  "group": {"slug": "zuo-wu-tu-jian", "name": "作物图鉴"},
   "description": "从番茄株上采摘下来的果实，很常见，看起来，生了“一堆”气。",
   "facts": [
-    {"label": "原产星系", "value": "全地区"},
-    {"label": "成熟周期", "value": "2 天"},
-    {"label": "收获茬数", "value": "3"},
-    {"label": "累计获取", "value": "25"},
-    {"label": "收藏积分", "value": "+10"}
+    {"label": "类别", "value": "作物"},
+    {"label": "成熟周期", "value": "2 天成熟"},
+    {"label": "获取方式", "value": "格连商店购买种子后种植；首次收获解锁对应配方"},
+    {"label": "变体数量", "value": "9 种（含各色果王）"},
+    {"label": "全部变体", "value": "瘦小番茄、番茄、奇异番茄、丰硕番茄、梦幻果王番茄……"}
   ],
+  "facets": {"类别": "作物", "获取方式": "格连商店购买种子后种植……", "成熟周期": "2 天成熟"},
   "source": {
-    "type": "game_screenshot",
-    "label": "游戏内「番茄」详情页",
+    "type": "biligame_wiki",
+    "label": "biligame 星布谷地 WIKI",
     "captured_at": "2026-12-09",
-    "note": "数值来自详情页；生长阶段与图鉴总数来自同批截图。"
+    "note": "条目数据来自 BWIKI 图鉴页；条件以 facets / facts 为准。"
   },
   "related": [
     {
@@ -76,7 +77,7 @@ Host: 127.0.0.1:8000
       "is_stub": true,
       "category": {"slug": "plants", "name": "植物", "icon": "sprout", "accent": "fern"},
       "section": {"slug": "crops", "name": "作物"},
-      "group": {"slug": "tomato", "name": "番茄"}
+      "group": {"slug": "zuo-wu-tu-jian", "name": "作物图鉴"}
     }
   ]
 }

@@ -9,6 +9,10 @@ if (-not (Test-Path $python)) {
     throw "未找到后端虚拟环境：$python`n请先按 README 创建 backend/.venv 并安装依赖。"
 }
 
+Write-Host "==> 种子数据校验" -ForegroundColor Green
+& $python (Join-Path $root "scripts\validate_seed.py")
+if ($LASTEXITCODE -ne 0) { throw "seed.json 校验失败" }
+
 Write-Host "==> 后端接口测试" -ForegroundColor Green
 Push-Location (Join-Path $root "backend")
 try {

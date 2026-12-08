@@ -12,7 +12,7 @@ from sqlalchemy import func, select
 
 from app.api import api_router
 from app.config import get_settings
-from app.database import Base, SessionLocal, engine
+from app.database import Base, SessionLocal, engine, ensure_columns
 from app.models import Category
 from app.seed import seed_if_empty
 
@@ -25,6 +25,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
     settings.static_dir.mkdir(parents=True, exist_ok=True)
     Base.metadata.create_all(bind=engine)
+    ensure_columns()
     if settings.seed_on_start:
         with SessionLocal() as db:
             if seed_if_empty(db):

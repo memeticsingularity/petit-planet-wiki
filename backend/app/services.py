@@ -65,6 +65,13 @@ def _category_ref(category: Category) -> CategoryRef:
     )
 
 
+def _facts(entry: Entry) -> list[dict[str, str]]:
+    return [
+        {"label": str(fact.get("label", "")), "value": str(fact.get("value", ""))}
+        for fact in (entry.facts or [])
+    ]
+
+
 def _entry_summary(entry: Entry) -> EntrySummary:
     section = entry.section
     category = section.category
@@ -76,6 +83,8 @@ def _entry_summary(entry: Entry) -> EntrySummary:
         kind_label=entry.kind_label,
         image=entry.image,
         summary=entry.summary,
+        facts=_facts(entry),
+        facets={str(key): str(value) for key, value in (entry.facets or {}).items()},
         tags=entry.tags or [],
         is_new=entry.is_new,
         is_stub=entry.is_stub,
@@ -255,8 +264,6 @@ def entry_detail(db: Session, category_slug: str, entry_slug: str) -> EntryDetai
     return EntryDetail(
         **_entry_summary(entry).model_dump(),
         description=entry.description,
-        facts=[{"label": str(fact.get("label", "")), "value": str(fact.get("value", ""))}
-               for fact in (entry.facts or [])],
         source=entry.source or {},
         related=[_entry_summary(item) for item in related],
     )

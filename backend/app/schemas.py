@@ -37,7 +37,7 @@ class GroupRef(BaseModel):
 class GroupSummary(BaseModel):
     slug: str
     name: str
-    total_count: int = Field(description="官方图鉴中的总条目数")
+    total_count: int = Field(description="当前图鉴总条目数；目前为 BWIKI 收录数，可能包含游戏内尚未解锁的条目")
     entry_count: int = Field(description="本站已收录条目数")
     meta: dict[str, Any] = Field(default_factory=dict, description="分组附加信息，如活动区域")
 
@@ -73,6 +73,8 @@ class EntrySummary(BaseModel):
     kind_label: str | None = Field(default=None, description="例如菜肴难度「简单」")
     image: str | None = None
     summary: str = ""
+    facts: list[Fact] = Field(default_factory=list, description="列表页也要展示的键值设定")
+    facets: dict[str, str] = Field(default_factory=dict, description="结构化筛选字段，如地区 / 出没地")
     tags: list[str] = Field(default_factory=list)
     is_new: bool = False
     is_stub: bool = Field(default=False, description="资料尚不完整，前端会显示「待补」")
@@ -83,7 +85,6 @@ class EntrySummary(BaseModel):
 
 class EntryDetail(EntrySummary):
     description: str = ""
-    facts: list[Fact] = Field(default_factory=list)
     source: dict[str, Any] = Field(default_factory=dict)
     related: list[EntrySummary] = Field(default_factory=list)
 

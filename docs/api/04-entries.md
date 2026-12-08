@@ -30,6 +30,13 @@
 | `limit` | int | 本次请求的每页数量 |
 | `offset` | int | 本次请求的偏移量 |
 
+`EntrySummary` 中与列表展示相关的两个字段：
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `facts` | Fact[] | 键值设定，列表页直接展示体长、收藏积分等 |
+| `facets` | object | 结构化筛选字段，固定键：生物为地区 / 出没地 / 活跃季节 / 出没时间 / 活跃天气；植物为原产星系 / 成熟周期 / 变种 |
+
 ## 示例
 
 按章节和稀有度筛选：
@@ -50,6 +57,18 @@ Host: 127.0.0.1:8000
       "kind_label": null,
       "image": "/static/images/entries/grass-carp.png",
       "summary": "在淡水水域悠游的常见鱼类，体色青灰，鳞片细密。",
+      "facts": [
+        {"label": "活跃季节", "value": "全年"},
+        {"label": "水域", "value": "淡水区域"},
+        {"label": "分布星系", "value": "全星系"}
+      ],
+      "facets": {
+        "地区": "待补",
+        "出没地": "待补",
+        "活跃季节": "全年",
+        "出没时间": "待补",
+        "活跃天气": "待补"
+      },
       "tags": ["鱼类", "淡水", "全年"],
       "is_new": false,
       "is_stub": true,
@@ -95,4 +114,5 @@ GET /api/v1/entries?category=plants&limit=10&offset=10
 
 - 只传 `section` 或 `group` 时，查询会自动关联章节表；
 - 不存在的分类 / 章节返回空列表和 `total=0`，不抛 404；
-- 关键词同时匹配 `name`、`summary`、`description`，使用 `LIKE`，对中文大小写无影响。
+- 关键词同时匹配 `name`、`summary`、`description`，使用 `LIKE`，对中文大小写无影响；
+- 列表接口不返回 `description` 与 `source`，需要完整字段请取条目详情。

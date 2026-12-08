@@ -63,6 +63,10 @@ export interface EntrySummary {
   kind_label: string | null;
   image: string | null;
   summary: string;
+  /** 列表页也会用到的键值设定（体长、收藏积分等）。 */
+  facts: Fact[];
+  /** 结构化筛选字段，例如生物的地区 / 出没地 / 活跃季节。 */
+  facets: Record<string, string>;
   tags: string[];
   is_new: boolean;
   is_stub: boolean;

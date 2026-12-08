@@ -107,6 +107,8 @@ class Entry(TimestampMixin, Base):
     summary: Mapped[str] = mapped_column(Text, default="")
     description: Mapped[str] = mapped_column(Text, default="")
     facts: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    # 结构化筛选字段，例如生物：{"地区": "全地区", "出没地": "草地", ...}
+    facets: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     tags: Mapped[list[str]] = mapped_column(JSON, default=list)
     source: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     is_new: Mapped[bool] = mapped_column(Boolean, default=False)

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Generator
 from pathlib import Path
 
-from sqlalchemy import create_engine, event, make_url
+from sqlalchemy import create_engine, event, inspect, make_url, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
@@ -52,3 +52,23 @@ def get_db() -> Generator[Session, None, None]:
         yield db
     finally:
         db.close()
+
+
+def ensure_columns() -> list[str]:
+    """为旧库补上新增的 JSON 列（SQLite 的轻量迁移）。
+
+    `create_all` 只建新表，不会给已存在的表加列；这里只处理本项目确实需要的
+    追加列，避免为了一个字段引入整套迁移框架。
+    """
+
+    added: list[str] = []
+    inspector = inspect(engine)
+    if not inspector.has_table("entries"):
+        return added
+
+    columns = {column["name"] for column in inspector.get_columns("entries")}
+    if "facets" not in columns:
+        with engine.begin() as connection:
+            connection.execute(text("ALTER TABLE entries ADD COLUMN facets JSON"))
+        added.append("entries.facets")
+    return added

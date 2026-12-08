@@ -8,7 +8,7 @@ def test_health(client: TestClient) -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["entry_count"] == 35
+    assert body["entry_count"] == 720
 
 
 def test_collection_overview(client: TestClient) -> None:
@@ -16,11 +16,11 @@ def test_collection_overview(client: TestClient) -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["meta"]["published_category_count"] == 3
-    assert body["meta"]["entry_count"] == 35
+    assert body["meta"]["entry_count"] == 720
     categories = {item["slug"]: item for item in body["categories"]}
-    assert categories["plants"]["entry_count"] == 13
-    assert categories["creatures"]["entry_count"] == 18
-    assert categories["dishes"]["entry_count"] == 4
+    assert categories["plants"]["entry_count"] == 215
+    assert categories["creatures"]["entry_count"] == 335
+    assert categories["dishes"]["entry_count"] == 170
     assert categories["furniture"]["status"] == "planned"
 
 
@@ -30,8 +30,8 @@ def test_category_detail(client: TestClient) -> None:
     body = response.json()
     assert body["category"]["name"] == "植物"
     assert len(body["sections"]) == 4
-    assert len(body["entries"]) == 13
-    assert body["sections"][0]["groups"][0]["slug"] == "tomato"
+    assert len(body["entries"]) == 215
+    assert body["sections"][0]["groups"][0]["slug"] == "zuo-wu-tu-jian"
 
 
 def test_entry_detail(client: TestClient) -> None:
@@ -41,9 +41,22 @@ def test_entry_detail(client: TestClient) -> None:
     assert body["name"] == "番茄"
     assert body["is_stub"] is False
     facts = {fact["label"]: fact["value"] for fact in body["facts"]}
-    assert facts["成熟周期"] == "2 天"
+    assert facts["成熟周期"] == "2 天成熟"
     assert body["related"]
-    assert body["source"]["type"] == "game_screenshot"
+    assert body["source"]["type"] == "biligame_wiki"
+
+
+def test_creature_conditions_are_filled(client: TestClient) -> None:
+    response = client.get("/api/v1/entries/creatures/grass-carp")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["number"] == "2"
+    assert body["facets"]["地区"] == "全地区"
+    assert body["facets"]["出没地"] == "河流"
+    assert body["facets"]["活跃季节"] == "全年"
+    facts = {fact["label"]: fact["value"] for fact in body["facts"]}
+    assert facts["记录尺寸"].startswith("36.00")
+    assert facts["最高售价"].startswith("18")
 
 
 def test_missing_entry_returns_404(client: TestClient) -> None:

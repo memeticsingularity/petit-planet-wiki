@@ -38,7 +38,7 @@ Host: 127.0.0.1:8000
   "site": "万象手账",
   "api_version": "0.1.0",
   "content_updated_at": "2026-12-09",
-  "entry_count": 35,
+  "entry_count": 720,
   "category_count": 6,
   "published_category_count": 3,
   "disclaimer": "非官方玩家资料站，游戏素材版权归原权利方所有。"

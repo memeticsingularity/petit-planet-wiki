@@ -4,7 +4,7 @@
 好查、可以长期维护的图鉴手账。
 
 项目采用前后端分离结构：React + TypeScript 前端，FastAPI + SQLite 后端。
-默认浅色纸感主题，首批开放「植物 / 生物 / 菜肴」三本分册，共收录 35 条图鉴条目。
+默认浅色纸感主题，首批开放「植物 / 生物 / 菜肴」三本分册，共收录 720 条图鉴条目。
 
 ![万象手账首页](docs/assets/preview-home.png)
 
@@ -12,14 +12,19 @@
 
 - [x] 项目骨架、Git LFS、忽略规则与开发文档
 - [x] 分类 → 章节 → 分组 → 条目的数据模型
-- [x] 35 条首批图鉴数据（植物 13 / 生物 18 / 菜肴 4）
+- [x] 720 条图鉴数据（植物 215 / 生物 335 / 菜肴 170，来自 BWIKI 全量导入）
 - [x] 只读 API、筛选、搜索、Swagger / ReDoc / OpenAPI
 - [x] 首页、万象收藏总览、分类页、条目详情、搜索页、关于页
-- [x] 条目图片裁剪与透明底处理，按来源标注“资料待补”
-- [x] 接口测试与本地截图验收
+- [x] 678 张条目图（初始截图 + BWIKI 图标），42 条缺图回退分类图标
+- [x] 分类页改版：左侧本册目录 + 筛选，卡片 / 条件表双视图
+- [x] 结构化筛选字段（生物五项出没条件、植物获取方式 / 成熟周期、菜肴难度 / 调味）
 - [ ] 家具 / 服饰 / 杂物分册
-- [ ] 后台编辑器与玩家收藏进度
-- [ ] 移动端细节打磨（当前优先桌面体验）
+- [ ] 部分隐藏菜谱的难度、效果与售价校对
+- [ ] 移动端适配（当前只做 PC Web）
+
+![植物分册 · 标本卡视图](docs/assets/preview-category-plants.png)
+
+![生物分册 · 条件表视图](docs/assets/preview-category-creatures.png)
 
 ![条目详情页](docs/assets/preview-entry.png)
 
@@ -98,7 +103,7 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 | `frontend/` | `pnpm typecheck` | TypeScript 类型检查 |
 | `frontend/` | `pnpm build` | 生产构建 |
 | `frontend/` | `pnpm preview` | 预览生产构建 |
-| 根目录 | `.\scripts\check.ps1` | 一键运行测试、类型检查与构建 |
+| 根目录 | `.\scripts\check.ps1` | 一键校验 seed、跑测试、类型检查与构建 |
 
 ## 目录结构
 
@@ -108,7 +113,7 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 │  ├─ app/
 │  │  ├─ api/                    # health / collections / entries / search / meta
 │  │  ├─ data/seed.json          # 图鉴内容源文件（单一事实源）
-│  │  ├─ static/images/entries/  # 35 张透明底条目图（Git LFS）
+│  │  ├─ static/images/entries/  # 678 张条目图（Git LFS）
 │  │  ├─ config.py               # 环境配置（PPW_ 前缀）
 │  │  ├─ database.py             # SQLAlchemy 引擎与会话
 │  │  ├─ models.py               # Category / Section / Group / Entry
@@ -116,15 +121,15 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 │  │  ├─ services.py             # 查询与 ORM → Schema 转换
 │  │  ├─ seed.py                 # 幂等导入 / 重置
 │  │  └─ main.py                 # FastAPI 应用入口
-│  ├─ tests/                     # 9 个接口测试
+│  ├─ tests/                     # 10 个接口测试
 │  └─ var/                       # SQLite 运行时数据（忽略提交）
 ├─ frontend/
 │  ├─ public/images/             # 首页主视觉（Git LFS）
 │  └─ src/
-│     ├─ components/             # 导航、搜索弹层、卡片、状态组件
+│     ├─ components/             # 导航、搜索弹层、标本卡、条件表、筛选与目录
 │     ├─ pages/                  # 首页 / 总览 / 分类 / 详情 / 搜索 / 关于
-│     ├─ lib/                    # API 客户端、类型、hooks
-│     └─ styles/                 # tokens / base / components / pages / responsive
+│     ├─ lib/                    # API 客户端、类型、hooks、图鉴视图配置
+│     └─ styles/                 # tokens / base / components / pages / catalog / responsive
 ├─ docs/
 │  ├─ api/                       # API 文档目录（一个接口一份文档）
 │  │  ├─ README.md               # 目录与通用约定
@@ -158,11 +163,29 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 - **运行时**：SQLite，启动时按 slug 幂等更新，不依赖外部数据库；
 - **接口**：只读 REST，路径版本为 `/api/v1`；
 - **图片**：后端 `/static` 提供，通过 Git LFS 管理；
-- **未知条目**：暂不入库，只在分类/分组上保留官方图鉴总数，避免伪造内容；
+- **结构化筛选**：条目带 `facets` 字段（生物的地区 / 出没地 / 活跃季节 / 出没时间 / 活跃天气，
+  植物的类别 / 获取方式 / 成熟周期，菜肴的难度 / 调味 / 厨具），分类页据此生成筛选器与表格列；
+- **数据来源**：以 BWIKI 图鉴页全量导入，保留最初 35 条游戏内截图校对数据；`total_count` 使用 BWIKI 当前收录数；
+- **未知条目**：BWIKI 尚未建页的条目不编造，条件缺失统一写「待补」；
 - **资料待补**：缺少游戏内数值的条目标记 `is_stub=true`，界面显示“待补”而不是猜测。
 
 详细字段见 [数据规范](docs/DATA.md)；接口按「一个接口一份文档」整理在
 [API 文档目录](docs/api/README.md)。
+
+## 分类页怎么读
+
+每个分册左侧固定「本册目录 + 筛选」，右侧是内容区，可在两种视图间切换：
+
+| 分册 | 默认视图 | 适合 |
+| --- | --- | --- |
+| 植物 | 标本卡 | 看外观、简介与成熟周期 |
+| 生物 | 条件表 | 横着比较出没地、季节、时间与天气 |
+| 菜肴 | 图鉴卡 | 按难度与类别翻找 |
+
+- 目录按章节 / 分组定位，滚动时高亮当前章节；
+- 筛选条件可叠加，命中数量实时更新，已选条件会显示成可单独移除的标签；
+- 条件表可点表头排序，未确认的字段统一显示「待补」；
+- 当前只做 PC Web 布局。
 
 ## 设计基调
 
@@ -171,8 +194,8 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 - 背景：奶油纸色 `#f8f4e9`，配低饱和绿色、蜂蜜黄与黏土橙；
 - 标题：衬线体增加“册页感”，正文使用系统无衬线字体保证中文可读性；
 - 图片：透明底条目图配径向遮罩，融入卡片而不是贴在白色方格上；
+- 分类页：册页编号 + 虚线圆环 + 细分割线，向“标本纸 / 田野手账”靠拢；
 - 动效：只保留进入与 hover 的轻微位移，尊重 `prefers-reduced-motion`；
-- 栅格：桌面四至五列，平板三列，手机两列（细节仍在打磨）；
 - 主题：只启用 light `color-scheme`，避免系统暗色模式反转游戏素材。
 
 ## 配置
@@ -204,8 +227,8 @@ API 分域部署，再通过上述变量指向完整地址。
 本站为非官方玩家资料站，与游戏开发 / 发行方无隶属关系。游戏内截图、名称与美术
 素材版权归原权利方所有，仅用于资料展示与交流。
 
-首批条目图经过裁剪与透明底处理，来源截图及处理方式见
-[docs/ASSETS.md](docs/ASSETS.md)。
+首批 35 张条目图来自游戏截图并做了去背处理；其余图标来自 BWIKI。
+来源、处理方式与版权说明见 [docs/ASSETS.md](docs/ASSETS.md)。
 
 ## Git 与 LFS
 

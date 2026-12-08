@@ -19,7 +19,7 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.database import Base, SessionLocal, engine
+from app.database import Base, SessionLocal, engine, ensure_columns
 from app.models import Category, Entry, Group, Section
 
 settings = get_settings()
@@ -117,6 +117,7 @@ def _upsert_entry(
             "summary",
             "description",
             "facts",
+            "facets",
             "tags",
             "source",
             "is_new",
@@ -185,6 +186,7 @@ def main() -> None:
     args = parser.parse_args()
 
     Base.metadata.create_all(bind=engine)
+    ensure_columns()
     with SessionLocal() as db:
         if args.reset:
             counts = reset_and_seed(db)

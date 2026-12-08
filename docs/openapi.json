@@ -605,6 +605,22 @@
             "title": "Summary",
             "default": ""
           },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/Fact"
+            },
+            "type": "array",
+            "title": "Facts",
+            "description": "列表页也要展示的键值设定"
+          },
+          "facets": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Facets",
+            "description": "结构化筛选字段，如地区 / 出没地"
+          },
           "tags": {
             "items": {
               "type": "string"
@@ -643,13 +659,6 @@
             "type": "string",
             "title": "Description",
             "default": ""
-          },
-          "facts": {
-            "items": {
-              "$ref": "#/components/schemas/Fact"
-            },
-            "type": "array",
-            "title": "Facts"
           },
           "source": {
             "additionalProperties": true,
@@ -761,6 +770,22 @@
             "title": "Summary",
             "default": ""
           },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/Fact"
+            },
+            "type": "array",
+            "title": "Facts",
+            "description": "列表页也要展示的键值设定"
+          },
+          "facets": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Facets",
+            "description": "结构化筛选字段，如地区 / 出没地"
+          },
           "tags": {
             "items": {
               "type": "string"
@@ -856,7 +881,7 @@
           "total_count": {
             "type": "integer",
             "title": "Total Count",
-            "description": "官方图鉴中的总条目数"
+            "description": "当前图鉴总条目数；目前为 BWIKI 收录数，可能包含游戏内尚未解锁的条目"
           },
           "entry_count": {
             "type": "integer",

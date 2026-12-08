@@ -41,8 +41,8 @@ Host: 127.0.0.1:8000
     "icon": "sprout",
     "accent": "fern",
     "cover_image": "/static/images/entries/ginkgo.png",
-    "total_count": 202,
-    "entry_count": 13,
+    "total_count": 215,
+    "entry_count": 215,
     "status": "published",
     "sections": []
   },
@@ -52,13 +52,13 @@ Host: 127.0.0.1:8000
       "name": "作物",
       "description": "田垄与温室里的日常收获，从一颗种子开始。",
       "total_count": 85,
-      "entry_count": 2,
+      "entry_count": 85,
       "groups": [
         {
-          "slug": "tomato",
-          "name": "番茄",
-          "total_count": 5,
-          "entry_count": 2,
+          "slug": "zuo-wu-tu-jian",
+          "name": "作物图鉴",
+          "total_count": 85,
+          "entry_count": 85,
           "meta": {}
         }
       ]
