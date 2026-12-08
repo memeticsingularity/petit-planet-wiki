@@ -627,6 +627,85 @@
   font-size: 11px;
 }
 
+/* ---------- 宽屏筛选条：放在条件表上方 ---------- */
+.catalog-filter-wrap {
+  margin-top: 26px;
+}
+
+.catalog-filter-wrap .catalog-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 20px;
+  padding: 18px 22px;
+  border-radius: 22px;
+  background:
+    linear-gradient(135deg, rgba(255, 253, 248, 0.7), rgba(250, 245, 233, 0.5));
+}
+
+.catalog-filter-wrap .catalog-filter__head {
+  grid-column: 1 / -1;
+}
+
+.catalog-filter-wrap .catalog-search {
+  width: min(360px, 100%);
+  margin: 12px 0 0;
+}
+
+.catalog-filter-wrap .filter-toggle {
+  width: auto;
+  min-width: 150px;
+  margin-top: 12px;
+}
+
+.catalog-filter-wrap .catalog-filter__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 36px;
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px dashed var(--line);
+}
+
+.catalog-filter-wrap .catalog-filter__group {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.catalog-filter-wrap .catalog-filter__label {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2px;
+  padding-top: 4px;
+}
+
+.catalog-filter-wrap .catalog-filter__options {
+  gap: 5px;
+}
+
+.catalog-filter-wrap .catalog-filter__foot {
+  grid-column: 1 / -1;
+  margin-top: 14px;
+}
+
+.catalog-filter-wrap .filter-chip {
+  min-height: 26px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+.catalog-filter-wrap .filter-chip--all {
+  border-style: dashed;
+}
+
+.catalog-filter-wrap .filter-chip--all.is-active {
+  border-style: solid;
+}
+
+
 /* ---------- 工具栏 ---------- */
 .catalog-toolbar {
   display: flex;
@@ -1163,8 +1242,10 @@
 
 .entry-table tbody td {
   padding: 8px;
+  overflow: hidden;
   border-bottom: 1px solid rgba(77, 74, 59, 0.08);
   color: var(--ink-soft);
+  text-overflow: ellipsis;
   vertical-align: middle;
   white-space: nowrap;
 }

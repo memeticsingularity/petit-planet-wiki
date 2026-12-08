@@ -450,6 +450,19 @@ export function CategoryPage() {
         </aside>
       </header>
 
+      <div className="catalog-filter-wrap">
+        <CatalogFilters
+          filters={config.filters}
+          entries={indexedEntries}
+          state={state}
+          resultCount={filtered.length}
+          onChange={(patch) => setState((current) => ({ ...current, ...patch }))}
+          onReset={resetFilters}
+          onPick={pickFilter}
+          countFor={countFor}
+        />
+      </div>
+
       <div className="catalog-layout">
         <aside className="catalog-rail">
           <CollectionToc
@@ -458,16 +471,6 @@ export function CategoryPage() {
             onJump={jumpTo}
             entryCount={data.entries.length}
             totalCount={category.total_count}
-          />
-          <CatalogFilters
-            filters={config.filters}
-            entries={indexedEntries}
-            state={state}
-            resultCount={filtered.length}
-            onChange={(patch) => setState((current) => ({ ...current, ...patch }))}
-            onReset={resetFilters}
-            onPick={pickFilter}
-            countFor={countFor}
           />
         </aside>
 

@@ -122,7 +122,11 @@ export function EntryTable({
                 const value = column.get(entry);
                 const pending = !value || value === EMPTY;
                 return (
-                  <td key={column.key} className={pending ? "is-pending" : undefined}>
+                  <td
+                    key={column.key}
+                    className={pending ? "is-pending" : undefined}
+                    title={value ?? undefined}
+                  >
                     {value ?? EMPTY}
                   </td>
                 );

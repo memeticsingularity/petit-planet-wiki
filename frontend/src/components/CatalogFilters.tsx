@@ -1,9 +1,12 @@
-import { useState } from "react";
 import { RotateCcw, Search } from "lucide-react";
 import type { CatalogState, FilterDef } from "../lib/catalog";
 import type { EntrySummary } from "../lib/types";
 
-const COLLAPSE_AT = 5;
+function selectedValue(filter: FilterDef, state: CatalogState): string {
+  if (filter.key === "section") return state.section === "all" ? "" : state.section;
+  if (filter.key === "rarity") return state.rarity === "all" ? "" : state.rarity;
+  return state.facets[filter.key] ?? "";
+}
 
 function OptionChips({
   filter,
@@ -18,25 +21,13 @@ function OptionChips({
   countFor: (filter: FilterDef, value: string) => number;
   onPick: (key: string, value: string) => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
-  const selected =
-    filter.key === "section"
-      ? state.section === "all"
-        ? ""
-        : state.section
-      : filter.key === "rarity"
-        ? state.rarity === "all"
-          ? ""
-          : state.rarity
-        : state.facets[filter.key] ?? "";
-
+  const selected = selectedValue(filter, state);
   const options = filter.options.filter((option) => {
     if (option.value === selected) return true;
     return entries.some((entry) => filter.get(entry) === option.value);
   });
 
   if (!options.length) return null;
-  const visible = expanded ? options : options.slice(0, COLLAPSE_AT);
 
   return (
     <div className="catalog-filter__group">
@@ -53,7 +44,16 @@ function OptionChips({
         ) : null}
       </div>
       <div className="catalog-filter__options">
-        {visible.map((option) => {
+        <button
+          type="button"
+          className={`filter-chip filter-chip--all${selected ? "" : " is-active"}`}
+          aria-pressed={!selected}
+          onClick={() => onPick(filter.key, "")}
+        >
+          全部
+          <span>{entries.length}</span>
+        </button>
+        {options.map((option) => {
           const active = selected === option.value;
           const count = countFor(filter, option.value);
           return (
@@ -71,15 +71,6 @@ function OptionChips({
             </button>
           );
         })}
-        {options.length > COLLAPSE_AT ? (
-          <button
-            type="button"
-            className="filter-more"
-            onClick={() => setExpanded((value) => !value)}
-          >
-            {expanded ? "收起" : `+${options.length - COLLAPSE_AT}`}
-          </button>
-        ) : null}
       </div>
     </div>
   );
@@ -104,11 +95,7 @@ export function CatalogFilters({
   onPick: (key: string, value: string) => void;
   countFor: (filter: FilterDef, value: string) => number;
 }) {
-  const active = filters.some((filter) => {
-    if (filter.key === "section") return state.section !== "all";
-    if (filter.key === "rarity") return state.rarity !== "all";
-    return Boolean(state.facets[filter.key]);
-  });
+  const active = filters.some((filter) => Boolean(selectedValue(filter, state)));
   const hasAny = active || state.completeOnly || state.query.trim();
 
   return (
