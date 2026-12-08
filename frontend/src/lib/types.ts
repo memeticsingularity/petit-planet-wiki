@@ -1,0 +1,121 @@
+/** 与 FastAPI 响应模型一一对应的前端类型。 */
+
+export type CategoryStatus = "published" | "planned";
+
+export interface Fact {
+  label: string;
+  value: string;
+}
+
+export interface CategoryRef {
+  slug: string;
+  name: string;
+  icon: string;
+  accent: string;
+}
+
+export interface SectionRef {
+  slug: string;
+  name: string;
+}
+
+export interface GroupRef {
+  slug: string;
+  name: string;
+}
+
+export interface GroupSummary {
+  slug: string;
+  name: string;
+  total_count: number;
+  entry_count: number;
+  meta: Record<string, string>;
+}
+
+export interface SectionSummary {
+  slug: string;
+  name: string;
+  description: string;
+  total_count: number;
+  entry_count: number;
+  groups: GroupSummary[];
+}
+
+export interface CategorySummary {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  icon: string;
+  accent: string;
+  cover_image: string | null;
+  total_count: number;
+  entry_count: number;
+  status: CategoryStatus;
+  sections: SectionSummary[];
+}
+
+export interface EntrySummary {
+  slug: string;
+  name: string;
+  number: string | null;
+  rarity: number;
+  kind_label: string | null;
+  image: string | null;
+  summary: string;
+  tags: string[];
+  is_new: boolean;
+  is_stub: boolean;
+  category: CategoryRef;
+  section: SectionRef;
+  group: GroupRef | null;
+}
+
+export interface EntryDetail extends EntrySummary {
+  description: string;
+  facts: Fact[];
+  source: Record<string, string>;
+  related: EntrySummary[];
+}
+
+export interface SiteMeta {
+  game: string;
+  site: string;
+  api_version: string;
+  content_updated_at: string;
+  entry_count: number;
+  category_count: number;
+  published_category_count: number;
+  disclaimer: string;
+}
+
+export interface CollectionOverview {
+  categories: CategorySummary[];
+  meta: SiteMeta;
+}
+
+export interface CategoryDetail {
+  category: CategorySummary;
+  sections: SectionSummary[];
+  entries: EntrySummary[];
+}
+
+export interface EntryList {
+  items: EntrySummary[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface SearchResponse {
+  query: string;
+  total: number;
+  items: EntrySummary[];
+}
+
+export interface HealthResponse {
+  status: "ok";
+  version: string;
+  database: string;
+  entry_count: number;
+}

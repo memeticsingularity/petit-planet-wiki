@@ -1,0 +1,93 @@
+/* ==========================================================================
+   设计令牌：奶油纸、低饱和绿、蜂蜜黄。
+   默认浅色，仅使用 light color-scheme，避免系统暗色模式反转游戏素材。
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  --paper: #f7f2e6;
+  --paper-deep: #efe7d6;
+  --paper-warm: #f4ecdb;
+  --surface: #fffdf8;
+  --surface-soft: #faf5e9;
+
+  --ink: #30342a;
+  --ink-soft: #4f5547;
+  --muted: #7f8275;
+  --faint: #a5a394;
+
+  --line: rgba(77, 74, 59, 0.14);
+  --line-strong: rgba(77, 74, 59, 0.24);
+
+  --fern: #7d9b58;
+  --fern-deep: #526d3a;
+  --fern-soft: #e6edd8;
+  --lagoon: #6d9995;
+  --lagoon-deep: #466f6b;
+  --lagoon-soft: #e1ece8;
+  --apricot: #d6965f;
+  --apricot-deep: #a96236;
+  --apricot-soft: #f5e6d4;
+  --clay: #b88669;
+  --clay-deep: #8c5e46;
+  --clay-soft: #f0e2d6;
+  --berry: #c48683;
+  --berry-deep: #985e5c;
+  --berry-soft: #f3e2df;
+  --moss: #8f9a68;
+  --moss-deep: #687345;
+  --moss-soft: #e9ecd7;
+  --honey: #dfb254;
+  --honey-soft: #f7eac6;
+
+  --shadow-sm: 0 2px 8px rgba(61, 48, 28, 0.05);
+  --shadow-md: 0 18px 45px -30px rgba(56, 45, 28, 0.3);
+  --shadow-lg: 0 32px 80px -45px rgba(45, 37, 22, 0.36);
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+  --radius-xl: 40px;
+
+  --font-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei UI",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun",
+    Georgia, serif;
+
+  --page-max: 1240px;
+  --page-gutter: 32px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 分类强调色。组件通过 class="accent-fern" 继承这三个变量。 */
+.accent-fern {
+  --accent: var(--fern);
+  --accent-deep: var(--fern-deep);
+  --accent-soft: var(--fern-soft);
+}
+.accent-lagoon {
+  --accent: var(--lagoon);
+  --accent-deep: var(--lagoon-deep);
+  --accent-soft: var(--lagoon-soft);
+}
+.accent-apricot {
+  --accent: var(--apricot);
+  --accent-deep: var(--apricot-deep);
+  --accent-soft: var(--apricot-soft);
+}
+.accent-clay {
+  --accent: var(--clay);
+  --accent-deep: var(--clay-deep);
+  --accent-soft: var(--clay-soft);
+}
+.accent-berry {
+  --accent: var(--berry);
+  --accent-deep: var(--berry-deep);
+  --accent-soft: var(--berry-soft);
+}
+.accent-moss {
+  --accent: var(--moss);
+  --accent-deep: var(--moss-deep);
+  --accent-soft: var(--moss-soft);
+}
