@@ -1,0 +1,1009 @@
+{
+  "meta": {
+    "game": "星布谷地",
+    "content_version": "0.1.0",
+    "updated_at": "2026-12-09",
+    "note": "首批内容来自玩家提供的游戏内图鉴截图。未公开或有歧义的数值不做补全，标记为资料待补。"
+  },
+  "categories": [
+    {
+      "slug": "plants",
+      "name": "植物",
+      "tagline": "把四季的绿意，夹进手账里。",
+      "description": "从作物到花木，再到路边随手采下的一束野草。这里记录星布谷地里所有会生长的东西。",
+      "icon": "sprout",
+      "accent": "fern",
+      "cover_image": "/static/images/entries/ginkgo.png",
+      "total_count": 202,
+      "status": "published",
+      "sort_order": 1,
+      "sections": [
+        {
+          "slug": "crops",
+          "name": "作物",
+          "description": "田垄与温室里的日常收获，从一颗种子开始。",
+          "total_count": 85,
+          "sort_order": 1,
+          "groups": [
+            {
+              "slug": "tomato",
+              "name": "番茄",
+              "total_count": 5,
+              "meta": {},
+              "sort_order": 1
+            }
+          ],
+          "entries": [
+            {
+              "slug": "tomato",
+              "name": "番茄",
+              "number": "002",
+              "rarity": 1,
+              "group": "tomato",
+              "image": "/static/images/entries/tomato.png",
+              "summary": "从番茄株上采摘下来的果实，很常见，看起来，生了“一堆”气。",
+              "description": "从番茄株上采摘下来的果实，很常见，看起来，生了“一堆”气。",
+              "facts": [
+                {"label": "原产星系", "value": "全地区"},
+                {"label": "成熟周期", "value": "2 天"},
+                {"label": "收获茬数", "value": "3"},
+                {"label": "累计获取", "value": "25"},
+                {"label": "收藏积分", "value": "+10"}
+              ],
+              "tags": ["作物", "番茄", "可种植"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「番茄」详情页",
+                "captured_at": "2026-12-09",
+                "note": "数值来自详情页；生长阶段与图鉴总数来自同批截图。"
+              },
+              "is_new": false,
+              "is_stub": false,
+              "sort_order": 1
+            },
+            {
+              "slug": "plump-tomato",
+              "name": "丰硕番茄",
+              "rarity": 1,
+              "group": "tomato",
+              "image": "/static/images/entries/plump-tomato.png",
+              "summary": "番茄的丰硕变种，果形更饱满，色泽也更浓。",
+              "description": "番茄的丰硕变种。图鉴中已解锁外观，具体的成熟周期与收获数据仍需在游戏内继续校对。",
+              "facts": [],
+              "tags": ["作物", "番茄", "变种"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 作物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "条目名称与外观来自截图，设定字段待补。"
+              },
+              "is_new": true,
+              "is_stub": true,
+              "sort_order": 2
+            }
+          ]
+        },
+        {
+          "slug": "flowers",
+          "name": "花",
+          "description": "用来装点庭院、房间和节日的小小颜色。",
+          "total_count": 93,
+          "sort_order": 2,
+          "groups": [
+            {
+              "slug": "lily",
+              "name": "百合",
+              "total_count": 6,
+              "meta": {},
+              "sort_order": 1
+            },
+            {
+              "slug": "king-protea",
+              "name": "帝王花",
+              "total_count": 6,
+              "meta": {},
+              "sort_order": 2
+            }
+          ],
+          "entries": [
+            {
+              "slug": "white-lily",
+              "name": "白百合",
+              "rarity": 1,
+              "group": "lily",
+              "image": "/static/images/entries/white-lily.png",
+              "summary": "百合属的白色花型，花瓣舒展，气质清润。",
+              "description": "百合属的白色花型。图鉴中已解锁外观，栽培与产出信息待补充。",
+              "facts": [],
+              "tags": ["花", "百合"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 花」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 1
+            },
+            {
+              "slug": "purple-king-protea",
+              "name": "紫帝王花",
+              "rarity": 1,
+              "group": "king-protea",
+              "image": "/static/images/entries/purple-king-protea.png",
+              "summary": "帝王花的紫色变种，花瓣层层展开，像一顶小皇冠。",
+              "description": "帝王花的紫色变种。花型与外观已确认，更多栽培资料待补。",
+              "facts": [],
+              "tags": ["花", "帝王花", "紫色"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 花」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 2
+            },
+            {
+              "slug": "white-king-protea",
+              "name": "白帝王花",
+              "rarity": 1,
+              "group": "king-protea",
+              "image": "/static/images/entries/white-king-protea.png",
+              "summary": "帝王花的白色变种，花心浅绿，瓣缘微微卷曲。",
+              "description": "帝王花的白色变种。图鉴中已解锁外观，详细设定待补。",
+              "facts": [],
+              "tags": ["花", "帝王花", "白色"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 花」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 3
+            },
+            {
+              "slug": "red-king-protea",
+              "name": "红帝王花",
+              "rarity": 1,
+              "group": "king-protea",
+              "image": "/static/images/entries/red-king-protea.png",
+              "summary": "帝王花的红色变种，花色浓烈，是花圃里很醒目的存在。",
+              "description": "帝王花的红色变种。图鉴中已解锁外观，详细设定待补。",
+              "facts": [],
+              "tags": ["花", "帝王花", "红色"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 花」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 4
+            }
+          ]
+        },
+        {
+          "slug": "environment",
+          "name": "环境植物",
+          "description": "长在野外、街角与林间的树木和灌木。",
+          "total_count": 20,
+          "sort_order": 3,
+          "groups": [
+            {
+              "slug": "wild-plants",
+              "name": "野外植物",
+              "total_count": 20,
+              "meta": {},
+              "sort_order": 1
+            }
+          ],
+          "entries": [
+            {
+              "slug": "ginkgo",
+              "name": "银杏树",
+              "rarity": 1,
+              "group": "wild-plants",
+              "image": "/static/images/entries/ginkgo.png",
+              "summary": "树冠像一把金色的小伞，扇形叶片是它最醒目的标志。",
+              "description": "环境植物图鉴中的银杏树。外观已确认，生长条件与采集产出待补。",
+              "facts": [],
+              "tags": ["树", "环境植物", "金色"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 环境植物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 1
+            },
+            {
+              "slug": "apple-tree",
+              "name": "苹果树",
+              "rarity": 1,
+              "group": "wild-plants",
+              "image": "/static/images/entries/apple-tree.png",
+              "summary": "结着红苹果的常见果树，枝叶间藏着圆润的果实。",
+              "description": "环境植物图鉴中的苹果树。外观已确认，更多资料待补。",
+              "facts": [],
+              "tags": ["树", "环境植物", "果树"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 环境植物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 2
+            },
+            {
+              "slug": "shrub",
+              "name": "灌木丛",
+              "rarity": 1,
+              "group": "wild-plants",
+              "image": "/static/images/entries/shrub.png",
+              "summary": "低矮而茂密的灌木，是许多小动物喜欢停留的地方。",
+              "description": "环境植物图鉴中的灌木丛。外观已确认，采集与生态信息待补。",
+              "facts": [],
+              "tags": ["灌木", "环境植物"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 环境植物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 3
+            },
+            {
+              "slug": "tafa-flower-tree",
+              "name": "塔法花树",
+              "rarity": 1,
+              "group": "wild-plants",
+              "image": "/static/images/entries/tafa-flower-tree.png",
+              "summary": "开满黄色花朵的树，花团像一层柔软的云。",
+              "description": "环境植物图鉴中的塔法花树。名称与外观已确认，详细设定待补。",
+              "facts": [],
+              "tags": ["树", "环境植物", "花树"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 环境植物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 4
+            },
+            {
+              "slug": "baobab",
+              "name": "猴面包树",
+              "rarity": 1,
+              "group": "wild-plants",
+              "image": "/static/images/entries/baobab.png",
+              "summary": "树干粗壮的猴面包树，树冠舒展，像原野上的守望者。",
+              "description": "环境植物图鉴中的猴面包树。名称与外观已确认，详细设定待补。",
+              "facts": [],
+              "tags": ["树", "环境植物"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 环境植物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 5
+            }
+          ]
+        },
+        {
+          "slug": "materials",
+          "name": "采摘材料",
+          "description": "从路边与林下采到的基础材料，是许多配方的起点。",
+          "total_count": 4,
+          "sort_order": 4,
+          "groups": [
+            {
+              "slug": "common-forage",
+              "name": "常见采摘",
+              "total_count": 4,
+              "meta": {},
+              "sort_order": 1
+            }
+          ],
+          "entries": [
+            {
+              "slug": "weeds",
+              "name": "杂草",
+              "rarity": 1,
+              "group": "common-forage",
+              "image": "/static/images/entries/weeds.png",
+              "summary": "一束常见的野草，叶缘细长，是基础的手工材料。",
+              "description": "采摘材料图鉴中的杂草。外观已确认，刷新位置与用途待补。",
+              "facts": [],
+              "tags": ["材料", "采摘", "草"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 采摘材料」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 1
+            },
+            {
+              "slug": "oyster-mushroom",
+              "name": "平菇",
+              "rarity": 1,
+              "group": "common-forage",
+              "image": "/static/images/entries/oyster-mushroom.png",
+              "summary": "伞盖厚实的平菇，喜欢潮湿背阴的地方。",
+              "description": "采摘材料图鉴中的平菇。名称与外观已确认，刷新条件与用途待补。",
+              "facts": [],
+              "tags": ["材料", "采摘", "菌菇"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「植物 / 采摘材料」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "creatures",
+      "name": "生物",
+      "tagline": "水边、草叶与潮汐之间的小邻居。",
+      "description": "水里的鱼、草地上的虫、潮间带的小住客。慢慢靠近，它们就会成为手账里的一页。",
+      "icon": "bug",
+      "accent": "lagoon",
+      "cover_image": "/static/images/entries/sunfish.png",
+      "total_count": 269,
+      "status": "published",
+      "sort_order": 2,
+      "sections": [
+        {
+          "slug": "aquatic",
+          "name": "水生生物",
+          "description": "淡水与近海里的鱼类，按水域与季节记录。",
+          "total_count": 115,
+          "sort_order": 1,
+          "groups": [
+            {
+              "slug": "fish-four-seasons",
+              "name": "鱼荡四季",
+              "total_count": 20,
+              "meta": {"活跃季节": "全年", "分布星系": "全星系", "水域": "淡水区域"},
+              "sort_order": 1
+            }
+          ],
+          "entries": [
+            {
+              "slug": "grass-carp",
+              "name": "草鱼",
+              "rarity": 2,
+              "group": "fish-four-seasons",
+              "image": "/static/images/entries/grass-carp.png",
+              "summary": "在淡水水域悠游的常见鱼类，体色青灰，鳞片细密。",
+              "description": "鱼荡四季图鉴中的草鱼。稀有度与水域信息来自截图，具体垂钓条件待补。",
+              "facts": [
+                {"label": "水域", "value": "淡水区域"},
+                {"label": "活跃季节", "value": "全年"},
+                {"label": "分布星系", "value": "全星系"}
+              ],
+              "tags": ["鱼类", "淡水", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 水生生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、稀有度与筛选条件来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 1
+            },
+            {
+              "slug": "mosquitofish",
+              "name": "食蚊鱼",
+              "rarity": 3,
+              "group": "fish-four-seasons",
+              "image": "/static/images/entries/mosquitofish.png",
+              "summary": "体型小巧的淡水鱼，行动轻快，常在水草边出没。",
+              "description": "鱼荡四季图鉴中的食蚊鱼。名称、外观与稀有度已确认，垂钓细节待补。",
+              "facts": [
+                {"label": "水域", "value": "淡水区域"},
+                {"label": "活跃季节", "value": "全年"},
+                {"label": "分布星系", "value": "全星系"}
+              ],
+              "tags": ["鱼类", "淡水", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 水生生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、稀有度与筛选条件来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 2
+            },
+            {
+              "slug": "sunfish",
+              "name": "太阳鱼",
+              "rarity": 2,
+              "group": "fish-four-seasons",
+              "image": "/static/images/entries/sunfish.png",
+              "summary": "色彩斑斓的淡水鱼，侧扁的身体上分布着蓝绿色斑点。",
+              "description": "鱼荡四季图鉴中的太阳鱼。外观与稀有度已确认，具体出没条件待补。",
+              "facts": [
+                {"label": "水域", "value": "淡水区域"},
+                {"label": "活跃季节", "value": "全年"},
+                {"label": "分布星系", "value": "全星系"}
+              ],
+              "tags": ["鱼类", "淡水", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 水生生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、稀有度与筛选条件来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 3
+            },
+            {
+              "slug": "medaka",
+              "name": "青鳉",
+              "rarity": 1,
+              "group": "fish-four-seasons",
+              "image": "/static/images/entries/medaka.png",
+              "summary": "身形娇小的青鳉，尾鳍透明，常成群游动。",
+              "description": "鱼荡四季图鉴中的青鳉。名称与外观已确认，垂钓细节待补。",
+              "facts": [
+                {"label": "水域", "value": "淡水区域"},
+                {"label": "活跃季节", "value": "全年"},
+                {"label": "分布星系", "value": "全星系"}
+              ],
+              "tags": ["鱼类", "淡水", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 水生生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、稀有度与筛选条件来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 4
+            },
+            {
+              "slug": "shadow-bass",
+              "name": "阴影钝鲈",
+              "rarity": 1,
+              "group": "fish-four-seasons",
+              "image": "/static/images/entries/shadow-bass.png",
+              "summary": "体色偏浅、带有暗纹的钝鲈，喜欢藏在水草与阴影里。",
+              "description": "鱼荡四季图鉴中的阴影钝鲈。名称与外观已确认，具体垂钓条件待补。",
+              "facts": [
+                {"label": "水域", "value": "淡水区域"},
+                {"label": "活跃季节", "value": "全年"},
+                {"label": "分布星系", "value": "全星系"}
+              ],
+              "tags": ["鱼类", "淡水", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 水生生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、稀有度与筛选条件来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 5
+            },
+            {
+              "slug": "golden-trout",
+              "name": "金鳟",
+              "rarity": 1,
+              "group": "fish-four-seasons",
+              "image": "/static/images/entries/golden-trout.png",
+              "summary": "通体金橙的鳟鱼，在水中像一束游动的光。",
+              "description": "鱼荡四季图鉴中的金鳟。名称与外观已确认，具体垂钓条件待补。",
+              "facts": [
+                {"label": "水域", "value": "淡水区域"},
+                {"label": "活跃季节", "value": "全年"},
+                {"label": "分布星系", "value": "全星系"}
+              ],
+              "tags": ["鱼类", "淡水", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 水生生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、稀有度与筛选条件来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 6
+            },
+            {
+              "slug": "tilapia",
+              "name": "罗非鱼",
+              "rarity": 3,
+              "group": "fish-four-seasons",
+              "image": "/static/images/entries/tilapia.png",
+              "summary": "鳞片纹路清晰的罗非鱼，适应力强，在淡水里很常见。",
+              "description": "鱼荡四季图鉴中的罗非鱼。外观与稀有度已确认，具体垂钓条件待补。",
+              "facts": [
+                {"label": "水域", "value": "淡水区域"},
+                {"label": "活跃季节", "value": "全年"},
+                {"label": "分布星系", "value": "全星系"}
+              ],
+              "tags": ["鱼类", "淡水", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 水生生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、稀有度与筛选条件来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 7
+            }
+          ]
+        },
+        {
+          "slug": "terrestrial",
+          "name": "陆地生物",
+          "description": "草地、林间与空中的昆虫邻居，按出没位置记录。",
+          "total_count": 84,
+          "sort_order": 2,
+          "groups": [
+            {
+              "slug": "insects-ground",
+              "name": "四季虫歌·地面",
+              "total_count": 9,
+              "meta": {"活跃季节": "全年", "分布星系": "全星系", "位置": "低位置"},
+              "sort_order": 1
+            },
+            {
+              "slug": "insects-eye-level",
+              "name": "四季虫歌·视平",
+              "total_count": 8,
+              "meta": {"活跃季节": "全年", "分布星系": "全星系", "位置": "视平位置"},
+              "sort_order": 2
+            }
+          ],
+          "entries": [
+            {
+              "slug": "ground-beetle",
+              "name": "步甲虫",
+              "number": "002",
+              "rarity": 3,
+              "group": "insects-ground",
+              "image": "/static/images/entries/ground-beetle.png",
+              "summary": "它拥有能够反杀青蛙的力量。",
+              "description": "它拥有能够反杀青蛙的力量。",
+              "facts": [
+                {"label": "体长", "value": "2.00 - 3.40cm"},
+                {"label": "收藏积分", "value": "+23"},
+                {"label": "地区", "value": "全地区"},
+                {"label": "出没地", "value": "草地"},
+                {"label": "活跃季节", "value": "全年"},
+                {"label": "出没时间", "value": "全天"},
+                {"label": "活跃天气", "value": "任意天气"}
+              ],
+              "tags": ["昆虫", "草地", "全年", "全天"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「步甲虫」详情页",
+                "captured_at": "2026-12-09",
+                "note": "基础信息、出没条件与描述均来自详情页。"
+              },
+              "is_new": false,
+              "is_stub": false,
+              "sort_order": 1
+            },
+            {
+              "slug": "honey-pot-ant",
+              "name": "蜜罐蚁",
+              "rarity": 1,
+              "group": "insects-ground",
+              "image": "/static/images/entries/honey-pot-ant.png",
+              "summary": "腹部鼓鼓的蜜罐蚁，把花蜜储存在身体里。",
+              "description": "四季虫歌·地面图鉴中的蜜罐蚁。名称与外观已确认，出没细节待补。",
+              "facts": [],
+              "tags": ["昆虫", "地面", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 陆地生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 2
+            },
+            {
+              "slug": "harvester-ant",
+              "name": "收获蚁",
+              "rarity": 1,
+              "group": "insects-ground",
+              "image": "/static/images/entries/harvester-ant.png",
+              "summary": "忙着搬运种子的收获蚁，是草地上的小小收藏家。",
+              "description": "四季虫歌·地面图鉴中的收获蚁。名称与外观已确认，出没细节待补。",
+              "facts": [],
+              "tags": ["昆虫", "地面", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 陆地生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 3
+            },
+            {
+              "slug": "bombardier-beetle",
+              "name": "气步甲",
+              "rarity": 1,
+              "group": "insects-ground",
+              "image": "/static/images/entries/bombardier-beetle.png",
+              "summary": "受惊时会喷出热雾的气步甲，蓝紫色鞘翅很醒目。",
+              "description": "四季虫歌·地面图鉴中的气步甲。名称与外观已确认，出没细节待补。",
+              "facts": [],
+              "tags": ["昆虫", "地面", "甲虫"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 陆地生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 4
+            },
+            {
+              "slug": "anise-swallowtail",
+              "name": "茴香凤蝶",
+              "rarity": 3,
+              "group": "insects-ground",
+              "image": "/static/images/entries/anise-swallowtail.png",
+              "summary": "翅面有黑褐与乳白斑纹的凤蝶，喜欢在花间停留。",
+              "description": "四季虫歌·地面图鉴中的茴香凤蝶。名称、外观与稀有度已确认，出没细节待补。",
+              "facts": [],
+              "tags": ["昆虫", "蝴蝶", "地面"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 陆地生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、外观与稀有度来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 5
+            }
+          ]
+        },
+        {
+          "slug": "coastal",
+          "name": "海岸生物",
+          "description": "潮间带、礁石与浅海里的小住客。",
+          "total_count": 70,
+          "sort_order": 3,
+          "groups": [
+            {
+              "slug": "tide-four-seasons",
+              "name": "潮涌四季",
+              "total_count": 22,
+              "meta": {"活跃季节": "全年", "分布星系": "全星系"},
+              "sort_order": 1
+            }
+          ],
+          "entries": [
+            {
+              "slug": "lobster",
+              "name": "螯龙虾",
+              "rarity": 1,
+              "group": "tide-four-seasons",
+              "image": "/static/images/entries/lobster.png",
+              "summary": "挥舞着长触须的螯龙虾，栖息在潮间带的岩缝里。",
+              "description": "潮涌四季图鉴中的螯龙虾。名称与外观已确认，具体捕捉条件待补。",
+              "facts": [],
+              "tags": ["海岸", "甲壳类", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 海岸生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、外观与「新」标记来自截图。"
+              },
+              "is_new": true,
+              "is_stub": true,
+              "sort_order": 1
+            },
+            {
+              "slug": "hermit-crab",
+              "name": "寄居蟹",
+              "rarity": 2,
+              "group": "tide-four-seasons",
+              "image": "/static/images/entries/hermit-crab.png",
+              "summary": "背着螺壳四处搬家的寄居蟹，两只橘色螯足很显眼。",
+              "description": "潮涌四季图鉴中的寄居蟹。名称、外观与稀有度已确认，捕捉条件待补。",
+              "facts": [],
+              "tags": ["海岸", "甲壳类", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 海岸生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、外观与稀有度来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 2
+            },
+            {
+              "slug": "tiger-prawn",
+              "name": "虎纹对虾",
+              "rarity": 1,
+              "group": "tide-four-seasons",
+              "image": "/static/images/entries/tiger-prawn.png",
+              "summary": "身体细长、带有虎纹的对虾，退潮时能在浅水里遇见。",
+              "description": "潮涌四季图鉴中的虎纹对虾。名称与外观已确认，捕捉条件待补。",
+              "facts": [],
+              "tags": ["海岸", "甲壳类", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 海岸生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称与外观来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 3
+            },
+            {
+              "slug": "sea-urchin",
+              "name": "海胆",
+              "rarity": 2,
+              "group": "tide-four-seasons",
+              "image": "/static/images/entries/sea-urchin.png",
+              "summary": "浑身长满深紫色棘刺的海胆，静静伏在礁石上。",
+              "description": "潮涌四季图鉴中的海胆。名称、外观与稀有度已确认，捕捉条件待补。",
+              "facts": [],
+              "tags": ["海岸", "棘皮动物", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 海岸生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、外观与稀有度来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 4
+            },
+            {
+              "slug": "red-egg-crab",
+              "name": "正直爱洁蟹",
+              "rarity": 1,
+              "group": "tide-four-seasons",
+              "image": "/static/images/entries/red-egg-crab.png",
+              "summary": "背甲鲜红、布满白色斑点的爱洁蟹，是潮间带的醒目住客。",
+              "description": "潮涌四季图鉴中的正直爱洁蟹。名称与外观已确认，具体捕捉条件待补。",
+              "facts": [],
+              "tags": ["海岸", "蟹类", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 海岸生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、外观与「新」标记来自截图。"
+              },
+              "is_new": true,
+              "is_stub": true,
+              "sort_order": 5
+            },
+            {
+              "slug": "pearl-shell",
+              "name": "珠贝",
+              "rarity": 2,
+              "group": "tide-four-seasons",
+              "image": "/static/images/entries/pearl-shell.png",
+              "summary": "壳面布满深色纹路的珠贝，合拢时像一块温润的石头。",
+              "description": "潮涌四季图鉴中的珠贝。名称、外观与稀有度已确认，捕捉条件待补。",
+              "facts": [],
+              "tags": ["海岸", "贝类", "全年"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「生物 / 海岸生物」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、外观与稀有度来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dishes",
+      "name": "菜肴",
+      "tagline": "把星布谷地的味道，一页页记下来。",
+      "description": "从一口炒锅开始。记录每一道菜的做法线索、难度与图鉴编号，也记下它出现的那一餐。",
+      "icon": "bowl",
+      "accent": "apricot",
+      "cover_image": "/static/images/entries/stir-fried-vegetables.png",
+      "total_count": 157,
+      "status": "published",
+      "sort_order": 3,
+      "sections": [
+        {
+          "slug": "stir-fry",
+          "name": "炒菜",
+          "description": "一口锅，一点油，把食材变成热腾腾的一餐。",
+          "total_count": 9,
+          "sort_order": 1,
+          "groups": [
+            {
+              "slug": "home-stir-fry",
+              "name": "家常炒菜",
+              "total_count": 9,
+              "meta": {},
+              "sort_order": 1
+            }
+          ],
+          "entries": [
+            {
+              "slug": "stir-fried-vegetables",
+              "name": "炒鲜蔬",
+              "rarity": 1,
+              "kind_label": "简单",
+              "group": "home-stir-fry",
+              "image": "/static/images/entries/stir-fried-vegetables.png",
+              "summary": "把当季鲜蔬快速翻炒，保留清脆口感的一道家常菜。",
+              "description": "炒菜图鉴中的炒鲜蔬。图鉴标记为「简单」，具体配方与售价待补。",
+              "facts": [
+                {"label": "难度", "value": "简单"},
+                {"label": "类别", "value": "炒菜"}
+              ],
+              "tags": ["菜肴", "炒菜", "简单", "素食"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「菜肴 / 炒菜」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、外观与难度标记来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 1
+            },
+            {
+              "slug": "stir-fried-crab",
+              "name": "炒蟹贝",
+              "rarity": 1,
+              "kind_label": "简单",
+              "group": "home-stir-fry",
+              "image": "/static/images/entries/stir-fried-crab.png",
+              "summary": "蟹壳与蟹肉一同下锅快炒，鲜香浓郁。",
+              "description": "炒菜图鉴中的炒蟹贝。图鉴标记为「简单」，具体配方与售价待补。",
+              "facts": [
+                {"label": "难度", "value": "简单"},
+                {"label": "类别", "value": "炒菜"}
+              ],
+              "tags": ["菜肴", "炒菜", "简单", "海鲜"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「菜肴 / 炒菜」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、外观与难度标记来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 2
+            },
+            {
+              "slug": "tomato-fish-soup",
+              "name": "汤汁番茄鱼",
+              "rarity": 1,
+              "kind_label": "简单",
+              "group": "home-stir-fry",
+              "image": "/static/images/entries/tomato-fish-soup.png",
+              "summary": "番茄的酸甜和鱼肉的鲜嫩一起煮进汤里，颜色明亮。",
+              "description": "炒菜图鉴中的汤汁番茄鱼。图鉴标记为「简单」，具体配方与售价待补。",
+              "facts": [
+                {"label": "难度", "value": "简单"},
+                {"label": "类别", "value": "炒菜"}
+              ],
+              "tags": ["菜肴", "炒菜", "简单", "番茄"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「菜肴 / 炒菜」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、外观与难度标记来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 3
+            },
+            {
+              "slug": "seafood-laksa",
+              "name": "鲜果叻沙海鲜",
+              "rarity": 1,
+              "kind_label": "简单",
+              "group": "home-stir-fry",
+              "image": "/static/images/entries/seafood-laksa.png",
+              "summary": "鲜果与海鲜煮成的叻沙，汤底带着南洋香料的暖意。",
+              "description": "炒菜图鉴中的鲜果叻沙海鲜。图鉴标记为「简单」，具体配方与售价待补。",
+              "facts": [
+                {"label": "难度", "value": "简单"},
+                {"label": "类别", "value": "炒菜"}
+              ],
+              "tags": ["菜肴", "炒菜", "简单", "海鲜"],
+              "source": {
+                "type": "game_screenshot",
+                "label": "游戏内「菜肴 / 炒菜」图鉴",
+                "captured_at": "2026-12-09",
+                "note": "名称、外观与难度标记来自截图。"
+              },
+              "is_new": false,
+              "is_stub": true,
+              "sort_order": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "furniture",
+      "name": "家具",
+      "tagline": "把小屋布置成喜欢的样子。",
+      "description": "家具分类正在整理中，首批将从小件摆设与功能家具开始。",
+      "icon": "armchair",
+      "accent": "clay",
+      "cover_image": null,
+      "total_count": 953,
+      "status": "planned",
+      "sort_order": 4,
+      "sections": []
+    },
+    {
+      "slug": "clothing",
+      "name": "服饰",
+      "tagline": "今天穿什么，也是一门收藏。",
+      "description": "服饰分类正在整理中，后续会补充套装、单品与获取方式。",
+      "icon": "shirt",
+      "accent": "berry",
+      "cover_image": null,
+      "total_count": 686,
+      "status": "planned",
+      "sort_order": 5,
+      "sections": []
+    },
+    {
+      "slug": "misc",
+      "name": "杂物",
+      "tagline": "那些说不清用途、却舍不得丢的小东西。",
+      "description": "杂物分类正在整理中，包含活动道具、纪念品与零碎收藏。",
+      "icon": "box",
+      "accent": "moss",
+      "cover_image": null,
+      "total_count": 16,
+      "status": "planned",
+      "sort_order": 6,
+      "sections": []
+    }
+  ]
+}
