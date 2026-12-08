@@ -66,6 +66,28 @@ pnpm dev
 
 > 前端不内置业务数据，所有分类、条目与统计都从 API 读取。
 
+### 3. 桌面快捷方式
+
+仓库提供一键启动脚本 [scripts/launch-wiki.ps1](scripts/launch-wiki.ps1)：
+
+```powershell
+.\scripts\launch-wiki.ps1
+```
+
+它会按需启动后端与前端、等待服务就绪，然后优先用华为浏览器打开
+<http://127.0.0.1:5173/>；未安装华为浏览器时回退系统默认浏览器。若服务已在运行，
+则直接打开页面，不重复启动。
+
+本机桌面快捷方式已创建为「星布谷地 · 万象手账」，图标使用游戏图标。快捷方式目标：
+
+```text
+C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+-ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -File "<repo>\scripts\launch-wiki.ps1"
+```
+
+> 使用 Windows PowerShell 5.1 隐藏执行；脚本内部用 .NET `ProcessStartInfo`
+> 启动服务，避免 `Start-Process` 等待子进程导致快捷方式挂起。
+
 ## 常用命令
 
 | 位置 | 命令 | 说明 |
