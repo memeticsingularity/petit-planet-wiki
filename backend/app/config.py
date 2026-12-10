@@ -30,7 +30,7 @@ class Settings(BaseSettings):
 
     static_dir: Path = BASE_DIR / "app" / "static"
     seed_file: Path = BASE_DIR / "app" / "data" / "seed.json"
-    content_updated_at: str = "2026-12-09"
+    content_updated_at: str = "2026-12-11"
 
     model_config = SettingsConfigDict(
         env_prefix="PPW_",

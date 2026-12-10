@@ -2,7 +2,7 @@
   "meta": {
     "game": "星布谷地",
     "content_version": "0.3.0",
-    "updated_at": "2026-12-09",
+    "updated_at": "2026-12-11",
     "note": "图鉴数据于 2026-12-09 从 biligame 星布谷地 WIKI 导入，并保留最初游戏内截图校对过的条目；条件字段统一落在 facets。"
   },
   "categories": [
@@ -12227,28 +12227,44 @@
               "slug": "dong-yu-qian-yuan",
               "name": "冬鱼潜渊",
               "total_count": 20,
-              "meta": {},
+              "meta": {
+                "季节": "冬季",
+                "星系": "全星系",
+                "水域": "全水域"
+              },
               "sort_order": 1
             },
             {
               "slug": "yu-dang-si-ji",
               "name": "鱼荡四季",
               "total_count": 20,
-              "meta": {},
+              "meta": {
+                "季节": "全年",
+                "星系": "全星系",
+                "水域": "淡水区域"
+              },
               "sort_order": 2
             },
             {
               "slug": "chun-shui-yu-you",
               "name": "春水鱼游",
               "total_count": 19,
-              "meta": {},
+              "meta": {
+                "季节": "春季",
+                "星系": "全星系",
+                "水域": "全水域"
+              },
               "sort_order": 3
             },
             {
               "slug": "hai-kuo-ren-yu-yue",
               "name": "海阔任鱼跃",
               "total_count": 16,
-              "meta": {},
+              "meta": {
+                "季节": "全年",
+                "星系": "全星系",
+                "水域": "海水区域"
+              },
               "sort_order": 4
             },
             {
@@ -12283,7 +12299,11 @@
               "slug": "yu-dang-si-ji-te-chan",
               "name": "鱼荡四季·特产",
               "total_count": 8,
-              "meta": {},
+              "meta": {
+                "季节": "全年",
+                "星系": "特殊条件",
+                "水域": "全水域"
+              },
               "sort_order": 9
             },
             {
@@ -12388,7 +12408,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 1
+              "sort_order": 124
             },
             {
               "slug": "an-lei-long",
@@ -12469,7 +12489,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 2
+              "sort_order": 41
             },
             {
               "slug": "an-wen-dong-fang-tun",
@@ -12550,7 +12570,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 3
+              "sort_order": 5
             },
             {
               "slug": "bai-ban-gou-yu",
@@ -12631,7 +12651,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 4
+              "sort_order": 76
             },
             {
               "slug": "bai-yun-jin-si-yu",
@@ -12712,7 +12732,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 5
+              "sort_order": 117
             },
             {
               "slug": "ban-yao-dan-kong-tun",
@@ -12793,7 +12813,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 6
+              "sort_order": 42
             },
             {
               "slug": "ban-guang-mi-guang-sai-yu",
@@ -12874,7 +12894,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 7
+              "sort_order": 88
             },
             {
               "slug": "bo-he-xuan-cai-deng-yu",
@@ -12955,7 +12975,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 8
+              "sort_order": 77
             },
             {
               "slug": "bao-die",
@@ -13036,7 +13056,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 9
+              "sort_order": 89
             },
             {
               "slug": "bao-wen-hong",
@@ -13117,7 +13137,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 10
+              "sort_order": 100
             },
             {
               "slug": "bao-jun-yin-ban",
@@ -13198,7 +13218,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 11
+              "sort_order": 108
             },
             {
               "slug": "bian-wei-hong",
@@ -13279,7 +13299,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 12
+              "sort_order": 131
             },
             {
               "slug": "bo-shi-ren-li-yu",
@@ -13360,7 +13380,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 13
+              "sort_order": 78
             },
             {
               "slug": "cai-hong-lei-long",
@@ -13441,7 +13461,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 14
+              "sort_order": 125
             },
             {
               "slug": "cai-hong-qiu",
@@ -13522,7 +13542,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 15
+              "sort_order": 8
             },
             {
               "slug": "cai-hong-xian-nv-long-yu",
@@ -13603,7 +13623,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 16
+              "sort_order": 13
             },
             {
               "slug": "cai-shi-pang-pi",
@@ -13684,7 +13704,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 17
+              "sort_order": 36
             },
             {
               "slug": "cao-sheng-kong-long-yu",
@@ -13765,7 +13785,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 18
+              "sort_order": 109
             },
             {
               "slug": "grass-carp",
@@ -13854,7 +13874,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 19
+              "sort_order": 21
             },
             {
               "slug": "chi-zhao-gong-yu",
@@ -13935,7 +13955,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 20
+              "sort_order": 40
             },
             {
               "slug": "chi-hong",
@@ -14016,7 +14036,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 21
+              "sort_order": 17
             },
             {
               "slug": "dai-huang-yu",
@@ -14097,7 +14117,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 22
+              "sort_order": 68
             },
             {
               "slug": "cai-hong-gui",
@@ -14178,7 +14198,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 23
+              "sort_order": 137
             },
             {
               "slug": "bao-ta",
@@ -14259,7 +14279,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 24
+              "sort_order": 138
             },
             {
               "slug": "chi-hong-2",
@@ -14340,7 +14360,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 25
+              "sort_order": 139
             },
             {
               "slug": "da-ma-ha-yu",
@@ -14421,7 +14441,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 26
+              "sort_order": 39
             },
             {
               "slug": "da-ya-ban-ping",
@@ -14502,7 +14522,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 27
+              "sort_order": 132
             },
             {
               "slug": "dai-wen-gou-yu",
@@ -14583,7 +14603,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 28
+              "sort_order": 79
             },
             {
               "slug": "dan-hei-nie-li-yu",
@@ -14664,7 +14684,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 29
+              "sort_order": 110
             },
             {
               "slug": "dan-hong-mo-tou-yu",
@@ -14745,7 +14765,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 30
+              "sort_order": 80
             },
             {
               "slug": "di-tu-yu",
@@ -14826,7 +14846,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 31
+              "sort_order": 119
             },
             {
               "slug": "di-wang-gui",
@@ -14907,7 +14927,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 32
+              "sort_order": 90
             },
             {
               "slug": "di-wang-san-jian-yu",
@@ -14988,7 +15008,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 33
+              "sort_order": 111
             },
             {
               "slug": "dian-guang-du-yao-deng",
@@ -15069,7 +15089,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 34
+              "sort_order": 112
             },
             {
               "slug": "dong-xing-ban",
@@ -15150,7 +15170,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 35
+              "sort_order": 20
             },
             {
               "slug": "duo-bao-yu",
@@ -15231,7 +15251,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 36
+              "sort_order": 101
             },
             {
               "slug": "duo-lin-sha-li-hong",
@@ -15312,7 +15332,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 37
+              "sort_order": 81
             },
             {
               "slug": "e-que-shan",
@@ -15393,7 +15413,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 38
+              "sort_order": 7
             },
             {
               "slug": "fan-che-tun",
@@ -15474,7 +15494,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 39
+              "sort_order": 19
             },
             {
               "slug": "fei-cui-ban-ma-yu",
@@ -15555,7 +15575,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 40
+              "sort_order": 4
             },
             {
               "slug": "fei-shi-she-ta",
@@ -15636,7 +15656,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 41
+              "sort_order": 126
             },
             {
               "slug": "ge-shen",
@@ -15717,7 +15737,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 42
+              "sort_order": 43
             },
             {
               "slug": "gui-yu",
@@ -15798,7 +15818,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 43
+              "sort_order": 71
             },
             {
               "slug": "hai-cao-long-yu",
@@ -15879,7 +15899,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 44
+              "sort_order": 15
             },
             {
               "slug": "hei-ban-gou-yu",
@@ -15960,7 +15980,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 45
+              "sort_order": 82
             },
             {
               "slug": "hei-ban-tiao-wei-hong",
@@ -16041,7 +16061,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 46
+              "sort_order": 91
             },
             {
               "slug": "hei-dai-ruan-ji-yu",
@@ -16122,7 +16142,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 47
+              "sort_order": 65
             },
             {
               "slug": "hei-wei",
@@ -16203,7 +16223,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 48
+              "sort_order": 92
             },
             {
               "slug": "da-tou-yin-man",
@@ -16284,7 +16304,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 49
+              "sort_order": 140
             },
             {
               "slug": "gong-wen-ci-gai-yu",
@@ -16365,7 +16385,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 50
+              "sort_order": 141
             },
             {
               "slug": "hei-yu",
@@ -16446,7 +16466,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 51
+              "sort_order": 83
             },
             {
               "slug": "hei-zhen-zhu-jiang",
@@ -16527,7 +16547,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 52
+              "sort_order": 113
             },
             {
               "slug": "heng-dai-chun-yu",
@@ -16608,7 +16628,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 53
+              "sort_order": 102
             },
             {
               "slug": "hong-bo-he-shen-xian-yu",
@@ -16689,7 +16709,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 54
+              "sort_order": 44
             },
             {
               "slug": "hong-dian-shi-ban-yu",
@@ -16770,7 +16790,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 55
+              "sort_order": 123
             },
             {
               "slug": "hong-gui",
@@ -16851,7 +16871,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 56
+              "sort_order": 30
             },
             {
               "slug": "hong-lv-deng-yu",
@@ -16932,7 +16952,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 57
+              "sort_order": 45
             },
             {
               "slug": "hong-shan-yu",
@@ -17013,7 +17033,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 58
+              "sort_order": 60
             },
             {
               "slug": "hong-wen-ci-qiu",
@@ -17094,7 +17114,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 59
+              "sort_order": 46
             },
             {
               "slug": "hong-wen-gui",
@@ -17175,7 +17195,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 60
+              "sort_order": 37
             },
             {
               "slug": "hong-yue-lei-long",
@@ -17256,7 +17276,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 61
+              "sort_order": 25
             },
             {
               "slug": "hong-zuan-xi-qiu",
@@ -17337,7 +17357,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 62
+              "sort_order": 34
             },
             {
               "slug": "hong-cai-ying-zui-yu",
@@ -17418,7 +17438,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 63
+              "sort_order": 133
             },
             {
               "slug": "hong-zun",
@@ -17499,7 +17519,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 64
+              "sort_order": 22
             },
             {
               "slug": "hu-he-tun",
@@ -17580,7 +17600,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 65
+              "sort_order": 12
             },
             {
               "slug": "hua-qiu",
@@ -17661,7 +17681,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 66
+              "sort_order": 38
             },
             {
               "slug": "hua-wei-yan-hong",
@@ -17742,7 +17762,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 67
+              "sort_order": 63
             },
             {
               "slug": "hua-zi",
@@ -17823,7 +17843,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 68
+              "sort_order": 120
             },
             {
               "slug": "huang-di-xing-ban",
@@ -17904,7 +17924,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 69
+              "sort_order": 47
             },
             {
               "slug": "huang-jiao-li",
@@ -17985,7 +18005,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 70
+              "sort_order": 16
             },
             {
               "slug": "huang-jin-die-yu",
@@ -18066,7 +18086,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 71
+              "sort_order": 48
             },
             {
               "slug": "huang-jin-jiang",
@@ -18147,7 +18167,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 72
+              "sort_order": 127
             },
             {
               "slug": "hua-yi",
@@ -18228,7 +18248,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 73
+              "sort_order": 142
             },
             {
               "slug": "huang-jin-die-yu-2",
@@ -18309,7 +18329,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 74
+              "sort_order": 143
             },
             {
               "slug": "hei-zhen-zhu-jiang-2",
@@ -18390,7 +18410,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 75
+              "sort_order": 144
             },
             {
               "slug": "huang-jin-tu-e-long-tou-yu",
@@ -18471,7 +18491,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 76
+              "sort_order": 93
             },
             {
               "slug": "huang-qi-jin-qiang-yu",
@@ -18552,7 +18572,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 77
+              "sort_order": 134
             },
             {
               "slug": "huang-shen-hai-zhu-yu",
@@ -18633,7 +18653,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 78
+              "sort_order": 49
             },
             {
               "slug": "huang-yu",
@@ -18714,7 +18734,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 79
+              "sort_order": 1
             },
             {
               "slug": "ji-yu",
@@ -18795,7 +18815,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 80
+              "sort_order": 6
             },
             {
               "slug": "ji-yu-2",
@@ -18876,7 +18896,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 81
+              "sort_order": 122
             },
             {
               "slug": "jia-kao-yu",
@@ -18957,7 +18977,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 82
+              "sort_order": 103
             },
             {
               "slug": "jiao-ban-ji-tun",
@@ -19038,7 +19058,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 83
+              "sort_order": 94
             },
             {
               "slug": "jin-chi-que-diao",
@@ -19119,7 +19139,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 84
+              "sort_order": 50
             },
             {
               "slug": "jin-qiu-tun",
@@ -19200,7 +19220,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 85
+              "sort_order": 51
             },
             {
               "slug": "golden-trout",
@@ -19289,7 +19309,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 86
+              "sort_order": 29
             },
             {
               "slug": "ju-gu-she-yu",
@@ -19370,7 +19390,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 87
+              "sort_order": 2
             },
             {
               "slug": "kong-que-ping",
@@ -19451,7 +19471,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 88
+              "sort_order": 95
             },
             {
               "slug": "lan-ban-tiao-wei-hong",
@@ -19532,7 +19552,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 89
+              "sort_order": 96
             },
             {
               "slug": "lan-ci-wei-yu",
@@ -19613,7 +19633,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 90
+              "sort_order": 135
             },
             {
               "slug": "lan-dai-he-bao-yu",
@@ -19694,7 +19714,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 91
+              "sort_order": 121
             },
             {
               "slug": "lan-dao-yu",
@@ -19775,7 +19795,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 92
+              "sort_order": 53
             },
             {
               "slug": "lan-qi-jin-qiang-yu",
@@ -19856,7 +19876,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 93
+              "sort_order": 104
             },
             {
               "slug": "lan-tang-wang-yu",
@@ -19937,7 +19957,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 94
+              "sort_order": 64
             },
             {
               "slug": "lan-yi-lan-zhen-zhu",
@@ -20018,7 +20038,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 95
+              "sort_order": 114
             },
             {
               "slug": "lao-hu-ban",
@@ -20099,7 +20119,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 96
+              "sort_order": 97
             },
             {
               "slug": "lu-ban-qian-huang-jin-li",
@@ -20180,7 +20200,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 97
+              "sort_order": 32
             },
             {
               "slug": "tilapia",
@@ -20269,7 +20289,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 98
+              "sort_order": 31
             },
             {
               "slug": "jiao-ta",
@@ -20350,7 +20370,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 99
+              "sort_order": 145
             },
             {
               "slug": "jin-huang-tu-e-long-tou-yu",
@@ -20431,7 +20451,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 100
+              "sort_order": 146
             },
             {
               "slug": "san-se-jin-li",
@@ -20512,7 +20532,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 101
+              "sort_order": 128
             },
             {
               "slug": "qing-zhu-yu",
@@ -20593,7 +20613,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 102
+              "sort_order": 129
             },
             {
               "slug": "ma-kou-yu",
@@ -20674,7 +20694,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 103
+              "sort_order": 35
             },
             {
               "slug": "mei-gui-pi",
@@ -20755,7 +20775,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 104
+              "sort_order": 54
             },
             {
               "slug": "mei-li-yue-die-yu",
@@ -20836,7 +20856,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 105
+              "sort_order": 70
             },
             {
               "slug": "qi-cai-shui-jing-qi",
@@ -20917,7 +20937,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 106
+              "sort_order": 115
             },
             {
               "slug": "qing-dian-ying-zui-yu",
@@ -20998,7 +21018,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 107
+              "sort_order": 105
             },
             {
               "slug": "qing-shan",
@@ -21079,7 +21099,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 108
+              "sort_order": 27
             },
             {
               "slug": "qing-yi-yu",
@@ -21160,7 +21180,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 109
+              "sort_order": 61
             },
             {
               "slug": "qing-yu",
@@ -21241,7 +21261,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 110
+              "sort_order": 116
             },
             {
               "slug": "sha-ding-yu",
@@ -21322,7 +21342,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 111
+              "sort_order": 69
             },
             {
               "slug": "shan-guang-yin-ban",
@@ -21403,7 +21423,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 112
+              "sort_order": 9
             },
             {
               "slug": "she-zi-yu",
@@ -21484,7 +21504,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 113
+              "sort_order": 33
             },
             {
               "slug": "shi-ping",
@@ -21565,7 +21585,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 114
+              "sort_order": 98
             },
             {
               "slug": "mosquitofish",
@@ -21654,7 +21674,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 115
+              "sort_order": 23
             },
             {
               "slug": "shuang-dai-hu-li-yu",
@@ -21735,7 +21755,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 116
+              "sort_order": 75
             },
             {
               "slug": "shui-hu-yu",
@@ -21816,7 +21836,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 117
+              "sort_order": 118
             },
             {
               "slug": "si-xian-la-long-yu",
@@ -21897,7 +21917,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 118
+              "sort_order": 136
             },
             {
               "slug": "song-qiu-yu",
@@ -21978,7 +21998,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 119
+              "sort_order": 55
             },
             {
               "slug": "sunfish",
@@ -22067,7 +22087,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 120
+              "sort_order": 26
             },
             {
               "slug": "tang-guo-ban-dian-qiu",
@@ -22148,7 +22168,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 121
+              "sort_order": 10
             },
             {
               "slug": "xiang-ni-hua-yi",
@@ -22229,7 +22249,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 122
+              "sort_order": 106
             },
             {
               "slug": "mei-gui-dan",
@@ -22310,7 +22330,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 123
+              "sort_order": 147
             },
             {
               "slug": "medaka",
@@ -22399,7 +22419,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 124
+              "sort_order": 148
             },
             {
               "slug": "ti-yu",
@@ -22480,7 +22500,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 125
+              "sort_order": 149
             },
             {
               "slug": "xiao-dun-li",
@@ -22561,7 +22581,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 126
+              "sort_order": 130
             },
             {
               "slug": "xiang-yu",
@@ -22642,7 +22662,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 127
+              "sort_order": 56
             },
             {
               "slug": "xiang-tun",
@@ -22723,7 +22743,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 128
+              "sort_order": 72
             },
             {
               "slug": "xiao-chou-yu",
@@ -22804,7 +22824,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 129
+              "sort_order": 74
             },
             {
               "slug": "xiao-huang-yu",
@@ -22885,7 +22905,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 130
+              "sort_order": 107
             },
             {
               "slug": "xiao-lin-quan-ya-yu",
@@ -22966,7 +22986,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 131
+              "sort_order": 14
             },
             {
               "slug": "xie-li",
@@ -23047,7 +23067,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 132
+              "sort_order": 84
             },
             {
               "slug": "xue-li-qi-jiang",
@@ -23128,7 +23148,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 133
+              "sort_order": 85
             },
             {
               "slug": "xue-yu",
@@ -23209,7 +23229,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 134
+              "sort_order": 11
             },
             {
               "slug": "ya-dong-gui",
@@ -23290,7 +23310,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 135
+              "sort_order": 57
             },
             {
               "slug": "yi-mei-dao-ren-yu",
@@ -23371,7 +23391,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 136
+              "sort_order": 24
             },
             {
               "slug": "shadow-bass",
@@ -23460,7 +23480,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 137
+              "sort_order": 28
             },
             {
               "slug": "yin-chang",
@@ -23541,7 +23561,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 138
+              "sort_order": 62
             },
             {
               "slug": "yin-long-yu",
@@ -23622,7 +23642,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 139
+              "sort_order": 86
             },
             {
               "slug": "yin-yu",
@@ -23703,7 +23723,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 140
+              "sort_order": 87
             },
             {
               "slug": "ying-zun",
@@ -23784,7 +23804,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 141
+              "sort_order": 3
             },
             {
               "slug": "yue-liang-yu",
@@ -23865,7 +23885,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 142
+              "sort_order": 66
             },
             {
               "slug": "yun-wen-she-shan",
@@ -23946,7 +23966,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 143
+              "sort_order": 18
             },
             {
               "slug": "zhai-ni-yu",
@@ -24027,7 +24047,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 144
+              "sort_order": 52
             },
             {
               "slug": "zhe-mu-yu",
@@ -24108,7 +24128,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 145
+              "sort_order": 73
             },
             {
               "slug": "zhe-luo-gui",
@@ -24189,7 +24209,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 146
+              "sort_order": 58
             },
             {
               "slug": "zhen-duo-ji-lin-tun",
@@ -24270,7 +24290,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 147
+              "sort_order": 99
             },
             {
               "slug": "zhu-guang-yu",
@@ -24351,7 +24371,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 148
+              "sort_order": 59
             },
             {
               "slug": "zhu-ci-gai-yu",
@@ -24432,7 +24452,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 149
+              "sort_order": 67
             }
           ]
         },
@@ -24446,43 +24466,64 @@
             {
               "slug": "dong-mu-chong-ge",
               "name": "冬沐虫歌",
-              "total_count": 15,
-              "meta": {},
+              "total_count": 17,
+              "meta": {
+                "季节": "冬季",
+                "星系": "全星系"
+              },
               "sort_order": 1
             },
             {
               "slug": "chong-ming-chun-xiao",
               "name": "虫鸣春晓",
-              "total_count": 15,
-              "meta": {},
+              "total_count": 17,
+              "meta": {
+                "季节": "春季",
+                "星系": "全星系"
+              },
               "sort_order": 2
             },
             {
               "slug": "si-ji-chong-ge-di-mian",
               "name": "四季虫歌·地面",
               "total_count": 9,
-              "meta": {},
+              "meta": {
+                "季节": "全年",
+                "星系": "全星系",
+                "位置": "低位置"
+              },
               "sort_order": 3
             },
             {
               "slug": "si-ji-chong-ge-gao-kong",
               "name": "四季虫歌·高空",
               "total_count": 9,
-              "meta": {},
+              "meta": {
+                "季节": "全年",
+                "星系": "全星系",
+                "位置": "高位置"
+              },
               "sort_order": 4
             },
             {
               "slug": "si-ji-chong-ge-te-chan",
               "name": "四季虫歌·特产",
               "total_count": 8,
-              "meta": {},
+              "meta": {
+                "季节": "全年",
+                "星系": "特殊条件"
+              },
               "sort_order": 5
             },
             {
               "slug": "si-ji-chong-ge-shi-ping",
               "name": "四季虫歌·视平",
               "total_count": 8,
-              "meta": {},
+              "meta": {
+                "季节": "全年",
+                "星系": "全星系",
+                "位置": "视平位置"
+              },
               "sort_order": 6
             },
             {
@@ -24509,7 +24550,7 @@
             {
               "slug": "other",
               "name": "其他记录",
-              "total_count": 16,
+              "total_count": 14,
               "meta": {},
               "sort_order": 10
             }
@@ -24594,7 +24635,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 1
+              "sort_order": 11
             },
             {
               "slug": "ba-wang-ye-chun-ting",
@@ -24675,7 +24716,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 2
+              "sort_order": 75
             },
             {
               "slug": "bai-yu-wo-niu",
@@ -24756,7 +24797,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 3
+              "sort_order": 67
             },
             {
               "slug": "bao-xi-ban-fen-die",
@@ -24837,7 +24878,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 4
+              "sort_order": 76
             },
             {
               "slug": "bao-wen-shou-gong",
@@ -24918,7 +24959,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 5
+              "sort_order": 65
             },
             {
               "slug": "bo-wen-bian-jiao-ye-jia",
@@ -24999,7 +25040,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 6
+              "sort_order": 16
             },
             {
               "slug": "ground-beetle",
@@ -25100,7 +25141,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 7
+              "sort_order": 33
             },
             {
               "slug": "cai-yan-ji-ding-chong",
@@ -25181,7 +25222,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 8
+              "sort_order": 18
             },
             {
               "slug": "can-e",
@@ -25262,7 +25303,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 9
+              "sort_order": 60
             },
             {
               "slug": "da-hei-sai-jin-gui",
@@ -25343,7 +25384,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 10
+              "sort_order": 35
             },
             {
               "slug": "da-wang-hua-jin-gui",
@@ -25424,7 +25465,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 11
+              "sort_order": 82
             },
             {
               "slug": "di-wang-cai-ji-ding",
@@ -25505,7 +25546,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 12
+              "sort_order": 83
             },
             {
               "slug": "dian-jia-die",
@@ -25586,7 +25627,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 13
+              "sort_order": 19
             },
             {
               "slug": "du-jiao-xian",
@@ -25667,7 +25708,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 14
+              "sort_order": 59
             },
             {
               "slug": "feng-niao-ying-e",
@@ -25748,7 +25789,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 15
+              "sort_order": 55
             },
             {
               "slug": "gan-shu-gui-hua-jin-chong",
@@ -25829,7 +25870,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 16
+              "sort_order": 64
             },
             {
               "slug": "gou-e",
@@ -25837,7 +25878,7 @@
               "number": null,
               "rarity": 1,
               "kind_label": null,
-              "group": "si-ji-chong-ge-shi-ping",
+              "group": "other",
               "image": null,
               "summary": "数据取自站内 生物 页（游戏内图鉴文案）。 分类:陆地生物",
               "description": "数据取自站内 生物 页（游戏内图鉴文案）。 分类:陆地生物",
@@ -25910,7 +25951,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 17
+              "sort_order": 88
             },
             {
               "slug": "guang-ming-nv-shen-shan-die",
@@ -25991,7 +26032,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 18
+              "sort_order": 20
             },
             {
               "slug": "cu-jiang-hui-die",
@@ -26072,7 +26113,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 19
+              "sort_order": 68
             },
             {
               "slug": "bao-lv-hui-die",
@@ -26153,7 +26194,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 20
+              "sort_order": 89
             },
             {
               "slug": "bao-feng-xue-bao-wen-shou-gong",
@@ -26234,7 +26275,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 21
+              "sort_order": 90
             },
             {
               "slug": "bai-jin-gui",
@@ -26315,7 +26356,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 22
+              "sort_order": 91
             },
             {
               "slug": "fei-jiao-qiao-jia",
@@ -26323,7 +26364,7 @@
               "number": null,
               "rarity": 1,
               "kind_label": null,
-              "group": "other",
+              "group": "si-ji-chong-ge-te-chan",
               "image": "/static/images/entries/fei-jiao-qiao-jia.png",
               "summary": "野外的昆虫。",
               "description": "",
@@ -26396,7 +26437,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 23
+              "sort_order": 56
             },
             {
               "slug": "chou-ju-shan-yi",
@@ -26404,7 +26445,7 @@
               "number": null,
               "rarity": 1,
               "kind_label": null,
-              "group": "other",
+              "group": "dong-mu-chong-ge",
               "image": "/static/images/entries/chou-ju-shan-yi.png",
               "summary": "野外的昆虫。",
               "description": "",
@@ -26477,7 +26518,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 24
+              "sort_order": 17
             },
             {
               "slug": "cu-jiang-hui-die-2",
@@ -26558,7 +26599,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 25
+              "sort_order": 92
             },
             {
               "slug": "hai-jiao-mi-feng",
@@ -26639,7 +26680,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 26
+              "sort_order": 84
             },
             {
               "slug": "he-ding-fen-die",
@@ -26720,7 +26761,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 27
+              "sort_order": 23
             },
             {
               "slug": "hei-feng",
@@ -26801,7 +26842,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 28
+              "sort_order": 8
             },
             {
               "slug": "hei-li-chi-qing",
@@ -26882,7 +26923,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 29
+              "sort_order": 1
             },
             {
               "slug": "hong-fei-cui-qiu-ma-lu",
@@ -26963,7 +27004,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 30
+              "sort_order": 12
             },
             {
               "slug": "hong-qun-wei-zhen-jia-die",
@@ -27044,7 +27085,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 31
+              "sort_order": 85
             },
             {
               "slug": "hong-tian-e",
@@ -27125,7 +27166,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 32
+              "sort_order": 62
             },
             {
               "slug": "hu-li-jin-gui",
@@ -27206,7 +27247,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 33
+              "sort_order": 61
             },
             {
               "slug": "hu-ban-die",
@@ -27287,7 +27328,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 34
+              "sort_order": 42
             },
             {
               "slug": "hu-tou-feng",
@@ -27368,7 +27409,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 35
+              "sort_order": 69
             },
             {
               "slug": "hu-wen-jian-wei-feng-die",
@@ -27449,7 +27490,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 36
+              "sort_order": 21
             },
             {
               "slug": "hua-yuan-cong-wo-niu",
@@ -27530,7 +27571,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 37
+              "sort_order": 39
             },
             {
               "slug": "huang-qing",
@@ -27611,7 +27652,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 38
+              "sort_order": 46
             },
             {
               "slug": "anise-swallowtail",
@@ -27692,7 +27733,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 39
+              "sort_order": 41
             },
             {
               "slug": "ji-lan-xing-tian-niu",
@@ -27773,7 +27814,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 40
+              "sort_order": 66
             },
             {
               "slug": "jia-zhu-tao-tian-e",
@@ -27854,7 +27895,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 41
+              "sort_order": 22
             },
             {
               "slug": "jia-cui-jia-die",
@@ -27935,7 +27976,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 42
+              "sort_order": 24
             },
             {
               "slug": "jiang-xing-bu-jia",
@@ -28016,7 +28057,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 43
+              "sort_order": 34
             },
             {
               "slug": "jin-ban-hei-hua-jin-gui",
@@ -28097,7 +28138,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 44
+              "sort_order": 70
             },
             {
               "slug": "ju-jiao-xue-ying",
@@ -28178,7 +28219,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 45
+              "sort_order": 50
             },
             {
               "slug": "ka-fei-tou-chi-tian-e",
@@ -28259,7 +28300,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 46
+              "sort_order": 25
             },
             {
               "slug": "kuan-yuan-ying-ban",
@@ -28340,7 +28381,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 47
+              "sort_order": 26
             },
             {
               "slug": "kuan-yuan-chuang-ying",
@@ -28421,7 +28462,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 48
+              "sort_order": 93
             },
             {
               "slug": "hong-xing-lan-nong-die",
@@ -28429,7 +28470,7 @@
               "number": null,
               "rarity": 1,
               "kind_label": null,
-              "group": "other",
+              "group": "dong-mu-chong-ge",
               "image": "/static/images/entries/hong-xing-lan-nong-die.png",
               "summary": "野外的昆虫。",
               "description": "",
@@ -28502,7 +28543,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 49
+              "sort_order": 3
             },
             {
               "slug": "hei-zi-jia-die",
@@ -28583,7 +28624,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 50
+              "sort_order": 94
             },
             {
               "slug": "lan-hua-tang-lang",
@@ -28591,7 +28632,7 @@
               "number": null,
               "rarity": 1,
               "kind_label": null,
-              "group": "si-ji-chong-ge-te-chan",
+              "group": "other",
               "image": "/static/images/entries/lan-hua-tang-lang.png",
               "summary": "数据取自站内 生物 页（游戏内图鉴文案）。 分类:陆地生物",
               "description": "数据取自站内 生物 页（游戏内图鉴文案）。 分类:陆地生物",
@@ -28664,7 +28705,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 51
+              "sort_order": 95
             },
             {
               "slug": "lan-da-jiao-hua-jin-gui",
@@ -28745,7 +28786,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 52
+              "sort_order": 86
             },
             {
               "slug": "lan-e-shu-mai-qing",
@@ -28826,7 +28867,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 53
+              "sort_order": 71
             },
             {
               "slug": "liang-dian-chi-ju-qiao",
@@ -28907,7 +28948,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 54
+              "sort_order": 77
             },
             {
               "slug": "liang-xiu-mu-jia",
@@ -28988,7 +29029,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 55
+              "sort_order": 13
             },
             {
               "slug": "liu-li-xiao-hui-die",
@@ -29069,7 +29110,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 56
+              "sort_order": 44
             },
             {
               "slug": "liu-xing-bu-jia",
@@ -29150,7 +29191,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 57
+              "sort_order": 53
             },
             {
               "slug": "lv-luo-hua-jin-gui",
@@ -29231,7 +29272,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 58
+              "sort_order": 27
             },
             {
               "slug": "lv-yuan-bian-jiao-ye-jia",
@@ -29312,7 +29353,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 59
+              "sort_order": 78
             },
             {
               "slug": "mi-lu-gui-yan-qiao",
@@ -29393,7 +29434,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 60
+              "sort_order": 28
             },
             {
               "slug": "mi-feng",
@@ -29474,7 +29515,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 61
+              "sort_order": 29
             },
             {
               "slug": "honey-pot-ant",
@@ -29555,7 +29596,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 62
+              "sort_order": 37
             },
             {
               "slug": "mu-xing-shu-fu",
@@ -29636,7 +29677,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 63
+              "sort_order": 5
             },
             {
               "slug": "bombardier-beetle",
@@ -29717,7 +29758,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 64
+              "sort_order": 40
             },
             {
               "slug": "qiang-lang",
@@ -29798,7 +29839,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 65
+              "sort_order": 58
             },
             {
               "slug": "qing-dai-feng-die",
@@ -29879,7 +29920,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 66
+              "sort_order": 45
             },
             {
               "slug": "qing-shan-wo-niu",
@@ -29960,7 +30001,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 67
+              "sort_order": 72
             },
             {
               "slug": "ran-xue-du-e",
@@ -30041,7 +30082,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 68
+              "sort_order": 14
             },
             {
               "slug": "sa-wei-qi-ju-qiao",
@@ -30122,7 +30163,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 69
+              "sort_order": 57
             },
             {
               "slug": "sheng-tian-jian-feng-die",
@@ -30203,7 +30244,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 70
+              "sort_order": 79
             },
             {
               "slug": "harvester-ant",
@@ -30284,7 +30325,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 71
+              "sort_order": 38
             },
             {
               "slug": "shu-feng-die",
@@ -30365,7 +30406,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 72
+              "sort_order": 52
             },
             {
               "slug": "tai-yang-e",
@@ -30446,7 +30487,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 73
+              "sort_order": 54
             },
             {
               "slug": "mao-tou-ying-huan-die",
@@ -30527,7 +30568,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 74
+              "sort_order": 96
             },
             {
               "slug": "sha-gou-e",
@@ -30535,7 +30576,7 @@
               "number": null,
               "rarity": 1,
               "kind_label": null,
-              "group": "other",
+              "group": "si-ji-chong-ge-shi-ping",
               "image": "/static/images/entries/sha-gou-e.png",
               "summary": "野外的昆虫。",
               "description": "",
@@ -30608,7 +30649,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 75
+              "sort_order": 63
             },
             {
               "slug": "tang-lang",
@@ -30689,7 +30730,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 76
+              "sort_order": 51
             },
             {
               "slug": "tao-hong-jing-tian-niu",
@@ -30770,7 +30811,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 77
+              "sort_order": 47
             },
             {
               "slug": "tian-lan-dou-niang",
@@ -30851,7 +30892,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 78
+              "sort_order": 48
             },
             {
               "slug": "wang-si-jia-die",
@@ -30932,7 +30973,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 79
+              "sort_order": 80
             },
             {
               "slug": "xi-huang-hu-feng",
@@ -31013,7 +31054,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 80
+              "sort_order": 15
             },
             {
               "slug": "xiao-chou-shu-fu",
@@ -31094,7 +31135,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 81
+              "sort_order": 6
             },
             {
               "slug": "xiao-he-qing",
@@ -31175,7 +31216,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 82
+              "sort_order": 81
             },
             {
               "slug": "xing-hong-qing-ting",
@@ -31256,7 +31297,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 83
+              "sort_order": 7
             },
             {
               "slug": "xing-jun-yi",
@@ -31337,7 +31378,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 84
+              "sort_order": 73
             },
             {
               "slug": "xiong-feng",
@@ -31418,7 +31459,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 85
+              "sort_order": 36
             },
             {
               "slug": "xue-chong",
@@ -31499,7 +31540,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 86
+              "sort_order": 49
             },
             {
               "slug": "xue-ren-shu-fu",
@@ -31580,7 +31621,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 87
+              "sort_order": 10
             },
             {
               "slug": "xue-hong-huan-piao-chong",
@@ -31661,7 +31702,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 88
+              "sort_order": 74
             },
             {
               "slug": "yin-mu-tian-can-e",
@@ -31742,7 +31783,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 89
+              "sort_order": 2
             },
             {
               "slug": "ying-huo-chong",
@@ -31823,7 +31864,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 90
+              "sort_order": 43
             },
             {
               "slug": "yu-dai-qing",
@@ -31904,7 +31945,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 91
+              "sort_order": 30
             },
             {
               "slug": "yue-liang-e",
@@ -31985,7 +32026,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 92
+              "sort_order": 31
             },
             {
               "slug": "zhang-hui-tian-e",
@@ -32066,7 +32107,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 93
+              "sort_order": 4
             },
             {
               "slug": "zhang-wei-da-can-e",
@@ -32147,7 +32188,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 94
+              "sort_order": 32
             },
             {
               "slug": "zhi-sheng-ji-dou-niang",
@@ -32228,7 +32269,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 95
+              "sort_order": 87
             },
             {
               "slug": "yong-gan-de-hu-li-jin-gui",
@@ -32309,7 +32350,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 96
+              "sort_order": 97
             },
             {
               "slug": "xing-yun-de-hu-li-jin-gui",
@@ -32390,7 +32431,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 97
+              "sort_order": 98
             },
             {
               "slug": "you-ling-e",
@@ -32471,7 +32512,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 98
+              "sort_order": 99
             },
             {
               "slug": "xun-ma-jia-die",
@@ -32552,7 +32593,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 99
+              "sort_order": 100
             },
             {
               "slug": "teng-bao-da-can-e",
@@ -32633,7 +32674,7 @@
               },
               "is_new": false,
               "is_stub": true,
-              "sort_order": 100
+              "sort_order": 101
             },
             {
               "slug": "zhu-feng",
@@ -32714,7 +32755,7 @@
               },
               "is_new": false,
               "is_stub": false,
-              "sort_order": 101
+              "sort_order": 9
             }
           ]
         },
