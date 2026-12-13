@@ -51,7 +51,16 @@
   臭巨山蚁(199)、姬蓝星天牛(194)、兰花螳螂(194)，截图存于
   `artifacts/ux-mockup/req-003-nature-hall-quickbar.png`。
 
-## 6. 后续计划
+## 6. 追加：分页档位与自定义条数（2026-12-14）
+
+- 用户反馈原分页最小 50 条/页偏大。本地 `mediawiki/xbgd-filter.js` 将 `SIZES` 扩充为
+  `[10, 20, 30, 50, 100, 200, 500, 0]`，并在分页器下拉框旁新增自定义数字输入框
+  （`normalizeSize` 校验 1～1000 整数或 0=全部，非法输入自动回退）。
+- 自定义条数通过 `localStorage['xbgd-filter-size']` 跨筛选页共享；非预置值会自动向下拉框
+  补 `<option>` 并在顶/底分页器间同步。`common.css` 补充 `.xbgd-fcustom` 胶囊输入框样式。
+- 无头浏览器实测输入 12：下拉框动态出现 12 选项，首屏可见行数精确为 12；`node --check` 通过。
+
+## 7. 后续计划
 
 - 方案一（快速上线看效果）：先将 `.xbgd-filter-v2` 的折叠/吸顶/表格修复写入 `Common.css` 与
   `XbgdFilter.js`，再推送新页 `自然馆筛选`（线上现有页面因无 `.xbgd-filter-v2` 容器而不受影响）。

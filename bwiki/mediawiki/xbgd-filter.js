@@ -23,7 +23,7 @@
 
   if (window.XbgdFilter) return;
 
-  var SIZES = [50, 100, 200, 500, 0];
+  var SIZES = [10, 20, 30, 50, 100, 200, 500, 0];
   var SIZE_KEY = 'xbgd-filter-size';
   var DEFAULT_SIZE = 100;
 
@@ -58,17 +58,33 @@
     return out;
   }
 
+  /* 每页条数：0 表示全部，或 1～1000 的整数（支持自定义条数） */
+  function normalizeSize(n) {
+    n = +n;
+    if (n === 0) return 0;
+    return (n >= 1 && n <= 1000 && Math.floor(n) === n) ? n : null;
+  }
+
   function readSize() {
     var n = DEFAULT_SIZE;
     try {
       var raw = window.localStorage.getItem(SIZE_KEY);
-      if (raw !== null && SIZES.indexOf(+raw) >= 0) n = +raw;
+      if (raw !== null && normalizeSize(+raw) !== null) n = +raw;
     } catch (e) {}
     return n;
   }
 
   function writeSize(n) {
     try { window.localStorage.setItem(SIZE_KEY, String(n)); } catch (e) {}
+  }
+
+  /* 自定义条数不在预置档位里时，向下拉框动态补一个选项以正确显示 */
+  function ensureSizeOption(select, n) {
+    if (n > 0 && SIZES.indexOf(n) < 0 && !select.querySelector('option[value="' + n + '"]')) {
+      var o = el('option', '', String(n));
+      o.value = String(n);
+      select.appendChild(o);
+    }
   }
 
   /* ---------- 初始化 ---------- */
@@ -421,6 +437,16 @@
     state.pagers.push(bottom);
   }
 
+  function applySize(n) {
+    n = normalizeSize(n);
+    if (n === null) return false;
+    state.size = n;
+    writeSize(n);
+    state.page = 1;
+    render();
+    return true;
+  }
+
   function buildPager() {
     var node = el('div', 'xbgd-fpager');
     var count = el('span', 'xbgd-fcount');
@@ -433,13 +459,23 @@
       if (n === state.size) o.selected = true;
       select.appendChild(o);
     });
+    ensureSizeOption(select, state.size);
     select.addEventListener('change', function () {
-      state.size = +select.value;
-      writeSize(state.size);
-      state.page = 1;
-      render();
+      applySize(select.value);
     });
     sizeWrap.appendChild(select);
+    var custom = el('input', 'xbgd-fcustom');
+    custom.type = 'number';
+    custom.min = '1';
+    custom.max = '1000';
+    custom.placeholder = '自定义';
+    custom.title = '输入 1～1000 的整数，回车或移开后生效';
+    custom.value = (state.size > 0 && SIZES.indexOf(state.size) < 0) ? String(state.size) : '';
+    custom.addEventListener('change', function () {
+      if (custom.value.trim() === '') return;
+      if (!applySize(custom.value)) custom.value = '';
+    });
+    sizeWrap.appendChild(custom);
     node.appendChild(count);
     node.appendChild(pages);
     node.appendChild(sizeWrap);
@@ -486,7 +522,9 @@
       var cur = state.page;
       if (total === state.rows.length) p.count.textContent = '共 ' + total + ' 项';
       else p.count.textContent = '筛选出 ' + total + ' / ' + state.rows.length + ' 项';
+      ensureSizeOption(p.select, state.size);
       p.select.value = String(state.size);
+      p.custom.value = (state.size > 0 && SIZES.indexOf(state.size) < 0) ? String(state.size) : '';
       p.pages.textContent = '';
       if (last <= 1) return;
       p.pages.appendChild(pageButton('‹', cur - 1, cur <= 1 ? 'is-disabled' : '', '上一页'));

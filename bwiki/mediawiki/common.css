@@ -3265,6 +3265,8 @@ table.xbgd-fhier td.xbgd-fhier-b{width:140px}
 .xbgd-fsize{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:400}
 .xbgd-fsize select{height:30px;padding:0 10px;border:1px solid var(--xb-line-2);border-radius:999px;background:var(--xb-paper);color:var(--xb-ink);font:inherit;font-size:13px;cursor:pointer}
 .xbgd-fsize select:focus-visible{outline:2px solid var(--xb-honey-deep);outline-offset:2px}
+.xbgd-fsize input.xbgd-fcustom{width:68px;height:30px;padding:0 10px;border:1px solid var(--xb-line-2);border-radius:999px;background:var(--xb-paper);color:var(--xb-ink);font:inherit;font-size:13px;box-sizing:border-box}
+.xbgd-fsize input.xbgd-fcustom:focus-visible{outline:2px solid var(--xb-honey-deep);outline-offset:2px}
 
 /* -- 结果表格（沿用 wikitable 木牌表头与 headerSort 箭头） -- */
 .xbgd-filter-list{overflow-x:auto}
