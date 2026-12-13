@@ -145,6 +145,7 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 │  ├─ openapi.json               # 导出的 OpenAPI 规范
 │  └─ assets/                    # README 预览截图（Git LFS）
 ├─ scripts/                      # 开发辅助脚本（本地验收）
+├─ bwiki/                        # BWIKI 线上模板 / JS / 页面源码与同步优化工具（见 bwiki/README.md）
 ├─ .gitattributes                # Git LFS 与换行规则
 ├─ .gitignore
 └─ .editorconfig

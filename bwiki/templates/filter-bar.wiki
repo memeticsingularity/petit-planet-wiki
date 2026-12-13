@@ -1,0 +1,26 @@
+<includeonly>{{ResourceLoader|MediaWiki:XbgdFilter.js}}<div class="xbgd-fbar" data-search="{{{搜索|搜索名称（空格分隔多个关键词）}}}"><span class="xbgd-fbar-loading">筛选脚本加载中…</span></div></includeonly><noinclude>{{面包屑|模板}}[[分类:模板]]
+图鉴筛选页（xx筛选）的工具栏：加载 [[MediaWiki:XbgdFilter.js]]，并显示名称搜索框、「清空条件」、结果数、每页条数与分页（表格下方会再显示一份分页）。按钮用 [[模板:筛选按钮]]。
+
+==用法==
+<pre>
+{{筛选器|搜索=搜索框里的提示文字}}
+</pre>
+放在筛选按钮表格与结果表格之间。结果表格写成：
+<pre>
+<div class="xbgd-filter-list">
+{|class="xbgd-ftable wikitable" style="width:100%;text-align:center"
+|-class="freeze"
+! class="unsortable" | 不参与排序的列
+! 名称
+…（#ask 的 template 行模板输出的数据行）
+|}
+</div>
+</pre>
+* 数据行带 <code>data-param组号="值1,值2"</code> 供按钮筛选，带 <code>data-name="名称"</code> 供搜索框匹配（没有时取行内第一个链接的标题）。
+* 点击表头排序（升序 → 降序 → 恢复原顺序），带 <code>class="unsortable"</code> 的列不参与排序。
+* 每页条数（50 / 100 / 200 / 500 / 全部）记在浏览器里，各筛选页共用。
+* 与 [[模板:勾勾册]] 同页时，勾勾册按筛选结果（含所有分页）统计。
+
+==使用页面==
+[[生物筛选]]、[[植物筛选]]、[[种植材料筛选]]、[[食物筛选]]、[[家具筛选]]、[[服饰筛选]]、[[服饰套装]]、[[杂物筛选]]、[[消耗品筛选]]、[[道具筛选]]、[[小栖地筛选]]
+</noinclude>

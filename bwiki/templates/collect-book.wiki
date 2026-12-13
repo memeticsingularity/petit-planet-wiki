@@ -1,0 +1,18 @@
+<includeonly>{{ResourceLoader|MediaWiki:XbgdCollect.js}}<div class="xbgd-collect" data-collectlist="{{{1|}}}"><div class="xbgd-collect-head"><b class="xbgd-collect-title">{{{标题|勾勾册}}}</b><span class="xbgd-collect-count">已收集 <b class="xbgd-collect-done">…</b> / <span class="xbgd-collect-total">…</span>（<span class="xbgd-collect-pct">0</span>%），还差 <span class="xbgd-collect-rest">…</span> 个</span><span class="xbgd-collect-count xbgd-collect-count--shown">筛选结果 <span class="xbgd-collect-shown">…</span> 个，已收集 <span class="xbgd-collect-shown-done">…</span> 个</span></div><div class="xbgd-collect-bar"><span class="xbgd-collect-fill"></span></div><div class="xbgd-collect-tools"><span class="xbgd-collect-btn is-on" data-view="all">全部</span><span class="xbgd-collect-btn" data-view="todo">未收集</span><span class="xbgd-collect-btn" data-view="done">已收集</span><span class="xbgd-collect-sep"></span><span class="xbgd-collect-btn" data-act="check">勾选筛选结果</span><span class="xbgd-collect-btn" data-act="uncheck">取消筛选结果</span><span class="xbgd-collect-btn xbgd-collect-btn--danger" data-act="clear">清空记录</span></div><div class="xbgd-collect-note">{{#if:{{{说明|}}}|{{{说明}}} }}<span class="xbgd-collect-store">勾勾册加载中…</span></div></div></includeonly><noinclude>{{面包屑|模板}}[[分类:模板]]
+收集记录面板（勾勾册）：点击表格每行的方框标记「已收集」，面板统计总数、已收集数与筛选结果（与 [[模板:筛选器]] 同页时含所有分页）。脚本为 [[MediaWiki:XbgdCollect.js]]，由本模板按需加载，样式在 [[MediaWiki:Common.css]]「勾勾册」一节。
+
+已登录时记录保存在账号的用户选项（Wiki 数据）里，换设备登录也能看到；未登录时只保存在当前浏览器，登录后打开页面会自动并入账号。
+
+==用法==
+<pre>
+{{勾勾册|列表名|标题=生物勾勾册|说明=可选的说明文字}}
+</pre>
+* 第 1 个参数：列表名（英文、数字或短横线），同一列表名的页面共享同一份记录，如 <code>creature</code>、<code>plant</code>、<code>food</code>。
+* 表格行需带 <code>class="xbgd-collect-row" data-collectlist="列表名" data-collect="页面名"</code>；勾选框插入该行 <code>class="xbgd-collect-cell"</code> 的单元格（没有时插入第一格）。
+* 「全部 / 未收集 / 已收集」切换显示；「勾选筛选结果」「取消筛选结果」作用于当前筛选结果的全部行（含其他分页）。
+
+==使用页面==
+* [[生物筛选]]（creature）
+* [[植物筛选]]（plant）
+* [[食物筛选]]（food）
+</noinclude>

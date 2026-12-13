@@ -1,0 +1,24 @@
+<includeonly>
+|-class="divsort xbgd-collect-row" data-collectlist="creature" data-collect="{{{1|}}}" data-param1="{{{4|}}}" data-param2="{{{5|}}}" data-param3="{{{6|}}}" data-param4="{{{3|}}}" data-param5="{{{7|}}}" data-param6="{{{8|}}}" data-param7="{{{9|}}}" data-param8="{{{10|}}}" data-param9="{{{11|}}}" data-param10="{{{12|}}}" data-param11="{{#explode:{{{17|}}}|-|0}}" data-param12="{{#explode:{{{17|}}}|-|1}}" data-param13="{{#ifeq:{{{16|}}}|是|已收录|未收录}}" data-name="{{#if:{{{2|}}}|{{{2}}}|{{{1|}}}}}"
+|class="xbgd-collect-cell"|
+| {{图标|{{#if:{{{2|}}}|{{{2}}}|{{{1|}}}}}|链接={{{1|}}}|稀有度={{#if:{{{3|}}}|{{{3}}}|1}}|尺寸=中}}
+| class="hidden-xs" | {{#ifeq:{{{13|}}}|999||{{{13|}}}}}
+| {{{5|}}}{{#if:{{{6|}}}|<br><small>{{{6}}}</small>}}
+| {{#arraymap:{{{7|}}}|,|@|@|<br>}}
+| {{{8|}}}
+| {{{9|}}}
+| {{#arraymap:{{{10|}}}|,|@|@|、}}
+| class="hidden-xs" | {{{11|}}}
+| class="hidden-xs" | {{{17|}}}
+| class="hidden-xs" | {{#arraymap:{{{12|}}}|,|@|@|<br>}}
+| class="hidden-xs" | {{{14|}}}
+| class="hidden-xs" | {{{15|}}}
+</includeonly><noinclude>{{面包屑|生物筛选}}[[分类:模板]]
+[[生物筛选]] 的表格行（[[模板:筛选按钮]] 按 <code>data-param组号</code> 筛选，搜索框匹配 <code>data-name</code>），由 <code>#ask</code> 的 <code>template=生物筛选/行</code> 调用，并带 [[模板:勾勾册]] 的勾选框（列表 <code>creature</code>）。
+
+参数依次为：1 页面、2 名称、3 稀有度、4 类别、5 类型、6 细分、7 出没地、8 出没时间、9 活跃天气、10 活跃季节、11 产地、12 分组、13 编号、14 体长、15 售价、16 万象收藏、17 万象展台。
+
+表格列：收集、生物、编号、类型、出没地、出没时间、活跃天气、活跃季节、地区、万象展台、分组、体长、售价。
+
+筛选组：1 类别、2 类型、3 细分、4 稀有度、5 出没地、6 出没时间、7 活跃天气、8 活跃季节、9 地区、10 分组、11 展馆、12 展台分区、13 万象收藏。第 6 至 9 组按图鉴标注的值筛选。多值由 #ask 用半角逗号分隔；「全天」「任意天气」「全年」「全地区」各自匹配对应按钮。
+</noinclude>

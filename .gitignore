@@ -54,3 +54,7 @@ yarn-error.log*
 artifacts/
 artifacts_*
 *.tmp
+
+# BWIKI 本地原型与预览截图（仅保留在 artifacts/，不入库）
+bwiki/docs/assets/
+bwiki/**/*.png

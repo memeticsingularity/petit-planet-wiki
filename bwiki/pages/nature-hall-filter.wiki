@@ -1,0 +1,94 @@
+{{面包屑|生物筛选}}
+{{提示|绿色|宽度=100%|自然馆收录全部 96 种陆生生物。点击展台分区或类型即可筛选，勾选方框与「生物筛选」共用同一份勾勾册进度。}}
+<div class="xbgd-filter-v2">
+{|class="wikitable xbgd-filter" style="width:100%"
+|-
+! width=90 | 查看全部
+|
+{{筛选按钮|0|查看全部}}
+|-
+! 展台分区
+|
+{{筛选按钮|12|树林区、花园区、草地区、滨水区、鼠妇洞穴区、萤火虫洞穴区、沙漠区}}
+|-
+! 类型
+|
+{{筛选按钮|2|昆虫、陆生节肢动物、陆生软体动物、陆生爬行动物}}
+|-
+! 细分
+|
+{{筛选按钮|3|甲虫、蝴蝶、飞蛾、蜻蜓、蜂、蚁、螳螂、蚜虫|限定=2:昆虫}}
+{{筛选按钮|3|鼠妇、马陆|限定=2:陆生节肢动物}}
+{{筛选按钮|3|蜗牛|限定=2:陆生软体动物}}
+{{筛选按钮|3|蜥蜴|限定=2:陆生爬行动物}}
+|-
+! 出没地
+|
+{{筛选按钮|5|空中、树木枝干上、草地、花朵附近、河流、灌木丛附近、矿石、作物附近、崖壁}}
+|-
+! 稀有度
+|
+{{筛选按钮|4|1#<span class="xbgd-filter-dot" style="background:rgb(203,202,198)"></span>白色、4#<span class="xbgd-filter-dot" style="background:rgb(159,132,165)"></span>紫色、5#<span class="xbgd-filter-dot" style="background:rgb(211,166,60)"></span>金色}}
+|-
+! 出没时间
+|
+{{筛选按钮|6|全天、白天、夜晚}}
+|-
+! 活跃天气
+|
+{{筛选按钮|7|任意天气、雨天、雪天}}
+|-
+! 活跃季节
+|
+{{筛选按钮|8|全年、春季、夏季、冬季}}
+|-
+! 地区
+|
+{{筛选按钮|9|全地区、禾夏、塔法、沐雪季星屿特产、塔法T31区星屿特产、禾夏H83区星屿特产}}
+|}
+{{勾勾册|creature|标题=生物勾勾册}}
+{{筛选器|搜索=搜索名称（空格分隔多个关键词）}}
+<div class="xbgd-filter-list">
+{|class="xbgd-ftable wikitable" style="width:100%;text-align:center"
+|-class="freeze"
+! class="unsortable" style="width:52px" | 收集
+! 生物
+! class="hidden-xs" | 编号
+! 类型
+! 出没地
+! 出没时间
+! 活跃天气
+! 活跃季节
+! class="hidden-xs" | 地区
+! class="hidden-xs" | 万象展台
+! class="hidden-xs" | 分组
+! class="hidden-xs" | 体长
+! class="hidden-xs" | 售价
+{{#ask:[[分类:生物]][[类别::陆生生物]]
+|?名称
+|?稀有度
+|?类别
+|?类型
+|?细分
+|?出没地
+|?出没时间
+|?活跃天气
+|?活跃季节
+|?产地
+|?分组
+|?编号
+|?体长
+|?售价
+|?万象收藏
+|?万象展台
+|sort=编号
+|template=生物筛选/行
+|format=template
+|link=none
+|valuesep=,
+|limit=200
+|searchlabel=
+}}
+|}
+</div>
+</div>

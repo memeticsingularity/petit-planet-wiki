@@ -1,0 +1,67 @@
+{
+  "site": "https://wiki.biligame.com/xbgd",
+  "api": "https://wiki.biligame.com/xbgd/api.php",
+  "description": "星布谷地 BWIKI 代码本地镜像清单。path 相对于 bwiki/ 目录；title 为线上完整页面标题。",
+  "pages": [
+    {
+      "title": "模板:筛选按钮",
+      "path": "templates/filter-button.wiki",
+      "group": "filter",
+      "note": "图鉴筛选按钮：支持通配符、上级限定（data-scope）与同组交集"
+    },
+    {
+      "title": "模板:筛选器",
+      "path": "templates/filter-bar.wiki",
+      "group": "filter",
+      "note": "筛选工具栏容器：通过 ResourceLoader 加载 XbgdFilter.js"
+    },
+    {
+      "title": "MediaWiki:XbgdFilter.js",
+      "path": "mediawiki/xbgd-filter.js",
+      "group": "filter",
+      "note": "图鉴筛选核心脚本：按钮筛选、搜索、表头排序、分页、计数与外部钩子"
+    },
+    {
+      "title": "生物筛选",
+      "path": "pages/creature-filter.wiki",
+      "group": "filter",
+      "note": "生物图鉴筛选页：层级筛选表 + 展馆/展台 + 三个 #ask 查询"
+    },
+    {
+      "title": "模板:生物筛选/行",
+      "path": "templates/creature-filter-row.wiki",
+      "group": "filter",
+      "note": "生物筛选结果行模板：输出 data-param* 与 data-name 供筛选脚本读取"
+    },
+    {
+      "title": "模板:勾勾册",
+      "path": "templates/collect-book.wiki",
+      "group": "collect",
+      "note": "收集进度与已收集/未收集视图切换"
+    },
+    {
+      "title": "MediaWiki:XbgdCollect.js",
+      "path": "mediawiki/xbgd-collect.js",
+      "group": "collect",
+      "note": "勾勾册本地收集记录脚本，监听 xbgd.filter.update"
+    },
+    {
+      "title": "MediaWiki:Xbgd header.css",
+      "path": "mediawiki/xbgd-header.css",
+      "group": "style",
+      "note": "全站木牌页头样式（MediaWiki: 命名空间注意保留原文件名空格）"
+    },
+    {
+      "title": "MediaWiki:Common.css",
+      "path": "mediawiki/common.css",
+      "group": "style",
+      "note": "全站公共样式：wikitable 木牌圆角表格、.freeze 吸顶表头与筛选系统布局（REQ-001）"
+    },
+    {
+      "title": "自然馆筛选",
+      "path": "pages/nature-hall-filter.wiki",
+      "group": "filter",
+      "note": "试验页（REQ-003）：96 种陆生生物，复用生物筛选/行与 creature 勾勾册，承载折叠筛选与表格修复验证"
+    }
+  ]
+}
