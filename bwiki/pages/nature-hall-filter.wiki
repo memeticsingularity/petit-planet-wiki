@@ -28,7 +28,7 @@
 |-
 ! 稀有度
 |
-{{筛选按钮|4|1#<span class="xbgd-filter-dot" style="background:rgb(203,202,198)"></span>白色、4#<span class="xbgd-filter-dot" style="background:rgb(159,132,165)"></span>紫色、5#<span class="xbgd-filter-dot" style="background:rgb(211,166,60)"></span>金色}}
+{{筛选按钮|4|1#白色、4#紫色、5#金色}}
 |-
 ! 出没时间
 |
