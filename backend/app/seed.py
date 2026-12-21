@@ -120,6 +120,7 @@ def _upsert_entry(
             "facets",
             "tags",
             "source",
+            "extra",
             "is_new",
             "is_stub",
             "sort_order",

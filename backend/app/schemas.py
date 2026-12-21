@@ -85,6 +85,7 @@ class EntrySummary(BaseModel):
 
 class EntryDetail(EntrySummary):
     description: str = ""
+    extra: dict[str, Any] = Field(default_factory=dict, description="菜肴配方、升阶与首次探索等扩展资料")
     source: dict[str, Any] = Field(default_factory=dict)
     related: list[EntrySummary] = Field(default_factory=list)
 

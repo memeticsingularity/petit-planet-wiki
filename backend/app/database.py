@@ -71,4 +71,8 @@ def ensure_columns() -> list[str]:
         with engine.begin() as connection:
             connection.execute(text("ALTER TABLE entries ADD COLUMN facets JSON"))
         added.append("entries.facets")
+    if "extra" not in columns:
+        with engine.begin() as connection:
+            connection.execute(text("ALTER TABLE entries ADD COLUMN extra JSON"))
+        added.append("entries.extra")
     return added

@@ -8,7 +8,7 @@ def test_health(client: TestClient) -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "ok"
-    assert body["entry_count"] == 720
+    assert body["entry_count"] == 725
 
 
 def test_collection_overview(client: TestClient) -> None:
@@ -16,11 +16,11 @@ def test_collection_overview(client: TestClient) -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["meta"]["published_category_count"] == 3
-    assert body["meta"]["entry_count"] == 720
+    assert body["meta"]["entry_count"] == 725
     categories = {item["slug"]: item for item in body["categories"]}
     assert categories["plants"]["entry_count"] == 215
     assert categories["creatures"]["entry_count"] == 335
-    assert categories["dishes"]["entry_count"] == 170
+    assert categories["dishes"]["entry_count"] == 175
     assert categories["furniture"]["status"] == "planned"
 
 
@@ -63,6 +63,21 @@ def test_missing_entry_returns_404(client: TestClient) -> None:
     response = client.get("/api/v1/entries/plants/not-a-real-entry")
     assert response.status_code == 404
     assert "未找到条目" in response.json()["detail"]
+
+
+def test_dish_detail_has_recipe_and_discovery(client: TestClient) -> None:
+    response = client.get("/api/v1/entries/dishes/he-xia-mi-mai-nai")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["number"] == "085"
+    assert body["kind_label"] == "招牌"
+    assert body["is_stub"] is False
+    assert body["extra"]["rarity_label"] == "蓝色"
+    assert "乡曲" in body["extra"]["discovery"]
+    recipe = body["extra"]["recipe"]
+    assert recipe["cookware"] == "榨汁机"
+    assert recipe["upgrade_slug"] == "mian-mian-mai-nai"
+    assert [item["name"] for item in recipe["ingredients"]] == ["小麦", "稻米", "奶"]
 
 
 def test_filter_entries(client: TestClient) -> None:

@@ -264,6 +264,7 @@ def entry_detail(db: Session, category_slug: str, entry_slug: str) -> EntryDetai
     return EntryDetail(
         **_entry_summary(entry).model_dump(),
         description=entry.description,
+        extra=entry.extra or {},
         source=entry.source or {},
         related=[_entry_summary(item) for item in related],
     )

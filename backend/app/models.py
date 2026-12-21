@@ -111,6 +111,8 @@ class Entry(TimestampMixin, Base):
     facets: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     tags: Mapped[list[str]] = mapped_column(JSON, default=list)
     source: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    # 详情页扩展结构（如菜肴的配方食材、升阶目标、首次探索文本、BWIKI 品质）
+    extra: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
     is_new: Mapped[bool] = mapped_column(Boolean, default=False)
     is_stub: Mapped[bool] = mapped_column(Boolean, default=False)
     sort_order: Mapped[int] = mapped_column(Integer, default=0)
