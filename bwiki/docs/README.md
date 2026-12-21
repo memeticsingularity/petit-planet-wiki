@@ -52,3 +52,4 @@ bwiki/docs/
 | [REQ-001](requirements/REQ-001-filter-table-responsive-sticky-header.md) | 筛选表格窗口尺寸自适应与吸顶表头异常优化 | 评审中 | P1 | [DEV-001](devlogs/DEV-001-2026-12-13-filter-table-rendering-investigation.md) |
 | [REQ-002](requirements/REQ-002-creature-filter-layout-ux.md) | 生物筛选页布局与筛选交互友好化优化（折叠筛选、吸顶工具栏、可选左右侧栏） | 评审中 | P1 | [DEV-002](devlogs/DEV-002-2026-12-13-creature-filter-layout-prototype.md) |
 | [REQ-003](requirements/REQ-003-nature-hall-filter-pilot.md) | 自然馆筛选试验页（96 种陆生生物，REQ-001/002 灰度验证页） | 开发中 | P1 | [DEV-003](devlogs/DEV-003-2026-12-13-nature-hall-data-and-preview.md) |
+| [REQ-004](requirements/REQ-004-dish-detail-collect-checkbox.md) | 菜品详情页勾勾册打勾与列表 / 筛选联动 | 开发中（待推送） | P1 | [DEV-004](devlogs/DEV-004-2026-12-21-dish-detail-collect-linkage.md) |

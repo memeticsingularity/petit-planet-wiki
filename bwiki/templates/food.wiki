@@ -1,0 +1,178 @@
+<includeonly>{{ResourceLoader|ext.gadget.XbgdCodex|isModule=true}}{{#vardefine:名称|{{{名称|{{PAGENAME}}}}}}}{{#vardefine:来源甲|{{#ask:[[集齐奖励::{{#var:名称}}]]|link=none|format=array|limit=100}}}}{{#vardefine:来源乙|{{#ask:[[礼包内容::{{#var:名称}}]]|link=none|format=array|limit=100}}}}{{#vardefine:来源|{{#var:来源甲}}{{#if:{{#var:来源甲}}|{{#if:{{#var:来源乙}}|,}}}}{{#var:来源乙}}}}{{#vardefine:纪念礼友邻|{{#ask:[[友邻纪念礼::{{#var:名称}}]]|link=none|format=array|limit=100}}}}{{#arraydefine:相关友邻甲|{{{相关友邻|}}}|、}}{{#arraydefine:相关友邻乙|{{#if:{{#var:名称}}|{{#ask:[[喜爱::{{#var:名称}}]]|link=none|format=array|limit=100}}}}|,}}{{#arrayunion:相关友邻全|相关友邻甲|相关友邻乙}}{{#vardefine:相关友邻|{{#arrayprint:相关友邻全|、}}}}{{#vardefine:布景小栖地|{{#ask:[[布景物品::{{#var:名称}}]]|link=none|format=array|limit=100}}}}{{#vardefine:用途甲|{{#ask:[[制作材料::{{#var:名称}}]]|link=none|format=array|limit=100}}}}{{#vardefine:用途乙|{{#ask:[[食材::{{#var:名称}}]]|link=none|format=array|limit=100}}}}{{#vardefine:用途|{{#var:用途甲}}{{#if:{{#var:用途甲}}|{{#if:{{#var:用途乙}}|,}}}}{{#var:用途乙}}}}{{#vardefine:相关反向|{{#ask:[[相关物品::{{FULLPAGENAME}}]]|link=none|format=array|limit=100}}}}{{#vardefine:菜品分类|{{#if:{{{细分|}}}|{{{细分}}}|{{{类型|}}}}}}}{{#set:
+|名称={{#var:名称}}
+|编号={{#if:{{{编号|}}}|{{{编号}}}|999}}
+|大类=菜肴
+|类别={{{类别|}}}
+|类型={{{类型|}}}
+|细分={{{细分|}}}
+|稀有度={{{稀有度|}}}
+|获得途径={{{获得途径|}}}|+sep=、
+|售价={{{售价|}}}
+|分组={{{分组|}}}
+|万象收藏={{{万象收藏|}}}
+|收藏积分={{{收藏积分|}}}
+|实装版本={{{实装版本|}}}
+|星屿掉落={{{星屿掉落|}}}|+sep=、
+|相关友邻={{#var:相关友邻}}|+sep=、
+|相关物品={{{相关物品|}}}|+sep=、
+|分类={{#var:菜品分类}}
+|难度={{{难度|}}}
+|厨具={{{厨具|}}}
+|体力恢复={{{体力恢复|}}}
+|标签={{{标签|}}}|+sep=、
+|星系风味={{{星系风味|}}}|+sep=、
+|调味={{{调味|}}}|+sep=、
+|秘方={{{秘方|}}}
+|食用效果={{#arraymap:{{{食用效果|}}}|、|@|{{#explode:@|*|0}}|、}}|+sep=、
+|菜品分类={{#var:菜品分类}}
+|食材配方={{{食材|}}}
+|食用效果详情={{{食用效果|}}}
+|烹饪时间={{{烹饪时间|}}}
+|烹饪能力={{{烹饪能力|}}}
+|概率升阶={{{概率升阶|}}}
+|菜谱获得途径={{{菜谱获得途径|}}}|+sep=、
+}}{{#if:{{{食材|}}}|{{#css:
+.xbgd-it-tag.xbgd-it-ft{align-items:center}
+.xbgd-it-ft-i{display:inline-flex;flex:none;align-items:center;justify-content:center;width:18px;height:18px;margin:0 5px 0 -6px;border-radius:50%;background:#B59B6E;line-height:0;vertical-align:middle}
+.xbgd-it-ft-i img{display:block;max-width:13px;max-height:13px;object-fit:contain}
+.xbgd-it-tag--r4 .xbgd-it-ft-i{background:#9F84A5}
+.xbgd-it-tag--r5 .xbgd-it-ft-i{background:#C99A2E}
+.xbgd-food-any{display:inline-block;margin-left:4px;padding:0 5px;border-radius:4px;background:#EFE3C8;color:#7A6A4C;font-size:11px;line-height:1.6;vertical-align:middle;white-space:nowrap;cursor:help}
+body.xbgd-night .xbgd-food-any{background:#2E3466;color:#E4DCC0}
+.xbgd-food-avail{margin:-2px 0 12px;padding:10px 16px;border:1px solid #e8e0cf;border-radius:12px;background:#fffdf7;font-size:13px;line-height:1.75}
+.xbgd-food-t{margin-bottom:2px;font-size:12px;color:#8C8674;letter-spacing:.08em}
+.xbgd-food-row{display:flex;gap:12px;padding:4px 0;border-top:1px dashed #eee5d2}
+.xbgd-food-t+.xbgd-food-row{border-top:0}
+.xbgd-food-k{display:inline-flex;flex:none;align-items:center;align-self:flex-start;min-width:6.5em;font-weight:600;color:#5d5340}
+.xbgd-food-k .xbgd-it-ft-i{margin:0 6px 0 0}
+.xbgd-food-v{min-width:0}
+.xbgd-food-g{display:inline-block;margin-right:14px}
+.xbgd-food-v a{white-space:nowrap}
+.xbgd-food-c{display:inline-block;margin-right:6px;padding:0 7px;border-radius:5px;background:#EFE3C8;color:#3F3626;font-weight:700;line-height:1.65;white-space:nowrap}
+.xbgd-food-v .xbgd-food-c a{color:#3F3626!important}
+.xbgd-food-v .xbgd-food-r3 a{color:#4F8A93!important}
+.xbgd-food-v .xbgd-food-r4 a{color:#86668E!important}
+.xbgd-food-v .xbgd-food-r5 a,.xbgd-food-v .xbgd-food-r6 a{color:#A87A12!important}
+@media (max-width:600px){.xbgd-food-row{display:block}.xbgd-food-k{display:flex;margin-bottom:2px}.xbgd-food-g{display:inline;margin-right:10px} }
+}}}}{{面包屑|菜肴}}{{#if:{{#var:名称}}|[[分类:食物]]{{#if:{{{类别|}}}|[[分类:{{{类别}}}]]}}}}
+
+==基本信息==
+<div class="xbgd-it"><div class="xbgd-it-head"><div class="xbgd-it-title">{{#if:{{{编号|}}}|<span class="xbgd-it-no">{{padleft:{{{编号|}}}|3|0}}</span>}}{{#if:{{#switch:{{{稀有度|}}}|1|3|4|5|6=1}}|<span class="xbgd-it-q xbgd-it-q--r{{{稀有度|}}}" title="稀有度：{{#switch:{{{稀有度|}}}|1=白色|3=蓝色|4=紫色|5=金色|6=奇迹}}"><span class="xbgd-it-q-bg">[[File:{{#ifeq:{{{稀有度|}}}|6|Bg_Quality_Prismatic|txvx_commmon_littleline_1}}.png|link=|alt=]]</span><span class="xbgd-it-q-star">[[File:LayoutIcon_49.png|link=|alt=]]</span></span>}}<span class="xbgd-it-name">{{#var:名称}}</span><span class="xbgd-it-kind">{{#if:{{{类型|}}}|{{{类型|}}}|{{{类别|}}}}}{{#if:{{{细分|}}}|&#32;·&#32;{{{细分|}}}}}</span></div><div class="xbgd-it-badges">{{#if:{{{难度|}}}|<span class="xbgd-it-badge">{{{难度|}}}</span>}}{{#if:{{{收藏积分|}}}|<span class="xbgd-it-badge xbgd-it-score">[[File:LayoutIcon_49.png|14px|link=|alt=]]收藏积分 +{{{收藏积分|}}}</span>}}<span class="xbgd-dish-collect" data-collect-list="food" data-collect-key="{{#var:名称}}"></span></div></div><!--
+--><div class="xbgd-it-body"><div class="xbgd-it-pic">{{物品图片|{{{图片|{{#var:名称}}}}}|稀有度={{{稀有度|}}}}}</div><!--
+--><div class="xbgd-it-main">{{#if:{{{体力恢复|}}}{{{描述|}}}|<div class="xbgd-it-desc">{{#if:{{{体力恢复|}}}|<div class="xbgd-it-power">增加 {{{体力恢复|}}} 力气</div>}}{{{描述|}}}</div>}}<!--
+--><div class="xbgd-it-rows">{{#if:{{{类别|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">[[File:Icon_Common_Tab_All_S.png|16px|link=|alt=]]类别</div><div class="xbgd-it-v">{{{类别|}}}</div></div>}}<!--
+-->{{#if:{{{星系风味|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">星系风味</div><div class="xbgd-it-v">{{#arraymap:{{{星系风味|}}}|、|@|<span class="xbgd-it-tag">{{#ifeq:@|星屿特产|<span class="xbgd-it-gx">[[File:星系标识 星屿特产.png|18px|link=|alt=]]</span>|{{#switch:{{#sub:@|0|2}}|禾夏|塔法=<span class="xbgd-it-gx">[[File:星系标识 {{#sub:@|0|2}}.png|18px|link=|alt=]]</span>}}}}@</span>|&#32;}}</div></div>}}<!--
+-->{{#if:{{{厨具|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">[[File:LayoutIcon_203.png|16px|link=|alt=]]厨具</div><div class="xbgd-it-v">{{#switch:{{{厨具|}}}|煮锅|烤箱|榨汁机=<span style="display:inline-flex;align-items:center;gap:5px">[[File:{{{厨具}}}.png|24x24px|link=|alt=]]{{{厨具}}}</span>|#default={{{厨具|}}}}}</div></div>}}<!--
+-->{{#if:{{{食材|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">[[File:Icon_CookType_All.png|16px|link=|alt=]]食材</div><div class="xbgd-it-v">{{#arraymap:{{{食材|}}}|、|@|{{#arraymap:{{#explode:@|*|0}}|/|%|{{#vardefine:食材名|{{#switch:{{#sub:%|0|2}}|紫色|金色={{#sub:%|2}}|#default=%}}}}{{#vardefine:食材物品|{{#switch:{{#var:食材名}}|稻米=水稻|#default={{#var:食材名}}}}}}{{#vardefine:食材图|{{食材类别|{{#var:食材名}}|图标}}}}{{#if:{{#var:食材图}}|<span class="xbgd-it-tag xbgd-it-ft {{#switch:{{#sub:%|0|2}}|紫色=xbgd-it-tag--r4|金色=xbgd-it-tag--r5}}"><span class="xbgd-it-ft-i">[[File:{{#var:食材图}}|13x13px|link=|alt=]]</span>%{{#switch:{{#var:食材名}}|蔬菜|水果|谷物|鱼|虾|蟹=类|#default=}}&nbsp;×&nbsp;{{#explode:@|*|1}}</span>|{{#if:{{filepath:{{#var:食材物品}}.png}}|{{图标|{{#var:食材物品}}|{{#explode:@|*|1}}|稀有度={{#switch:{{#sub:%|0|2}}|紫色=4|金色=5|#default=}}|文字=%|链接={{#ifexist:{{#var:食材物品}}|{{#var:食材物品}}|无}}}}{{#switch:{{#sub:%|0|2}}|紫色|金色=|#default=<span class="xbgd-food-any" title="白色、蓝色、紫色、金色的该食材均可使用">全稀有度</span>}}|<span class="xbgd-it-tag {{#switch:{{#sub:%|0|2}}|紫色=xbgd-it-tag--r4|金色=xbgd-it-tag--r5}}">%&nbsp;×&nbsp;{{#explode:@|*|1}}</span>}}}}|&#32;/&#32;}}|&#32;}}</div></div>}}<!--
+-->{{#if:{{{标签|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">标签</div><div class="xbgd-it-v">{{#arraymap:{{{标签|}}}|、|@|<span class="xbgd-it-tag">@</span>|&#32;}}</div></div>}}<!--
+-->{{#if:{{{调味|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">调味</div><div class="xbgd-it-v">{{{调味|}}}</div></div>}}<!--
+-->{{#if:{{{烹饪时间|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">烹饪时间</div><div class="xbgd-it-v">{{{烹饪时间|}}}</div></div>}}<!--
+-->{{#if:{{{烹饪能力|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">烹饪能力</div><div class="xbgd-it-v">Lv.{{{烹饪能力|}}}</div></div>}}<!--
+-->{{#if:{{{概率升阶|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">[[烹饪#菜肴升阶|概率升阶]]</div><div class="xbgd-it-v">{{图标|{{{概率升阶|}}}}}</div></div>}}<!--
+-->{{#vardefine:升阶原菜肴|{{#ask:[[分类:食物]][[概率升阶::{{#var:名称}}]]|sort=编号|order=asc|link=none|format=array|limit=100}}}}{{#if:{{#var:升阶原菜肴}}|<div class="xbgd-it-row"><div class="xbgd-it-k">[[烹饪#菜肴升阶|升阶来源]]</div><div class="xbgd-it-v">{{#arraymap:{{#var:升阶原菜肴}}|,|@|{{图标|@}}|&#32;}}</div></div>}}<!--
+-->{{#if:{{{食用效果|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">食用效果</div><div class="xbgd-it-v">{{#arraymap:{{{食用效果|}}}|、|@|<span class="xbgd-it-effect">{{#explode:@|*|0}}{{#if:{{#explode:@|*|1}}|&nbsp;×&nbsp;{{#explode:@|*|1}}}}</span>|<br>}}{{#if:{{{效果说明|}}}|<div class="xbgd-it-effect-desc">{{{效果说明|}}}</div>}}</div></div>}}<!--
+-->{{#if:{{{秘方|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">秘方</div><div class="xbgd-it-v">{{{秘方|}}}</div></div>}}<!--
+-->{{#if:{{#var:相关友邻}}|<div class="xbgd-it-row"><div class="xbgd-it-k">[[File:Icon_Common_NPC_S.png|16px|link=|alt=]]相关友邻</div><div class="xbgd-it-v">{{#arraymap:{{#var:相关友邻}}|、|@|{{图标|@}}|&#32;}}</div></div>}}<!--
+-->{{#if:{{#var:布景小栖地}}|<div class="xbgd-it-row"><div class="xbgd-it-k">小栖地布景</div><div class="xbgd-it-v">{{#arraymap:{{#var:布景小栖地}}|,|@|[[@]]|、}}</div></div>}}</div><!--
+-->{{#arraydefine:星屿甲|{{{星屿特产|}}}|、}}{{#arraydefine:星屿乙|{{{星屿生物及赶海物|}}}|、}}{{#arraydefine:星屿丙|{{{星屿掉落|}}}|、}}{{#arrayunion:星屿全|星屿甲|星屿乙|星屿丙}}{{#vardefine:星屿来源|{{#arrayprint:星屿全|、}}}}{{#if:{{{获得途径|}}}{{#var:星屿来源}}{{#var:来源}}{{#var:纪念礼友邻}}|<div class="xbgd-it-sec">获得途径</div>}}<!--
+-->{{#if:{{{获得途径|}}}{{#var:星屿来源}}|<div class="xbgd-it-ways">{{#if:{{#var:星屿来源}}|<div class="xbgd-it-way"><span>星海旅行：{{#arrayprint:星屿全|、|_岛_|[[_岛_]]}}</span></div>{{#if:{{{获得途径|}}}|&#32;}}}}{{#arraymap:{{{获得途径|}}}|、|@|<div class="xbgd-it-way">@</div>|&#32;}}</div>}}<!--
+-->{{#if:{{#var:来源}}{{#var:纪念礼友邻}}|<div class="xbgd-it-rows"><!--
+-->{{#if:{{#var:来源}}|<div class="xbgd-it-row"><div class="xbgd-it-k">来源</div><div class="xbgd-it-v">{{#arraymap:{{#var:来源}}|,|@|{{图标|@}}|&#32;}}</div></div>}}<!--
+-->{{#if:{{#var:纪念礼友邻}}|<div class="xbgd-it-row"><div class="xbgd-it-k">友邻纪念礼</div><div class="xbgd-it-v">{{#arraymap:{{#var:纪念礼友邻}}|,|@|{{图标|@}}|&#32;}}</div></div>}}</div>}}<!--
+-->{{#if:{{#var:用途}}{{{分组|}}}{{{售价|}}}{{{实装版本|}}}{{{相关物品|}}}{{#var:相关反向}}|<div class="xbgd-it-sec">资料</div>}}<!--
+--><div class="xbgd-it-rows">{{#if:{{#var:用途}}|<div class="xbgd-it-row"><div class="xbgd-it-k">用途</div><div class="xbgd-it-v">{{#arraymap:{{#var:用途}}|,|@|{{图标|@}}|&#32;}}</div></div>}}<!--
+-->{{#if:{{{分组|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">分组</div><div class="xbgd-it-v">{{{分组|}}}</div></div>}}<!--
+-->{{#if:{{{售价|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">售价</div><div class="xbgd-it-v"><span class="xbgd-it-price">[[File:碎钱.png|20px|link=碎钱|alt=碎钱]]{{{售价|}}}</span></div></div>}}<!--
+-->{{#if:{{{实装版本|}}}|<div class="xbgd-it-row"><div class="xbgd-it-k">实装版本</div><div class="xbgd-it-v">{{{实装版本|}}}</div></div>}}<!--
+-->{{#if:{{{相关物品|}}}{{#var:相关反向}}|<div class="xbgd-it-row"><div class="xbgd-it-k">相关物品</div><div class="xbgd-it-v">{{#arraymap:{{{相关物品|}}}|、|@|{{图标|@}}|&#32;}} {{#arraymap:{{#var:相关反向}}|,|@|{{图标|@}}|&#32;}}</div></div>}}</div><!--
+--></div></div><!--
+-->{{#if:{{{首次探索|}}}|<div class="xbgd-it-notes">{{#if:{{{首次探索|}}}|<div class="xbgd-it-note"><div class="xbgd-it-note-t">首次探索</div>{{{首次探索|}}}</div>}}</div>}}<!--
+--></div>
+{{#arraymap:{{{食材|}}}|、|@|{{#arraymap:{{#explode:@|*|0}}|/|%|{{#set:食材={{#switch:{{#sub:%|0|2}}|紫色|金色={{#sub:%|2}}|#default=%}}}}|}}|}}{{#if:{{{食材|}}}|
+==烹饪==
+{{菜谱流程|名称={{#var:名称}}|图={{#ifexist:file:{{{图片|{{#var:名称}}}}}.png|{{{图片|{{#var:名称}}}}}.png}}|食材={{#arraymap:{{{食材|}}}|、|@|{{#arraymap:{{#explode:@|*|0}}|/|%|{{#vardefine:食材名|{{#switch:{{#sub:%|0|2}}|紫色|金色={{#sub:%|2}}|#default=%}}}}{{#vardefine:食材物品|{{#switch:{{#var:食材名}}|稻米=水稻|#default={{#var:食材名}}}}}}{{#vardefine:食材图|{{食材类别|{{#var:食材名}}|图标}}}}{{#if:{{#var:食材图}}|<span class="xbgd-it-tag xbgd-it-ft {{#switch:{{#sub:%|0|2}}|紫色=xbgd-it-tag--r4|金色=xbgd-it-tag--r5}}"><span class="xbgd-it-ft-i">[[File:{{#var:食材图}}|13x13px|link=|alt=]]</span>%{{#switch:{{#var:食材名}}|蔬菜|水果|谷物|鱼|虾|蟹=类|#default=}}&nbsp;×&nbsp;{{#explode:@|*|1}}</span>|{{#if:{{filepath:{{#var:食材物品}}.png}}|{{图标|{{#var:食材物品}}|{{#explode:@|*|1}}|稀有度={{#switch:{{#sub:%|0|2}}|紫色=4|金色=5|#default=}}|文字=%|链接={{#ifexist:{{#var:食材物品}}|{{#var:食材物品}}|无}}}}{{#switch:{{#sub:%|0|2}}|紫色|金色=|#default=<span class="xbgd-food-any" title="白色、蓝色、紫色、金色的该食材均可使用">全稀有度</span>}}|<span class="xbgd-it-tag {{#switch:{{#sub:%|0|2}}|紫色=xbgd-it-tag--r4|金色=xbgd-it-tag--r5}}">%&nbsp;×&nbsp;{{#explode:@|*|1}}</span>}}}}|&#32;/&#32;}}|&#32;＋&#32;}}|厨具={{{厨具|}}}|分类={{#var:菜品分类}}|体力={{{体力恢复|}}}|效果={{#arraymap:{{{食用效果|}}}|、|@|{{#explode:@|*|0}}{{#if:{{#explode:@|*|1}}|×{{#explode:@|*|1}}}}|、}}}}{{#vardefine:可用食材|{{#arraymap:{{{食材|}}}|、|@|{{#arraymap:{{#explode:@|*|0}}|/|%|{{#if:{{#var:xbgd-food-list-{{#var:名称}}-%}}||{{#vardefine:xbgd-food-list-{{#var:名称}}-%|1}}{{食材类别|%|可用}}}}|}}|}}}}{{#if:{{#var:可用食材}}|<div class="xbgd-food-avail"><div class="xbgd-food-t">可用食材</div>{{#var:可用食材}}</div>}}
+}}
+{{#if:{{{菜谱售价|}}}{{{菜谱获得途径|}}}{{{菜谱|}}}|{{菜谱信息|名称={{#var:名称}}|菜谱={{{菜谱|}}}|秘方={{{秘方|}}}|稀有度={{#if:{{{菜谱稀有度|}}}|{{{菜谱稀有度}}}|{{{稀有度|}}}}}|获得途径={{{菜谱获得途径|}}}|售价={{{菜谱售价|}}}}}}}
+{{#if:{{{分组|}}}|
+==同分组物品==
+分组：'''{{{分组|}}}'''
+
+{{#arraymap:{{#ask:[[分组::{{{分组|}}}]]|sort=编号,稀有度|order=asc,asc|link=none|limit=500|format=array}}|,|@|{{图标|@|尺寸=中}}|&#32;}}
+}}</includeonly><noinclude>{{面包屑|模板}}[[分类:模板]]
+==参数==
+{| class="wikitable"
+! 参数 !! 说明 !! 备注
+|-
+| <code>名称</code> || 物品名，同时决定图片「名称.png」；与页面名相同时不填 || 页面名
+|-
+| <code>编号</code> || 图鉴编号 || 
+|-
+| <code>图片</code> || 图片文件名（不含 .png），与名称不同时填写 || 同名称
+|-
+| <code>类别</code> || 菜肴 或 采集物（树生水果等直接采集的食物），同时作为分类；页面另加 <code>分类:食物</code> || 必填
+|-
+| <code>类型</code> || 背包详情「大类 · 小类」的前半（如 荤菜、甜点、树生水果）；为空时标题下显示类别 || 
+|-
+| <code>细分</code> || 背包详情「大类 · 小类」的后半（如 主食、汤羹、烧烤）；菜品分类取细分，留空时取类型 || 
+|-
+| <code>稀有度</code> || 稀有度数字（1～6），页面显示为 1 白色、3 蓝色、4 紫色、5 金色、6 奇迹（2 暂不显示） || 
+|-
+| <code>描述</code> || 道具说明，换行写 <code><nowiki><br></nowiki></code> || 
+|-
+| <code>获得途径</code> || 获得途径，多项用「、」分隔 || 
+|-
+| <code>售价</code> || 出售获得的碎钱 || 
+|-
+| <code>分组</code> || 游戏内的菜肴套组：主食、甜点、饮品、烧烤、炖菜、汤羹、炒菜、炸物，或奇迹盛宴、暖冬沐雪等活动套组；页面最后列出同分组物品 ||
+|-
+| <code>万象收藏</code> || 收录于万象收藏填「是」 || 
+|-
+| <code>收藏积分</code> || 万象收藏积分 || 
+|-
+| <code>实装版本</code> || 如 1.0 || 
+|-
+| <code>相关物品</code> || 异色款、同一作物的其他品质、跨分类同名或名称相近的物品（同分组的不重复列），用「、」分隔；只在一侧填写，另一侧自动列出 || 
+|-
+| <code>难度</code> || 简单 / 招牌 / 宴客 / 秘制 || 
+|-
+| <code>体力恢复</code> || 食用后增加的力气，描述上方显示为「增加 N 力气」 || 
+|-
+| <code>食用效果</code> || 食用后可能获得的效果，<code>效果名*次数或时长</code>（如 <code>大力敲伐 一阶*6次</code>、<code>快速翻土 一阶*40秒</code>），没有次数或时长时只写效果名；多项用「、」分隔 || 
+|-
+| <code>效果说明</code> || 效果的游戏内说明，换行写 <code><nowiki><br></nowiki></code>；显示在食用效果下方 || 
+|-
+| <code>厨具</code> || 煮锅 / 烤箱 / 榨汁机 || 
+|-
+| <code>食材</code> || <code>食材*数量</code>，用「、」分隔；可填食材类别，「紫色」「金色」前缀按对应稀有度显示，任选其一用「/」分隔（如 <code>素菜/荤菜*1</code>）；谷物、蔬菜、水果、鱼等类别显示类别图标（<code>模板:食材类别</code>），红色水果、绿色蔬菜等颜色类别在「烹饪」一节下方列出可用食材 || 
+|-
+| <code>调味</code> || 咸、甜，多项用「、」分隔 || 
+|-
+| <code>烹饪时间</code> || 如 10秒 || 
+|-
+| <code>烹饪能力</code> || 填写解锁该菜谱所需的烹饪能力等级数字，如 <code>3</code>，显示为 Lv.3 ||
+|-
+| <code>概率升阶</code> || 烹饪时有概率获得的成品名，如时鱼汤填 <code>鲜笃鱼汤</code>。无升阶目标时留空 ||
+|-
+| <code>秘方</code> || 隐藏菜谱填「是」 || 
+|-
+| <code>菜谱</code> || 学会本料理的菜谱名，与默认名不同时填写 || 菜谱:名称（秘方为 秘方:名称）
+|-
+| <code>菜谱稀有度</code> || 与本料理稀有度不同时填写 || 同稀有度
+|-
+| <code>菜谱获得途径</code> || 多项用「、」分隔 || 
+|-
+| <code>菜谱售价</code> || 出售菜谱获得的碎钱；填写后显示「菜谱」一节 || 
+|-
+| <code>标签</code> || 背包「食材」行的标签，如 含鱼、含虾，用「、」分隔；在「食材」下单独一行显示 ||
+|-
+| <code>星系风味</code> || 禾夏风味、塔法风味、诺森风味等 || 
+|-
+| <code>首次探索</code> || 首次做出本菜肴时的提示文本，换行写 <code><nowiki><br></nowiki></code> || 
+|-
+| <code>相关友邻</code> || 相关的友邻（如挚友服、友邻赠礼），用「、」分隔；喜爱该物品的友邻（友邻页 <code>喜爱</code>）自动并入，不必填写；友邻页资料卡与 [[家具筛选]]、[[服饰筛选]] 由此反查 || 可留空
+|}
+
+星屿掉落：所在星屿的星屿特产树木会掉落该物品（生成器只在所有掉落它的树木都是星屿特产时填写），与星屿特产等一起并入获得途径「星海旅行：星屿」。
+
+勾勾册联动（REQ-004）：基本信息标题栏右侧的「勾勾册」打勾钮由 [[MediaWiki:Gadget-XbgdCodex.js]] 渲染，记录键为页面名，与 [[菜肴]]、[[食物筛选]] 共用 <code>food</code> 列表（已登录存账号选项，未登录存浏览器 localStorage）。
+</noinclude>
