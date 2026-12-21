@@ -29,7 +29,7 @@ export interface TableColumn {
   get: (entry: EntrySummary) => string | null;
   width?: string;
   /** 事实列，样式上弱化为正文色。 */
-  kind?: "fact" | "tag";
+  kind?: "fact" | "tag" | "ingredients";
 }
 
 export interface CatalogConfig {
@@ -161,7 +161,9 @@ export function buildCatalogConfig(
 
   if (categorySlug === "dishes") {
     const QUALITY_ORDER = ["白色", "蓝色", "紫色", "金色", "奇迹"];
+    const REQ_ORDER = ["全稀有度通用", "含紫色指定", "含金色指定", "含紫/金色指定", "无烹饪配方"];
     const qualityValues = entries.map((entry) => facet(entry, "品质")).filter(Boolean);
+    const reqValues = entries.map((entry) => facet(entry, "配方要求")).filter(Boolean);
     return {
       defaultView: "gallery",
       cardLabel: "图鉴卡",
@@ -186,10 +188,13 @@ export function buildCatalogConfig(
           ),
         },
         {
-          key: "flavor",
-          label: "调味",
-          get: (entry) => facet(entry, "调味"),
-          options: sortOptions(entries.map((entry) => facet(entry, "调味"))),
+          key: "recipe_req",
+          label: "配方要求",
+          get: (entry) => facet(entry, "配方要求"),
+          options: REQ_ORDER.filter((r) => reqValues.includes(r)).map((r) => ({
+            value: r,
+            label: r,
+          })),
         },
         {
           key: "cookware",
@@ -199,14 +204,19 @@ export function buildCatalogConfig(
         },
       ],
       columns: [
-        { key: "difficulty", label: "难度", get: (entry) => entry.kind_label ?? fact(entry, "难度") },
-        { key: "type", label: "类别", get: (entry) => entry.section.name },
-        { key: "flavor", label: "调味", get: (entry) => facet(entry, "调味") },
-        { key: "cookware", label: "厨具", get: (entry) => facet(entry, "厨具") },
-        { key: "time", label: "烹饪时间", get: (entry) => fact(entry, "烹饪时间") },
-        { key: "stamina", label: "体力", get: (entry) => fact(entry, "体力") },
+        { key: "difficulty", label: "难度", get: (entry) => entry.kind_label ?? fact(entry, "难度"), width: "64px" },
+        {
+          key: "ingredients",
+          label: "食材配方（全稀有度 / 类别 / 指定稀有度）",
+          get: (entry) => fact(entry, "食材配方"),
+          width: "300px",
+          kind: "ingredients",
+        },
+        { key: "cookware", label: "厨具", get: (entry) => facet(entry, "厨具"), width: "76px" },
+        { key: "time", label: "烹饪时间", get: (entry) => fact(entry, "烹饪时间"), width: "82px" },
+        { key: "stamina", label: "体力", get: (entry) => fact(entry, "体力"), width: "64px" },
       ],
-      footnote: "菜肴数据已同步 BWIKI 食物模板；支持输入 085 或 #85 按图鉴编号精确查找。",
+      footnote: "配方浅色=全稀有度通用，虚线带「类」=该类别任选，紫/金色=需指定稀有度；搜索支持食材名（如「茄子」「谷物」）或编号 085。",
     };
   }
 
@@ -281,6 +291,7 @@ export function applyCatalogFilters(
         entry.summary,
         entry.tags.join(" "),
         Object.values(entry.facets ?? {}).join(" "),
+        (entry.facts ?? []).map((item) => `${item.label} ${item.value}`).join(" "),
       ]
         .join(" ")
         .toLowerCase();

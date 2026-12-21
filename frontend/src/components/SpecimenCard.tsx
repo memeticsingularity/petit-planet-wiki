@@ -7,6 +7,7 @@ import { entryPath } from "../lib/format";
 import type { EntrySummary } from "../lib/types";
 import { CollectDot } from "./CollectControls";
 import { QualityBadge, qualityClass, qualityCodeFromLabel } from "./DishDetailBlocks";
+import { IngredientChips } from "./IngredientChips";
 
 /** 图鉴卡：像一页贴好的标本纸，图上、名在、字段成行。 */
 export function SpecimenCard({
@@ -23,8 +24,11 @@ export function SpecimenCard({
   const isDish = entry.category.slug === "dishes";
   const quality = isDish ? entry.facets?.["品质"] : "";
   const qualityCode = qualityCodeFromLabel(quality);
+  const ingredientFact = isDish
+    ? entry.facts?.find((fact) => fact.label === "食材配方")
+    : undefined;
   const visibleFacts = isDish
-    ? ["厨具", "烹饪时间", "食材配方"]
+    ? ["厨具", "烹饪时间", "体力恢复"]
         .map((label) => entry.facts?.find((fact) => fact.label === label))
         .filter((fact): fact is { label: string; value: string } => Boolean(fact))
     : (entry.facts?.slice(0, 3) ?? []);
@@ -86,6 +90,12 @@ export function SpecimenCard({
           <span>{entry.section.name}</span>
         </p>
         <p className="specimen__summary">{entry.summary}</p>
+
+        {ingredientFact ? (
+          <div className="specimen__recipe">
+            <IngredientChips text={ingredientFact.value} compact />
+          </div>
+        ) : null}
 
         {visibleFacts.length ? (
           <dl className="specimen__facts">

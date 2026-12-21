@@ -117,7 +117,7 @@ export function CatalogFilters({
         <input
           type="search"
           value={state.query}
-          placeholder="在本册中搜索名称 / 标签"
+          placeholder="在本册中搜索名称 / 编号 / 食材 / 标签"
           onChange={(event) => onChange({ query: event.target.value })}
         />
       </label>

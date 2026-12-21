@@ -284,6 +284,16 @@ def main() -> None:
         star_flavor = join_vals(p.get("星系风味"))
         ingredient_raw = first(p.get("食材配方"))
         ingredient_text, ingredients = format_ingredients(ingredient_raw)
+        if not ingredient_raw:
+            req_kind = "无烹饪配方"
+        elif "紫色" in ingredient_raw and "金色" in ingredient_raw:
+            req_kind = "含紫/金色指定"
+        elif "紫色" in ingredient_raw:
+            req_kind = "含紫色指定"
+        elif "金色" in ingredient_raw:
+            req_kind = "含金色指定"
+        else:
+            req_kind = "全稀有度通用"
         cook_time = first(p.get("烹饪时间"))
         cook_level = first(p.get("烹饪能力"))
         stamina = first(p.get("体力恢复"))
@@ -364,6 +374,7 @@ def main() -> None:
                 "调味": flavor or "待补",
                 "厨具": cookware or "待补",
                 "品质": rar_label,
+                "配方要求": req_kind,
             },
             "tags": clean_tags,
             "extra": {

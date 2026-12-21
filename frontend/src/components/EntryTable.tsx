@@ -8,6 +8,7 @@ import { entryPath } from "../lib/format";
 import type { CatalogConfig, TableColumn } from "../lib/catalog";
 import type { EntrySummary } from "../lib/types";
 import { CollectDot } from "./CollectControls";
+import { IngredientChips } from "./IngredientChips";
 
 export interface SortState {
   key: string;
@@ -90,15 +91,21 @@ export function EntryTable({
             )}
             {columns.map((column) => (
               <th scope="col" key={column.key} style={{ width: column.width }}>
-                <button
-                  type="button"
-                  className="entry-table__sort"
-                  onClick={() => onSort(column.key)}
-                  aria-label={`按${column.label}排序`}
-                >
-                  {column.label}
-                  <SortIcon state={sort ?? { key: "", direction: "asc" }} column={column.key} />
-                </button>
+                {column.kind === "ingredients" ? (
+                  <span className="entry-table__col-static" title="按「、」顺序列出全部食材槽位">
+                    {column.label}
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    className="entry-table__sort"
+                    onClick={() => onSort(column.key)}
+                    aria-label={`按${column.label}排序`}
+                  >
+                    {column.label}
+                    <SortIcon state={sort ?? { key: "", direction: "asc" }} column={column.key} />
+                  </button>
+                )}
               </th>
             ))}
             <th scope="col" className="entry-table__cell--group">
@@ -154,6 +161,17 @@ export function EntryTable({
               {columns.map((column) => {
                 const value = column.get(entry);
                 const pending = !value || value === EMPTY;
+                if (column.kind === "ingredients") {
+                  return (
+                    <td
+                      key={column.key}
+                      className="entry-table__cell--ingredients"
+                      title={value ?? undefined}
+                    >
+                      <IngredientChips text={value ?? ""} />
+                    </td>
+                  );
+                }
                 return (
                   <td
                     key={column.key}

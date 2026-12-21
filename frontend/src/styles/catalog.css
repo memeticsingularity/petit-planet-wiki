@@ -1669,3 +1669,188 @@
 .quality-text.q-白色 {
   color: var(--muted);
 }
+
+/* ==========================================================================
+   食材配方胶囊（区分全稀有度 / 类别任选 / 紫色 / 金色指定）与分页
+   ========================================================================== */
+.ing-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.ing-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 7px;
+  border: 1px solid #d8d2c2;
+  border-radius: 6px;
+  color: #4a4436;
+  background: #f5f1e6;
+  font-size: 10px;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+
+.ing-chip--category {
+  border-style: dashed;
+  border-color: #b6c9a4;
+  color: #4f6b3c;
+  background: #eef4e5;
+}
+
+.ing-chip--purple {
+  border-color: #d3bfda;
+  color: #7c4f8c;
+  background: #f1e6f5;
+  font-weight: 600;
+}
+
+.ing-chip--gold {
+  border-color: #e3c676;
+  color: #98700f;
+  background: #fbf1d2;
+  font-weight: 600;
+}
+
+.ing-chip__opt {
+  display: inline-flex;
+  align-items: center;
+}
+
+.ing-chip__or {
+  margin: 0 2px;
+  color: var(--apricot-deep);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.ing-chip__qty {
+  margin-left: 2px;
+  font-style: normal;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.ing-empty {
+  color: var(--faint);
+}
+
+.specimen__recipe {
+  padding: 4px 0 1px;
+}
+
+.specimen__recipe .ing-chip {
+  padding: 0 5px;
+  font-size: 9px;
+}
+
+.entry-table__cell--ingredients {
+  overflow: visible !important;
+  line-height: 1.6;
+  text-overflow: clip !important;
+  white-space: normal !important;
+}
+
+.entry-table__col-static {
+  color: var(--muted);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin: 14px 0 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 253, 248, 0.78);
+}
+
+.pagination__info {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.pagination__info b {
+  color: var(--ink-soft);
+}
+
+.pagination__size {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+
+.pagination__size select {
+  padding: 2px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--ink-soft);
+  background: var(--surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pagination__controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+}
+
+.pagination__nav,
+.pagination__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--ink-soft);
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pagination__nav {
+  border-color: var(--line);
+  background: var(--surface-soft);
+}
+
+.pagination__nav:hover:not(:disabled),
+.pagination__num:hover:not(.is-on) {
+  border-color: var(--apricot);
+  color: var(--apricot-deep);
+}
+
+.pagination__nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination__num.is-on {
+  color: #fff;
+  border-color: var(--apricot-deep);
+  background: var(--apricot);
+  font-weight: 700;
+}
+
+.pagination__ellipsis {
+  padding: 0 4px;
+  color: var(--faint);
+  font-size: 11px;
+}

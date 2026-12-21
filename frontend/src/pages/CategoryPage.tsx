@@ -20,6 +20,7 @@ import type { CollectView } from "../components/CollectControls";
 import { CollectionToc } from "../components/CollectionToc";
 import { EntryTable } from "../components/EntryTable";
 import type { SortState } from "../components/EntryTable";
+import { Pagination } from "../components/Pagination";
 import { SpecimenCard } from "../components/SpecimenCard";
 import { EmptyState, ErrorState, LoadingState } from "../components/States";
 import { useApiResource } from "../lib/useApiResource";
@@ -193,7 +194,10 @@ export function CategoryPage() {
   const [sort, setSort] = useState<SortState | null>(null);
   const [activeSection, setActiveSection] = useState("all");
   const [collectView, setCollectView] = useState<CollectView>("all");
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
   const sectionRefs = useRef(new Map<string, HTMLElement>());
+  const pendingSectionJump = useRef<string | null>(null);
   const collection = useCollection(slug);
   const isDishBook = slug === "dishes";
 
@@ -202,7 +206,12 @@ export function CategoryPage() {
     setSort(null);
     setActiveSection("all");
     setCollectView("all");
+    setPage(1);
   }, [slug]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [state, sort, pageSize]);
 
   const config = useMemo(
     () =>
@@ -213,7 +222,8 @@ export function CategoryPage() {
   );
 
   useEffect(() => {
-    setView(config.defaultView);
+    const requested = new URLSearchParams(window.location.search).get("view");
+    setView(requested === "table" || requested === "gallery" ? requested : config.defaultView);
   }, [config.defaultView]);
 
   const indexedEntries = useMemo<IndexedEntry[]>(
@@ -265,6 +275,37 @@ export function CategoryPage() {
     [data, filtered],
   );
 
+  const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const pagedEntries = useMemo(
+    () => sorted.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+    [sorted, currentPage, pageSize],
+  );
+  const pagedSections = useMemo(
+    () =>
+      sectionsWithEntries
+        .filter((section) => pagedEntries.some((entry) => entry.section.slug === section.slug))
+        .map((section) => ({
+          section,
+          entries: pagedEntries.filter((entry) => entry.section.slug === section.slug),
+        })),
+    [sectionsWithEntries, pagedEntries],
+  );
+
+  useEffect(() => {
+    if (!pendingSectionJump.current) return;
+    const slugToJump = pendingSectionJump.current;
+    pendingSectionJump.current = null;
+    window.requestAnimationFrame(() => {
+      const element = sectionRefs.current.get(slugToJump);
+      if (element) {
+        const top = element.getBoundingClientRect().top + window.scrollY - 118;
+        window.scrollTo({ top, behavior: "smooth" });
+        setActiveSection(slugToJump);
+      }
+    });
+  }, [currentPage, pagedEntries]);
+
   useEffect(() => {
     if (!data) return;
     const observer = new IntersectionObserver(
@@ -298,8 +339,15 @@ export function CategoryPage() {
       const top = element.getBoundingClientRect().top + window.scrollY - 118;
       window.scrollTo({ top, behavior: "smooth" });
       setActiveSection(sectionSlug);
+    } else {
+      // 分页后目标章节不在当前页：先翻到该章节第一条所在的页，渲染后再滚动
+      const firstIndex = sorted.findIndex((entry) => entry.section.slug === sectionSlug);
+      if (firstIndex >= 0) {
+        pendingSectionJump.current = sectionSlug;
+        setPage(Math.floor(firstIndex / pageSize) + 1);
+      }
     }
-  }, []);
+  }, [sorted, pageSize]);
 
   const pickFilter = (key: string, value: string) => {
     if (key === "section") {
@@ -417,10 +465,6 @@ export function CategoryPage() {
   const stubCount = data.entries.filter((entry) => entry.is_stub).length;
   const completeCount = data.entries.length - stubCount;
   const activeCount = countActiveFilters(state);
-  const shownSections =
-    state.section === "all"
-      ? sectionsWithEntries
-      : sectionsWithEntries.filter((section) => section.slug === state.section);
 
   let galleryIndex = 0;
 
@@ -638,7 +682,7 @@ export function CategoryPage() {
           ) : view === "table" ? (
             <section className="catalog-sheet" aria-label="条件表">
               <EntryTable
-                entries={sorted}
+                entries={pagedEntries}
                 config={config}
                 sort={sort}
                 onSort={sortBy}
@@ -653,10 +697,7 @@ export function CategoryPage() {
             </section>
           ) : (
             <div className="catalog-gallery">
-              {shownSections.map((section) => {
-                const sectionEntries = sorted.filter(
-                  (entry) => entry.section.slug === section.slug,
-                );
+              {pagedSections.map(({ section, entries: sectionEntries }) => {
                 const startIndex = galleryIndex;
                 galleryIndex += sectionEntries.length;
                 return (
@@ -702,6 +743,23 @@ export function CategoryPage() {
               })}
             </div>
           )}
+
+          {sorted.length ? (
+            <Pagination
+              page={currentPage}
+              pageSize={pageSize}
+              total={sorted.length}
+              onPageChange={(nextPage) => {
+                setPage(nextPage);
+                const target = document.querySelector(".catalog-toolbar");
+                if (target) {
+                  const top = target.getBoundingClientRect().top + window.scrollY - 96;
+                  window.scrollTo({ top, behavior: "smooth" });
+                }
+              }}
+              onPageSizeChange={setPageSize}
+            />
+          ) : null}
 
           <div className="page-end-note">
             <Sparkles size={15} />
