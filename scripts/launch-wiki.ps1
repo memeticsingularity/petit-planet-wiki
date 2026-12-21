@@ -1,4 +1,4 @@
-﻿# 启动万象手账：按需拉起后端 / 前端，然后打开默认浏览器。
+# 启动万象手账：按需拉起后端 / 前端，然后打开默认浏览器。
 # 桌面快捷方式会以隐藏窗口方式调用本脚本。
 param(
     [switch]$NoBrowser
@@ -10,8 +10,8 @@ $root = Split-Path -Parent $PSScriptRoot
 $backend = Join-Path $root "backend"
 $frontend = Join-Path $root "frontend"
 $python = Join-Path $backend ".venv\Scripts\python.exe"
-$siteUrl = "http://127.0.0.1:5173/"
-$healthUrl = "http://127.0.0.1:8000/api/v1/health"
+$siteUrl = "http://127.0.0.1:5206/"
+$healthUrl = "http://127.0.0.1:8207/api/v1/health"
 
 # 优先使用华为浏览器；找不到时退回系统默认浏览器。
 $huaweiBrowserCandidates = @(
@@ -91,7 +91,7 @@ try {
     if (-not (Test-Endpoint -Url $healthUrl)) {
         $apiLog = Join-Path $logDir "api-server.log"
         $apiCommand = '/d /s /c ""' + $python +
-            '" -m uvicorn app.main:app --host 127.0.0.1 --port 8000 >> "' +
+            '" -m uvicorn app.main:app --host 127.0.0.1 --port 8207 >> "' +
             $apiLog + '" 2>&1"'
         Start-HiddenProcess -FilePath $env:ComSpec -Arguments $apiCommand -WorkingDirectory $backend
 
@@ -107,7 +107,7 @@ try {
 
         $webLog = Join-Path $frontend ".dev-server.log"
         $webCommand = '/d /s /c ""' + $pnpm.Source +
-            '" dev --host 127.0.0.1 --port 5173 >> "' +
+            '" dev --host 127.0.0.1 --port 5206 >> "' +
             $webLog + '" 2>&1"'
         Start-HiddenProcess -FilePath $env:ComSpec -Arguments $webCommand -WorkingDirectory $frontend
 

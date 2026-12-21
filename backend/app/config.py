@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     # SQLite 数据库默认放在 backend/var/wiki.db，运行时目录不提交。
     database_url: str = f"sqlite:///{(BASE_DIR / 'var' / 'wiki.db').as_posix()}"
 
-    cors_origins: str = "http://127.0.0.1:5173,http://localhost:5173"
+    cors_origins: str = "http://127.0.0.1:5206,http://localhost:5206"
     seed_on_start: bool = True
 
     static_dir: Path = BASE_DIR / "app" / "static"

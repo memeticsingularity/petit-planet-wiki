@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowUpRight, Compass } from "lucide-react";
 import { LogoMark, Sparkle } from "../components/Brand";
 import { useDocumentTitle } from "../lib/hooks";
 
-const API_DOCS_URL = import.meta.env.VITE_API_DOCS_URL ?? "http://127.0.0.1:8000/docs";
+const API_DOCS_URL = import.meta.env.VITE_API_DOCS_URL ?? "http://127.0.0.1:8207/docs";
 
 export function AboutPage() {
   useDocumentTitle("关于与资料来源");

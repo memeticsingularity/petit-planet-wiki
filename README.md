@@ -51,14 +51,14 @@ cd backend
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m uvicorn app.main:app --reload --port 8000
+python -m uvicorn app.main:app --reload --port 8207
 ```
 
 首次启动会创建 `backend/var/wiki.db`，并从 `backend/app/data/seed.json` 导入内容。
 
-- Swagger UI：<http://127.0.0.1:8000/docs>
-- ReDoc：<http://127.0.0.1:8000/redoc>
-- OpenAPI JSON：<http://127.0.0.1:8000/api/v1/openapi.json>
+- Swagger UI：<http://127.0.0.1:8207/docs>
+- ReDoc：<http://127.0.0.1:8207/redoc>
+- OpenAPI JSON：<http://127.0.0.1:8207/api/v1/openapi.json>
 
 ### 2. 前端
 
@@ -68,8 +68,8 @@ pnpm install
 pnpm dev
 ```
 
-打开 <http://127.0.0.1:5173>。Vite 会把 `/api` 与 `/static` 代理到
-`http://127.0.0.1:8000`，因此不需要在前端写死后端地址。
+打开 <http://127.0.0.1:5206>。Vite 会把 `/api` 与 `/static` 代理到
+`http://127.0.0.1:8207`，因此不需要在前端写死后端地址。
 
 > 前端不内置业务数据，所有分类、条目与统计都从 API 读取。
 
@@ -82,7 +82,7 @@ pnpm dev
 ```
 
 它会按需启动后端与前端、等待服务就绪，然后优先用华为浏览器打开
-<http://127.0.0.1:5173/>；未安装华为浏览器时回退系统默认浏览器。若服务已在运行，
+<http://127.0.0.1:5206/>；未安装华为浏览器时回退系统默认浏览器。若服务已在运行，
 则直接打开页面，不重复启动。
 
 本机桌面快捷方式已创建为「星布谷地 · 万象手账」，图标使用游戏图标。快捷方式目标：
@@ -213,7 +213,7 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 | --- | --- | --- |
 | `PPW_DATABASE_URL` | `sqlite:///backend/var/wiki.db` | SQLAlchemy 数据库 URL |
 | `PPW_MEMORY_DIR` | `backend/var/memory` | 勾勾册等个人状态的本地 JSON 存储目录 |
-| `PPW_CORS_ORIGINS` | `http://127.0.0.1:5173,http://localhost:5173` | 允许的前端来源 |
+| `PPW_CORS_ORIGINS` | `http://127.0.0.1:5206,http://localhost:5206` | 允许的前端来源 |
 | `PPW_SEED_ON_START` | `true` | 空库时自动导入 |
 | `PPW_DEBUG` | `true` | 调试开关 |
 
@@ -223,7 +223,7 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 | --- | --- | --- |
 | `VITE_API_BASE_URL` | `/api/v1` | API 根路径 |
 | `VITE_ASSET_BASE_URL` | 空 | 静态资源根路径 |
-| `VITE_API_DOCS_URL` | `http://127.0.0.1:8000/docs` | 页脚接口文档链接 |
+| `VITE_API_DOCS_URL` | `http://127.0.0.1:8207/docs` | 页脚接口文档链接 |
 
 生产部署时可以让 Nginx 同域反向代理 `/api` 与 `/static`，也可以将前端静态产物与
 API 分域部署，再通过上述变量指向完整地址。

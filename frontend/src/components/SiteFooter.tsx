@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Heart } from "lucide-react";
 import { LogoMark } from "./Brand";
 
-const API_DOCS_URL = import.meta.env.VITE_API_DOCS_URL ?? "http://127.0.0.1:8000/docs";
+const API_DOCS_URL = import.meta.env.VITE_API_DOCS_URL ?? "http://127.0.0.1:8207/docs";
 
 export function SiteFooter() {
   return (
