@@ -33,6 +33,7 @@ import {
   buildCatalogConfig,
   countActiveFilters,
   emptyCatalogState,
+  searchScore,
 } from "../lib/catalog";
 import type { CatalogState, FilterDef, ViewMode } from "../lib/catalog";
 import type { EntrySummary, SectionSummary } from "../lib/types";
@@ -189,7 +190,10 @@ export function CategoryPage() {
   const category = data?.category;
   useDocumentTitle(category?.name ?? "图鉴分类");
 
-  const [state, setState] = useState<CatalogState>(emptyCatalogState);
+  const [state, setState] = useState<CatalogState>(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    return q ? { ...emptyCatalogState(), query: q } : emptyCatalogState();
+  });
   const [view, setView] = useState<ViewMode>("gallery");
   const [sort, setSort] = useState<SortState | null>(null);
   const [activeSection, setActiveSection] = useState("all");
@@ -202,7 +206,8 @@ export function CategoryPage() {
   const isDishBook = slug === "dishes";
 
   useEffect(() => {
-    setState(emptyCatalogState());
+    const q = new URLSearchParams(window.location.search).get("q");
+    setState(q ? { ...emptyCatalogState(), query: q } : emptyCatalogState());
     setSort(null);
     setActiveSection("all");
     setCollectView("all");
@@ -259,13 +264,18 @@ export function CategoryPage() {
     [filtered, collection],
   );
 
-  const sorted = useMemo(
-    () =>
-      [...filtered].sort((a, b) =>
-        compareEntries(a, b, sort, sectionOrder, groupOrder),
-      ),
-    [filtered, sort, sectionOrder, groupOrder],
-  );
+  const searchNeedle = state.query.trim().toLowerCase();
+  const sorted = useMemo(() => {
+    const list = [...filtered];
+    if (searchNeedle && !sort) {
+      // 有搜索词且未手动指定排序时，按相关度排列（菜名命中优先），同分保持原章节次序
+      return list
+        .map((entry, index) => ({ entry, index, score: searchScore(entry, searchNeedle) }))
+        .sort((a, b) => b.score - a.score || a.index - b.index)
+        .map(({ entry }) => entry);
+    }
+    return list.sort((a, b) => compareEntries(a, b, sort, sectionOrder, groupOrder));
+  }, [filtered, sort, sectionOrder, groupOrder, searchNeedle]);
 
   const sectionsWithEntries = useMemo(
     () =>
@@ -697,7 +707,40 @@ export function CategoryPage() {
             </section>
           ) : (
             <div className="catalog-gallery">
-              {pagedSections.map(({ section, entries: sectionEntries }) => {
+              {searchNeedle && !sort ? (
+                <section className="catalog-section">
+                  <header className="catalog-section__head">
+                    <div className="catalog-section__title">
+                      <div>
+                        <p className="eyebrow">SEARCH RESULTS</p>
+                        <h2>「{state.query.trim()}」的搜索结果</h2>
+                        <p>按相关度排序：菜名命中优先，食材与简介提及靠后</p>
+                      </div>
+                    </div>
+                    <div className="catalog-section__coverage">
+                      <span>{filtered.length} 条命中</span>
+                    </div>
+                  </header>
+                  <div className="specimen-grid">
+                    {pagedEntries.map((entry, index) => (
+                      <SpecimenCard
+                        entry={entry}
+                        index={index}
+                        key={entry.slug}
+                        collect={
+                          isDishBook
+                            ? {
+                                checked: collection.has(entry.slug),
+                                onToggle: () => collection.toggle(entry.slug),
+                              }
+                            : undefined
+                        }
+                      />
+                    ))}
+                  </div>
+                </section>
+              ) : (
+                pagedSections.map(({ section, entries: sectionEntries }) => {
                 const startIndex = galleryIndex;
                 galleryIndex += sectionEntries.length;
                 return (
@@ -740,7 +783,8 @@ export function CategoryPage() {
                     />
                   </section>
                 );
-              })}
+                })
+              )}
             </div>
           )}
 

@@ -274,6 +274,37 @@ export const emptyCatalogState = (): CatalogState => ({
   completeOnly: false,
 });
 
+/** 搜索相关度评分：菜名精确/前缀命中优先，简介描述命中靠后。0 表示不命中。 */
+export function searchScore(entry: EntrySummary, rawNeedle: string): number {
+  const needle = rawNeedle.trim().toLowerCase();
+  if (!needle) return 1;
+  const name = entry.name.toLowerCase();
+  if (name === needle) return 1000;
+  if (name.startsWith(needle)) return 800;
+  if (name.includes(needle)) return 600;
+  const numMatch = /^#?(?:no\.?)?(\d+)$/.exec(needle);
+  if (numMatch && entry.number && Number(entry.number) === Number(numMatch[1])) return 500;
+
+  const structured = [
+    ...entry.tags,
+    ...Object.values(entry.facets ?? {}),
+    ...(entry.facts ?? [])
+      .filter((fact) => fact.label === "食材配方" || fact.label === "标签")
+      .map((fact) => fact.value),
+  ].map((value) => value.toLowerCase());
+  if (structured.some((value) => value === needle)) return 320;
+  if (structured.some((value) => value.startsWith(needle))) return 260;
+  if (structured.some((value) => value.includes(needle))) return 200;
+
+  const loose = [
+    entry.summary,
+    ...(entry.facts ?? []).map((fact) => `${fact.label} ${fact.value}`),
+  ]
+    .join(" ")
+    .toLowerCase();
+  return loose.includes(needle) ? 100 : 0;
+}
+
 export function applyCatalogFilters(
   entries: EntrySummary[],
   state: CatalogState,
@@ -284,19 +315,7 @@ export function applyCatalogFilters(
     if (state.section !== "all" && entry.section.slug !== state.section) return false;
     if (state.rarity !== "all" && String(entry.rarity) !== state.rarity) return false;
     if (state.completeOnly && entry.is_stub) return false;
-    if (needle) {
-      const haystack = [
-        entry.name,
-        entry.number ? `no.${entry.number} #${Number(entry.number)} ${Number(entry.number)}` : "",
-        entry.summary,
-        entry.tags.join(" "),
-        Object.values(entry.facets ?? {}).join(" "),
-        (entry.facts ?? []).map((item) => `${item.label} ${item.value}`).join(" "),
-      ]
-        .join(" ")
-        .toLowerCase();
-      if (!haystack.includes(needle)) return false;
-    }
+    if (needle && searchScore(entry, needle) === 0) return false;
     for (const [key, value] of Object.entries(state.facets)) {
       if (!value) continue;
       const filter = filters.find((item) => item.key === key);
