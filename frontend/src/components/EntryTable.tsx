@@ -7,6 +7,7 @@ import { assetUrl } from "../lib/api";
 import { entryPath } from "../lib/format";
 import type { CatalogConfig, TableColumn } from "../lib/catalog";
 import type { EntrySummary } from "../lib/types";
+import { CollectDot } from "./CollectControls";
 
 export interface SortState {
   key: string;
@@ -52,13 +53,16 @@ export function EntryTable({
   config,
   sort,
   onSort,
+  collect,
 }: {
   entries: EntrySummary[];
   config: CatalogConfig;
   sort: SortState | null;
   onSort: (column: string) => void;
+  collect?: { has: (slug: string) => boolean; toggle: (slug: string) => void };
 }) {
   const columns: TableColumn[] = config.columns;
+  const showQuality = config.filters.some((filter) => filter.key === "quality");
 
   return (
     <div className="entry-table__scroll">
@@ -66,15 +70,24 @@ export function EntryTable({
         <caption className="sr-only">图鉴条目表格，可点击表头排序</caption>
         <thead>
           <tr>
+            {collect ? (
+              <th scope="col" className="entry-table__cell--ck" aria-label="收集状态" />
+            ) : null}
             <th scope="col" className="entry-table__cell--number" style={{ width: 50 }}>
               编号
             </th>
             <th scope="col" className="entry-table__cell--name" style={{ width: 208 }}>
               名称
             </th>
-            <th scope="col" className="entry-table__cell--rarity" style={{ width: 58 }}>
-              稀有度
-            </th>
+            {showQuality ? (
+              <th scope="col" className="entry-table__cell--rarity" style={{ width: 62 }}>
+                品质
+              </th>
+            ) : (
+              <th scope="col" className="entry-table__cell--rarity" style={{ width: 58 }}>
+                稀有度
+              </th>
+            )}
             {columns.map((column) => (
               <th scope="col" key={column.key} style={{ width: column.width }}>
                 <button
@@ -95,7 +108,21 @@ export function EntryTable({
         </thead>
         <tbody>
           {entries.map((entry) => (
-            <tr key={entry.slug} className={`entry-table__row accent-${entry.category.accent}`}>
+            <tr
+              key={entry.slug}
+              className={`entry-table__row accent-${entry.category.accent}${
+                collect?.has(entry.slug) ? " is-collected" : ""
+              }`}
+            >
+              {collect ? (
+                <td className="entry-table__cell--ck">
+                  <CollectDot
+                    checked={collect.has(entry.slug)}
+                    onToggle={() => collect.toggle(entry.slug)}
+                    label={entry.name}
+                  />
+                </td>
+              ) : null}
               <td className="entry-table__cell--number">
                 <span className="entry-table__no">{entry.number ? entry.number : "—"}</span>
               </td>
@@ -116,7 +143,13 @@ export function EntryTable({
                 </Link>
               </td>
               <td className="entry-table__cell--rarity">
-                <RarityMark value={entry.rarity} />
+                {showQuality ? (
+                  <span className={`quality-text q-${entry.facets?.["品质"] ?? "白色"}`}>
+                    {entry.facets?.["品质"] || "—"}
+                  </span>
+                ) : (
+                  <RarityMark value={entry.rarity} />
+                )}
               </td>
               {columns.map((column) => {
                 const value = column.get(entry);

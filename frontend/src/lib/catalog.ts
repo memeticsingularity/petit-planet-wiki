@@ -160,12 +160,23 @@ export function buildCatalogConfig(
   }
 
   if (categorySlug === "dishes") {
+    const QUALITY_ORDER = ["白色", "蓝色", "紫色", "金色", "奇迹"];
+    const qualityValues = entries.map((entry) => facet(entry, "品质")).filter(Boolean);
     return {
       defaultView: "gallery",
       cardLabel: "图鉴卡",
       tableLabel: "条件表",
       filters: [
-        ...baseFilters(),
+        { ...sectionFilter(), options: sectionOptions },
+        {
+          key: "quality",
+          label: "品质",
+          get: (entry) => facet(entry, "品质"),
+          options: QUALITY_ORDER.filter((q) => qualityValues.includes(q)).map((q) => ({
+            value: q,
+            label: q,
+          })),
+        },
         {
           key: "difficulty",
           label: "难度",
@@ -192,9 +203,10 @@ export function buildCatalogConfig(
         { key: "type", label: "类别", get: (entry) => entry.section.name },
         { key: "flavor", label: "调味", get: (entry) => facet(entry, "调味") },
         { key: "cookware", label: "厨具", get: (entry) => facet(entry, "厨具") },
+        { key: "time", label: "烹饪时间", get: (entry) => fact(entry, "烹饪时间") },
         { key: "stamina", label: "体力", get: (entry) => fact(entry, "体力") },
       ],
-      footnote: "菜肴数据来自 BWIKI 菜谱页；难度、调味与厨具可用于横向筛选。",
+      footnote: "菜肴数据已同步 BWIKI 食物模板；支持输入 085 或 #85 按图鉴编号精确查找。",
     };
   }
 
@@ -265,6 +277,7 @@ export function applyCatalogFilters(
     if (needle) {
       const haystack = [
         entry.name,
+        entry.number ? `no.${entry.number} #${Number(entry.number)} ${Number(entry.number)}` : "",
         entry.summary,
         entry.tags.join(" "),
         Object.values(entry.facets ?? {}).join(" "),

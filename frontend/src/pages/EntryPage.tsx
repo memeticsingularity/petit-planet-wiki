@@ -10,11 +10,19 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { CategoryIcon } from "../components/CategoryIcon";
+import { CollectToggle } from "../components/CollectControls";
+import {
+  DishDiscovery,
+  DishRecipeCard,
+  QualityBadge,
+  qualityCodeFromLabel,
+} from "../components/DishDetailBlocks";
 import { EntryCard } from "../components/EntryCard";
 import { RarityMark } from "../components/RarityMark";
 import { ErrorState, LoadingState } from "../components/States";
 import { useApiResource } from "../lib/useApiResource";
 import { useDocumentTitle } from "../lib/hooks";
+import { useCollection } from "../lib/collection";
 import { api, assetUrl } from "../lib/api";
 import { formatNumber } from "../lib/format";
 
@@ -24,6 +32,7 @@ export function EntryPage() {
     (signal) => api.entry(categorySlug, entrySlug, signal),
     [categorySlug, entrySlug],
   );
+  const collection = useCollection(categorySlug);
   const [imageFailed, setImageFailed] = useState(false);
   useDocumentTitle(data?.name ?? "图鉴条目");
 
@@ -53,6 +62,11 @@ export function EntryPage() {
   const sourceLabel = data.source.label ?? "玩家整理";
   const sourceNote = data.source.note ?? "";
   const capturedAt = data.source.captured_at?.replaceAll("-", ".") ?? "";
+  const isDish = data.category.slug === "dishes";
+  const dishExtra = isDish ? data.extra : undefined;
+  const visibleFacts = isDish
+    ? data.facts.filter((fact) => fact.label !== "食材配方")
+    : data.facts;
 
   return (
     <article className={`page page--detail accent-${data.category.accent}`}>
@@ -84,9 +98,16 @@ export function EntryPage() {
             </span>
           )}
           <div className="entry-showcase__badges">
-            <span className="badge badge--rarity">
-              <RarityMark value={data.rarity} />
-            </span>
+            {dishExtra?.rarity_label ? (
+              <QualityBadge
+                code={dishExtra.rarity_code ?? qualityCodeFromLabel(dishExtra.rarity_label)}
+                label={`${dishExtra.rarity_label}品质`}
+              />
+            ) : (
+              <span className="badge badge--rarity">
+                <RarityMark value={data.rarity} />
+              </span>
+            )}
             {data.is_new ? <span className="badge badge--new">新</span> : null}
             {data.is_stub ? <span className="badge badge--stub">资料待补</span> : null}
           </div>
@@ -104,13 +125,26 @@ export function EntryPage() {
           </p>
           <h1>{data.name}</h1>
 
-          {data.kind_label ? <span className="kind-pill kind-pill--large">{data.kind_label}</span> : null}
+          <div className="entry-detail__tags">
+            {data.kind_label ? <span className="kind-pill kind-pill--large">{data.kind_label}</span> : null}
+            {dishExtra?.rarity_label ? (
+              <QualityBadge
+                code={dishExtra.rarity_code ?? qualityCodeFromLabel(dishExtra.rarity_label)}
+                label={`品质 · ${dishExtra.rarity_label}`}
+              />
+            ) : null}
+            {dishExtra?.recipe?.score ? (
+              <span className="kind-pill kind-pill--large">
+                万象收藏积分 +{dishExtra.recipe.score}
+              </span>
+            ) : null}
+          </div>
 
           <p className="entry-detail__summary">{data.summary}</p>
 
-          {data.facts.length ? (
-            <dl className="fact-grid">
-              {data.facts.map((fact) => (
+          {visibleFacts.length ? (
+            <dl className={`fact-grid${isDish ? " fact-grid--dish" : ""}`}>
+              {visibleFacts.map((fact) => (
                 <div className="fact" key={`${fact.label}-${fact.value}`}>
                   <dt>{fact.label}</dt>
                   <dd>{fact.value}</dd>
@@ -137,18 +171,39 @@ export function EntryPage() {
               <ArrowUpRight size={14} />
             </Link>
           </div>
+
+          {isDish ? (
+            <CollectToggle
+              checked={collection.has(data.slug)}
+              onToggle={() => collection.toggle(data.slug)}
+              collectedCount={collection.count}
+            />
+          ) : null}
         </div>
       </section>
 
       <div className="entry-detail__body">
-        <section className="entry-description">
-          <p className="eyebrow">
-            <Quote size={14} />
-            FIELD DESCRIPTION
-          </p>
-          <h2>图鉴描述</h2>
-          <blockquote>{data.description || "这一页的描述还没有写完。"}</blockquote>
-        </section>
+        <div className="entry-detail__main-col">
+          {dishExtra?.discovery ? <DishDiscovery text={dishExtra.discovery} /> : null}
+
+          <section className="entry-description">
+            <p className="eyebrow">
+              <Quote size={14} />
+              FIELD DESCRIPTION
+            </p>
+            <h2>图鉴描述</h2>
+            <blockquote>{data.description || "这一页的描述还没有写完。"}</blockquote>
+          </section>
+
+          {dishExtra ? (
+            <DishRecipeCard
+              categorySlug={data.category.slug}
+              dishName={data.name}
+              image={data.image}
+              extra={dishExtra}
+            />
+          ) : null}
+        </div>
 
         <aside className="entry-aside">
           <div className="entry-aside__block">

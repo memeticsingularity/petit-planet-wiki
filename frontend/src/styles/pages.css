@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    首页
    ========================================================================== */
 .page.home-page {
@@ -1622,4 +1622,281 @@
   align-items: center;
   gap: 24px;
   margin-top: 28px;
+}
+
+/* ==========================================================================
+   菜品详情页：品质标签、勾勾册联动开关、烹饪配方卡与首次探索
+   ========================================================================== */
+.entry-detail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.fact-grid--dish .fact dd {
+  overflow: visible;
+  line-height: 1.6;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.collect-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 20px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: rgba(255, 253, 248, 0.72);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.collect-toggle.is-on {
+  border-color: color-mix(in srgb, var(--fern) 52%, transparent);
+  background: var(--fern-soft);
+}
+
+.collect-toggle__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.collect-toggle__box {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  flex: none;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  color: transparent;
+  background: var(--surface);
+  transition: all 0.18s ease;
+}
+
+.collect-toggle__btn:hover .collect-toggle__box {
+  border-color: var(--fern);
+}
+
+.collect-toggle.is-on .collect-toggle__box {
+  color: #fff;
+  border-color: var(--fern-deep);
+  background: var(--fern);
+}
+
+.collect-toggle__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.collect-toggle__copy strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.collect-toggle__copy small {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.collect-toggle__stat {
+  color: var(--ink-soft);
+  font-size: 11.5px;
+}
+
+.collect-toggle__stat b {
+  color: var(--fern-deep);
+  font-size: 14px;
+}
+
+.entry-detail__main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.dish-discovery {
+  padding: 14px 18px;
+  border: 1px solid #eadfbe;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffaf0, #f8efdb);
+}
+
+.dish-discovery__label {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  color: #8c6520;
+  background: #f2e3bd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.dish-discovery p {
+  color: #6b5638;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.85;
+  white-space: pre-line;
+}
+
+.dish-recipe {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.dish-recipe__head {
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.dish-recipe__head h2 {
+  margin: 6px 0 0;
+  font-size: 1.35rem;
+}
+
+.dish-recipe__ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dish-recipe__ing-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dish-recipe__plus {
+  color: var(--faint);
+  font-weight: 600;
+}
+
+.dish-recipe__ing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 1px solid #cfd8e3;
+  border-radius: 7px;
+  color: #34405a;
+  background: #f2f6fb;
+  font-size: 12px;
+}
+
+.dish-recipe__ing i {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.dish-recipe__any {
+  padding: 0 5px;
+  border-radius: 4px;
+  color: #7a6a4c;
+  background: #efe3c8;
+  font-size: 9.5px;
+  line-height: 1.6;
+}
+
+.dish-recipe__arrow {
+  display: block;
+  margin: 7px 0;
+  color: #b0a892;
+}
+
+.dish-recipe__step {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dish-recipe__utensil {
+  padding: 5px 14px;
+  border: 1px solid #e8d9b5;
+  border-radius: 7px;
+  color: #7a5a1e;
+  background: #fdf6e3;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.dish-recipe__meta {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.dish-recipe__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.dish-recipe__output {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dish-recipe__output img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.dish-recipe__output strong {
+  color: #4b3eae;
+  font-size: 15px;
+}
+
+.dish-recipe__yield {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.dish-recipe__upgrade {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: #7c5e85;
+  background: #f0e7f3;
+  font-size: 11.5px;
+  text-decoration: none;
+}
+
+.dish-recipe__upgrade:hover {
+  background: #e4d3eb;
 }

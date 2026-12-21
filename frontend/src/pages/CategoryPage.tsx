@@ -15,6 +15,8 @@ import {
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { CategoryIcon } from "../components/CategoryIcon";
 import { CatalogFilters } from "../components/CatalogFilters";
+import { CollectionBar } from "../components/CollectControls";
+import type { CollectView } from "../components/CollectControls";
 import { CollectionToc } from "../components/CollectionToc";
 import { EntryTable } from "../components/EntryTable";
 import type { SortState } from "../components/EntryTable";
@@ -22,6 +24,7 @@ import { SpecimenCard } from "../components/SpecimenCard";
 import { EmptyState, ErrorState, LoadingState } from "../components/States";
 import { useApiResource } from "../lib/useApiResource";
 import { useDocumentTitle } from "../lib/hooks";
+import { useCollection } from "../lib/collection";
 import { api } from "../lib/api";
 import { formatNumber, percent } from "../lib/format";
 import {
@@ -89,10 +92,12 @@ function SectionGroups({
   section,
   entries,
   startIndex,
+  collect,
 }: {
   section: SectionSummary;
   entries: IndexedEntry[];
   startIndex: number;
+  collect?: { has: (slug: string) => boolean; toggle: (slug: string) => void };
 }) {
   const grouped = new Map<string, IndexedEntry[]>();
   section.groups.forEach((group) => grouped.set(group.slug, []));
@@ -132,7 +137,16 @@ function SectionGroups({
             </header>
             <div className="specimen-grid">
               {groupEntries.map((entry, index) => (
-                <SpecimenCard entry={entry} index={offset + index} key={entry.slug} />
+                <SpecimenCard
+                  entry={entry}
+                  index={offset + index}
+                  key={entry.slug}
+                  collect={
+                    collect
+                      ? { checked: collect.has(entry.slug), onToggle: () => collect.toggle(entry.slug) }
+                      : undefined
+                  }
+                />
               ))}
             </div>
           </div>
@@ -147,7 +161,16 @@ function SectionGroups({
           </header>
           <div className="specimen-grid">
             {ungrouped.map((entry, index) => (
-              <SpecimenCard entry={entry} index={runningIndex + index} key={entry.slug} />
+              <SpecimenCard
+                entry={entry}
+                index={runningIndex + index}
+                key={entry.slug}
+                collect={
+                  collect
+                    ? { checked: collect.has(entry.slug), onToggle: () => collect.toggle(entry.slug) }
+                    : undefined
+                }
+              />
             ))}
           </div>
         </div>
@@ -169,12 +192,16 @@ export function CategoryPage() {
   const [view, setView] = useState<ViewMode>("gallery");
   const [sort, setSort] = useState<SortState | null>(null);
   const [activeSection, setActiveSection] = useState("all");
+  const [collectView, setCollectView] = useState<CollectView>("all");
   const sectionRefs = useRef(new Map<string, HTMLElement>());
+  const collection = useCollection(slug);
+  const isDishBook = slug === "dishes";
 
   useEffect(() => {
     setState(emptyCatalogState());
     setSort(null);
     setActiveSection("all");
+    setCollectView("all");
   }, [slug]);
 
   const config = useMemo(
@@ -210,9 +237,16 @@ export function CategoryPage() {
     return map;
   }, [data]);
 
-  const filtered = useMemo(
-    () => applyCatalogFilters(indexedEntries, state, config.filters) as IndexedEntry[],
-    [indexedEntries, state, config.filters],
+  const filtered = useMemo(() => {
+    const matched = applyCatalogFilters(indexedEntries, state, config.filters) as IndexedEntry[];
+    if (!isDishBook || collectView === "all") return matched;
+    const wantDone = collectView === "done";
+    return matched.filter((entry) => collection.has(entry.slug) === wantDone);
+  }, [indexedEntries, state, config.filters, isDishBook, collectView, collection]);
+
+  const filteredDone = useMemo(
+    () => filtered.filter((entry) => collection.has(entry.slug)).length,
+    [filtered, collection],
   );
 
   const sorted = useMemo(
@@ -565,6 +599,32 @@ export function CategoryPage() {
               : "卡片可点开详情；带「待补」的条目，名称与外观已确认，数值仍在校对。"}
           </p>
 
+          {isDishBook ? (
+            <CollectionBar
+              view={collectView}
+              onViewChange={setCollectView}
+              done={collection.count}
+              total={data.entries.length}
+              filteredCount={filtered.length}
+              filteredDone={filteredDone}
+              onCheckFiltered={() =>
+                collection.setMany(
+                  filtered.map((entry) => entry.slug),
+                  true,
+                )
+              }
+              onUncheckFiltered={() =>
+                collection.setMany(
+                  filtered.map((entry) => entry.slug),
+                  false,
+                )
+              }
+              onClear={() => {
+                if (window.confirm("确定清空菜肴勾勾册的全部收集记录？")) collection.clear();
+              }}
+            />
+          ) : null}
+
           {!filtered.length ? (
             <EmptyState
               title="没有符合这些条件的条目"
@@ -577,7 +637,13 @@ export function CategoryPage() {
             />
           ) : view === "table" ? (
             <section className="catalog-sheet" aria-label="条件表">
-              <EntryTable entries={sorted} config={config} sort={sort} onSort={sortBy} />
+              <EntryTable
+                entries={sorted}
+                config={config}
+                sort={sort}
+                onSort={sortBy}
+                collect={isDishBook ? collection : undefined}
+              />
               <footer className="catalog-sheet__foot">
                 <span>
                   <Check size={12} /> 表格中的「待补」表示游戏内尚未确认，不是空值占位。
@@ -629,6 +695,7 @@ export function CategoryPage() {
                       section={section}
                       entries={sectionEntries}
                       startIndex={startIndex}
+                      collect={isDishBook ? collection : undefined}
                     />
                   </section>
                 );

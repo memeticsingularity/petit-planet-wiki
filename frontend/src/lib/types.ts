@@ -78,8 +78,36 @@ export interface EntrySummary {
 export interface EntryDetail extends EntrySummary {
   description: string;
   facts: Fact[];
+  /** 菜肴扩展资料：BWIKI 品质、配方流程、升阶目标与首次探索。 */
+  extra?: DishExtra;
   source: Record<string, string>;
   related: EntrySummary[];
+}
+
+export interface DishIngredient {
+  name: string;
+  qty: string;
+  any_rarity?: boolean;
+}
+
+export interface DishExtra {
+  rarity_code?: number;
+  rarity_label?: string;
+  discovery?: string;
+  recipe?: {
+    cookware?: string;
+    time?: string;
+    level?: number;
+    stamina?: number;
+    ingredients?: DishIngredient[];
+    upgrade?: string;
+    upgrade_slug?: string;
+    flavor?: string;
+    tags?: string[];
+    price?: number;
+    recipe_price?: number;
+    score?: number;
+  };
 }
 
 export interface SiteMeta {
