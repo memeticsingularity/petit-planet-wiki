@@ -109,7 +109,39 @@ def test_openapi_and_meta(client: TestClient) -> None:
     schema = client.get("/api/v1/openapi.json")
     assert schema.status_code == 200
     assert "/api/v1/collections/{slug}" in schema.json()["paths"]
+    assert "/api/v1/state/collections/{list_name}" in schema.json()["paths"]
 
     meta = client.get("/api/v1/meta")
     assert meta.status_code == 200
     assert meta.json()["game"] == "星布谷地"
+
+
+def test_collection_memory_persistence(client: TestClient) -> None:
+    initial = client.get("/api/v1/state/collections")
+    assert initial.status_code == 200
+    assert initial.json()["storage_file"].endswith("memory/collections.json")
+
+    patched = client.patch(
+        "/api/v1/state/collections/dishes",
+        json={"add": ["su-cui-jia-he", "he-xia-mi-mai-nai", "su-cui-jia-he"], "remove": []},
+    )
+    assert patched.status_code == 200
+    assert patched.json()["slugs"] == ["he-xia-mi-mai-nai", "su-cui-jia-he"]
+
+    removed = client.patch(
+        "/api/v1/state/collections/dishes",
+        json={"add": [], "remove": ["he-xia-mi-mai-nai"]},
+    )
+    assert removed.json()["slugs"] == ["su-cui-jia-he"]
+
+    # 再次读取：模拟刷新页面 / 换浏览器后从项目目录恢复
+    restored = client.get("/api/v1/state/collections/dishes")
+    assert restored.status_code == 200
+    assert restored.json()["slugs"] == ["su-cui-jia-he"]
+
+    invalid = client.patch("/api/v1/state/collections/dishes", json={"add": ["  "]})
+    assert invalid.status_code == 422
+
+    cleared = client.delete("/api/v1/state/collections/dishes")
+    assert cleared.status_code == 200
+    assert cleared.json()["slugs"] == []

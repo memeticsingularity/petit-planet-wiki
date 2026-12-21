@@ -30,6 +30,8 @@ class Settings(BaseSettings):
 
     static_dir: Path = BASE_DIR / "app" / "static"
     seed_file: Path = BASE_DIR / "app" / "data" / "seed.json"
+    # 本地记忆目录：存放勾勾册等需要跨会话保留的个人状态（独立于图鉴库）
+    memory_dir: Path = BASE_DIR / "var" / "memory"
     content_updated_at: str = "2026-12-11"
 
     model_config = SettingsConfigDict(

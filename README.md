@@ -13,12 +13,13 @@
 - [x] 项目骨架、Git LFS、忽略规则与开发文档
 - [x] 分类 → 章节 → 分组 → 条目的数据模型
 - [x] 725 条图鉴数据（植物 215 / 生物 335 / 菜肴 175，来自 BWIKI 全量导入）
-- [x] 只读 API、筛选、搜索、Swagger / ReDoc / OpenAPI
+- [x] 图鉴只读 API + 勾勾册状态读写 API、筛选、搜索、Swagger / ReDoc / OpenAPI
 - [x] 首页、万象收藏总览、分类页、条目详情、搜索页、关于页
 - [x] 678 张条目图（初始截图 + BWIKI 图标），42 条缺图回退分类图标
 - [x] 分类页改版：顶部全量筛选条 + 左侧本册目录，卡片 / 条件表双视图
 - [x] 结构化筛选字段（生物五项出没条件、植物获取方式 / 成熟周期、菜肴难度 / 调味）
 - [x] 菜肴同步 BWIKI 新版「食物」模板（编号 / 品质 / 食材配方 / 烹饪参数 / 升阶 / 首次探索），列表与详情页勾勾册实时联动
+- [x] 勾勾册持久化到项目本地记忆目录 `backend/var/memory/collections.json`（换浏览器不丢，重建图鉴库不影响，断连自动暂存补写）
 - [ ] 家具 / 服饰 / 杂物分册
 - [ ] 部分隐藏菜谱的难度、效果与售价校对
 - [ ] 移动端适配（当前只做 PC Web）
@@ -112,7 +113,7 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 .
 ├─ backend/
 │  ├─ app/
-│  │  ├─ api/                    # health / collections / entries / search / meta
+│  │  ├─ api/                    # health / collections / entries / search / meta / state
 │  │  ├─ data/seed.json          # 图鉴内容源文件（单一事实源）
 │  │  ├─ static/images/entries/  # 678 张条目图（Git LFS）
 │  │  ├─ config.py               # 环境配置（PPW_ 前缀）
@@ -121,9 +122,10 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 │  │  ├─ schemas.py              # API 响应模型
 │  │  ├─ services.py             # 查询与 ORM → Schema 转换
 │  │  ├─ seed.py                 # 幂等导入 / 重置
+│  │  ├─ state_store.py          # 本地记忆目录 JSON 读写（原子替换 + 写锁）
 │  │  └─ main.py                 # FastAPI 应用入口
-│  ├─ tests/                     # 10 个接口测试
-│  └─ var/                       # SQLite 运行时数据（忽略提交）
+│  ├─ tests/                     # 12 个接口测试
+│  └─ var/                       # SQLite 与本地记忆目录 memory/（忽略提交）
 ├─ frontend/
 │  ├─ public/images/             # 首页主视觉（Git LFS）
 │  └─ src/
@@ -210,6 +212,7 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
 | `PPW_DATABASE_URL` | `sqlite:///backend/var/wiki.db` | SQLAlchemy 数据库 URL |
+| `PPW_MEMORY_DIR` | `backend/var/memory` | 勾勾册等个人状态的本地 JSON 存储目录 |
 | `PPW_CORS_ORIGINS` | `http://127.0.0.1:5173,http://localhost:5173` | 允许的前端来源 |
 | `PPW_SEED_ON_START` | `true` | 空库时自动导入 |
 | `PPW_DEBUG` | `true` | 调试开关 |

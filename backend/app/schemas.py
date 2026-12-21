@@ -130,3 +130,26 @@ class HealthResponse(BaseModel):
     version: str
     database: str
     entry_count: int
+
+
+class CollectionsStateResponse(BaseModel):
+    """本地勾勾册全量快照。"""
+
+    lists: dict[str, list[str]] = Field(default_factory=dict)
+    updated_at: str | None = None
+    storage_file: str = Field(description="项目内持久化文件相对路径")
+
+
+class CollectionListResponse(BaseModel):
+    list_name: str
+    slugs: list[str] = Field(default_factory=list)
+    updated_at: str | None = None
+
+
+class CollectionListPut(BaseModel):
+    slugs: list[str] = Field(default_factory=list, max_length=5000)
+
+
+class CollectionListPatch(BaseModel):
+    add: list[str] = Field(default_factory=list, max_length=500)
+    remove: list[str] = Field(default_factory=list, max_length=500)

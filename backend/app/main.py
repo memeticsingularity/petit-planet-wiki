@@ -24,6 +24,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     """启动时建表、准备静态目录，并在空库时导入种子内容。"""
 
     settings.static_dir.mkdir(parents=True, exist_ok=True)
+    settings.memory_dir.mkdir(parents=True, exist_ok=True)
     Base.metadata.create_all(bind=engine)
     ensure_columns()
     if settings.seed_on_start:
@@ -38,11 +39,11 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
-        description=(
-            "《星布谷地》万象收藏图鉴的只读 API。\n\n"
-            "数据层级：分类 → 章节 → 分组 → 条目。"
-            "内容源为 `backend/app/data/seed.json`，接口版本前缀 `/api/v1`。"
-        ),
+    description=(
+        "《星布谷地》万象收藏图鉴 API。\n\n"
+        "图鉴层级：分类 → 章节 → 分组 → 条目，内容源为 `backend/app/data/seed.json`；"
+        "勾勾册等个人状态通过 `/state/collections` 持久化到本地记忆目录。"
+    ),
         openapi_url="/api/v1/openapi.json",
         docs_url="/docs",
         redoc_url="/redoc",
@@ -55,7 +56,7 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
         allow_credentials=False,
-        allow_methods=["GET", "OPTIONS"],
+        allow_methods=["GET", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["*"],
     )
 

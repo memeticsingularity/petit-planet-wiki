@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "星布谷地 · 万象手账 API",
-    "description": "《星布谷地》万象收藏图鉴的只读 API。\n\n数据层级：分类 → 章节 → 分组 → 条目。内容源为 `backend/app/data/seed.json`，接口版本前缀 `/api/v1`。",
+    "description": "《星布谷地》万象收藏图鉴 API。\n\n图鉴层级：分类 → 章节 → 分组 → 条目，内容源为 `backend/app/data/seed.json`；勾勾册等个人状态通过 `/state/collections` 持久化到本地记忆目录。",
     "contact": {
       "name": "万象手账资料组"
     },
@@ -394,6 +394,215 @@
           }
         }
       }
+    },
+    "/api/v1/state/collections": {
+      "get": {
+        "tags": [
+          "state"
+        ],
+        "summary": "读取全部勾勾册记录",
+        "description": "从项目本地记忆目录读取所有分册的已收集条目 slug 列表。",
+        "operationId": "get_collections_api_v1_state_collections_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionsStateResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/state/collections/{list_name}": {
+      "get": {
+        "tags": [
+          "state"
+        ],
+        "summary": "读取指定分册的勾勾册",
+        "operationId": "get_collection_list_api_v1_state_collections__list_name__get",
+        "parameters": [
+          {
+            "name": "list_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "title": "List Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "state"
+        ],
+        "summary": "增量勾选或取消条目",
+        "description": "服务端原子合并 `add` / `remove`，避免覆盖其他标签页或设备刚写入的记录。",
+        "operationId": "patch_collection_list_api_v1_state_collections__list_name__patch",
+        "parameters": [
+          {
+            "name": "list_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "title": "List Name"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectionListPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "state"
+        ],
+        "summary": "全量覆盖指定分册的勾勾册",
+        "operationId": "put_collection_list_api_v1_state_collections__list_name__put",
+        "parameters": [
+          {
+            "name": "list_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "title": "List Name"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CollectionListPut"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "state"
+        ],
+        "summary": "清空指定分册的勾勾册",
+        "operationId": "clear_collection_list_api_v1_state_collections__list_name__delete",
+        "parameters": [
+          {
+            "name": "list_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "title": "List Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectionListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -529,6 +738,73 @@
         ],
         "title": "CategorySummary"
       },
+      "CollectionListPatch": {
+        "properties": {
+          "add": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Add"
+          },
+          "remove": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Remove"
+          }
+        },
+        "type": "object",
+        "title": "CollectionListPatch"
+      },
+      "CollectionListPut": {
+        "properties": {
+          "slugs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Slugs"
+          }
+        },
+        "type": "object",
+        "title": "CollectionListPut"
+      },
+      "CollectionListResponse": {
+        "properties": {
+          "list_name": {
+            "type": "string",
+            "title": "List Name"
+          },
+          "slugs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Slugs"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "list_name"
+        ],
+        "title": "CollectionListResponse"
+      },
       "CollectionOverview": {
         "properties": {
           "categories": {
@@ -548,6 +824,42 @@
           "meta"
         ],
         "title": "CollectionOverview"
+      },
+      "CollectionsStateResponse": {
+        "properties": {
+          "lists": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Lists"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "storage_file": {
+            "type": "string",
+            "title": "Storage File",
+            "description": "项目内持久化文件相对路径"
+          }
+        },
+        "type": "object",
+        "required": [
+          "storage_file"
+        ],
+        "title": "CollectionsStateResponse",
+        "description": "本地勾勾册全量快照。"
       },
       "EntryDetail": {
         "properties": {
@@ -659,6 +971,12 @@
             "type": "string",
             "title": "Description",
             "default": ""
+          },
+          "extra": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Extra",
+            "description": "菜肴配方、升阶与首次探索等扩展资料"
           },
           "source": {
             "additionalProperties": true,

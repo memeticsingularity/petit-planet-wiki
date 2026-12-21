@@ -1547,6 +1547,27 @@
   font-weight: 700;
 }
 
+.collect-bar__store {
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: var(--fern-deep);
+  background: var(--fern-soft);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.collect-bar__store.is-saving,
+.collect-bar__store.is-loading {
+  color: #8c6a1c;
+  background: var(--honey-soft);
+}
+
+.collect-bar__store.is-offline {
+  color: #9c5a44;
+  background: var(--berry-soft);
+}
+
 .collect-bar__num {
   color: var(--ink-soft);
   font-size: 12px;

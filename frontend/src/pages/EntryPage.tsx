@@ -177,6 +177,7 @@ export function EntryPage() {
               checked={collection.has(data.slug)}
               onToggle={() => collection.toggle(data.slug)}
               collectedCount={collection.count}
+              syncStatus={collection.status}
             />
           ) : null}
         </div>

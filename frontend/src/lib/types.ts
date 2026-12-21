@@ -151,3 +151,17 @@ export interface HealthResponse {
   database: string;
   entry_count: number;
 }
+
+export interface CollectionsStateResponse {
+  lists: Record<string, string[]>;
+  updated_at: string | null;
+  storage_file: string;
+}
+
+export interface CollectionListResponse {
+  list_name: string;
+  slugs: string[];
+  updated_at: string | null;
+}
+
+export type SyncStatus = "loading" | "saving" | "saved" | "offline";

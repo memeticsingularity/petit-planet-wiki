@@ -1,7 +1,22 @@
 import { Check, CheckCheck, CircleDashed, Eraser, ListChecks } from "lucide-react";
 import type { MouseEvent } from "react";
+import type { SyncStatus } from "../lib/types";
 
 export type CollectView = "all" | "todo" | "done";
+
+const STORE_HINT: Record<SyncStatus, string> = {
+  loading: "与菜肴分册列表实时联动 · 正在读取项目本地目录…",
+  saving: "与菜肴分册列表实时联动 · 正在写入项目本地目录…",
+  saved: "与菜肴分册列表实时联动 · 已持久化到项目本地目录",
+  offline: "后端未连接：改动暂存当前浏览器，恢复后自动写入项目目录",
+};
+
+const STORE_SHORT: Record<SyncStatus, string> = {
+  loading: "读取中…",
+  saving: "保存中…",
+  saved: "已存本地目录",
+  offline: "离线暂存",
+};
 
 /** 列表卡片 / 表格行右上角的圆形勾选钮；阻止冒泡，避免触发卡片跳转。 */
 export function CollectDot({
@@ -42,11 +57,13 @@ export function CollectToggle({
   onToggle,
   collectedCount,
   totalCount,
+  syncStatus = "saved",
 }: {
   checked: boolean;
   onToggle: () => void;
   collectedCount: number;
   totalCount?: number;
+  syncStatus?: SyncStatus;
 }) {
   return (
     <div className={`collect-toggle${checked ? " is-on" : ""}`}>
@@ -62,7 +79,7 @@ export function CollectToggle({
         </span>
         <span className="collect-toggle__copy">
           <strong>{checked ? "已收入勾勾册" : "标记为已收集"}</strong>
-          <small>与菜肴分册列表实时联动，记录保存在当前浏览器</small>
+          <small>{STORE_HINT[syncStatus]}</small>
         </span>
       </button>
       <span className="collect-toggle__stat">
@@ -91,6 +108,7 @@ export function CollectionBar({
   onCheckFiltered,
   onUncheckFiltered,
   onClear,
+  syncStatus = "saved",
 }: {
   view: CollectView;
   onViewChange: (view: CollectView) => void;
@@ -101,6 +119,7 @@ export function CollectionBar({
   onCheckFiltered: () => void;
   onUncheckFiltered: () => void;
   onClear: () => void;
+  syncStatus?: SyncStatus;
 }) {
   const pct = total ? Math.floor((done * 1000) / total) / 10 : 0;
   const filtered = filteredCount !== total;
@@ -109,6 +128,7 @@ export function CollectionBar({
       <div className="collect-bar__summary">
         <span className="collect-bar__title">
           <ListChecks size={15} /> 勾勾册
+          <i className={`collect-bar__store is-${syncStatus}`}>{STORE_SHORT[syncStatus]}</i>
         </span>
         <span className="collect-bar__num">
           已收集 <b>{done}</b> / {total}（{pct}%），还差 <b>{total - done}</b> 个

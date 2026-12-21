@@ -1,13 +1,13 @@
 # API 文档目录
 
-《星布谷地 · 万象手账》的只读 HTTP API。一个接口一份文档，本页是总目录与通用约定。
+《星布谷地 · 万象手账》的 HTTP API（图鉴只读 + 勾勾册本地状态读写）。一个接口一份文档，本页是总目录与通用约定。
 
 - **Base URL（开发）**：`http://127.0.0.1:8000`
 - **API 前缀**：`/api/v1`
 - **交互式文档**：Swagger UI `/docs`、ReDoc `/redoc`
 - **机器可读规范**：[openapi.json](../openapi.json)
 - **编码**：UTF-8
-- **鉴权**：公开只读，无需鉴权
+- **鉴权**：本机使用，无需鉴权；图鉴接口只读，勾勾册状态接口支持读写
 
 > 前端开发服务器会把 `/api` 与 `/static` 代理到后端，所以也可以从
 > `http://127.0.0.1:5173/api/v1/...` 访问。
@@ -23,6 +23,7 @@
 | 05 | GET | `/api/v1/entries/{category_slug}/{entry_slug}` | [条目详情](05-entry-detail.md) | 设定、来源与相关条目 |
 | 06 | GET | `/api/v1/search` | [搜索图鉴](06-search.md) | 名称、简介、描述模糊搜索 |
 | 07 | GET | `/api/v1/meta` | [站点元信息](07-meta.md) | 内容版本、数量与免责声明 |
+| 08 | GET / PATCH / PUT / DELETE | `/api/v1/state/collections` | [勾勾册状态读写](08-state-collections.md) | 持久化到项目本地记忆目录 `backend/var/memory/` |
 
 ## 通用约定
 

@@ -6,7 +6,9 @@
  */
 import type {
   CategoryDetail,
+  CollectionListResponse,
   CollectionOverview,
+  CollectionsStateResponse,
   EntryDetail,
   EntryList,
   SearchResponse,
@@ -26,12 +28,23 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, signal?: AbortSignal): Promise<T> {
+interface RequestOptions {
+  signal?: AbortSignal;
+  method?: "GET" | "PUT" | "PATCH" | "DELETE";
+  body?: unknown;
+}
+
+async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${API_ROOT}${path}`, {
-      headers: { Accept: "application/json" },
-      signal,
+      method: options.method ?? "GET",
+      headers: {
+        Accept: "application/json",
+        ...(options.body !== undefined ? { "Content-Type": "application/json" } : {}),
+      },
+      body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+      signal: options.signal,
     });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {
@@ -63,22 +76,43 @@ export function assetUrl(path: string | null | undefined): string {
 
 export const api = {
   collections: (signal?: AbortSignal) =>
-    request<CollectionOverview>("/collections", signal),
+    request<CollectionOverview>("/collections", { signal }),
   category: (slug: string, signal?: AbortSignal) =>
-    request<CategoryDetail>(`/collections/${encodeURIComponent(slug)}`, signal),
+    request<CategoryDetail>(`/collections/${encodeURIComponent(slug)}`, { signal }),
   entry: (categorySlug: string, entrySlug: string, signal?: AbortSignal) =>
     request<EntryDetail>(
       `/entries/${encodeURIComponent(categorySlug)}/${encodeURIComponent(entrySlug)}`,
-      signal,
+      { signal },
     ),
   entries: (params: Record<string, string | number | undefined>, signal?: AbortSignal) => {
     const search = new URLSearchParams();
     Object.entries(params).forEach(([key, value]) => {
       if (value !== undefined && value !== "") search.set(key, String(value));
     });
-    return request<EntryList>(`/entries?${search.toString()}`, signal);
+    return request<EntryList>(`/entries?${search.toString()}`, { signal });
   },
   search: (query: string, signal?: AbortSignal) =>
-    request<SearchResponse>(`/search?q=${encodeURIComponent(query)}&limit=20`, signal),
-  meta: (signal?: AbortSignal) => request<SiteMeta>("/meta", signal),
+    request<SearchResponse>(`/search?q=${encodeURIComponent(query)}&limit=20`, { signal }),
+  meta: (signal?: AbortSignal) => request<SiteMeta>("/meta", { signal }),
+  collectionsState: (signal?: AbortSignal) =>
+    request<CollectionsStateResponse>("/state/collections", { signal }),
+  patchCollection: (
+    category: string,
+    delta: { add: string[]; remove: string[] },
+    signal?: AbortSignal,
+  ) =>
+    request<CollectionListResponse>(
+      `/state/collections/${encodeURIComponent(category)}`,
+      { method: "PATCH", body: delta, signal },
+    ),
+  putCollection: (category: string, slugs: string[], signal?: AbortSignal) =>
+    request<CollectionListResponse>(
+      `/state/collections/${encodeURIComponent(category)}`,
+      { method: "PUT", body: { slugs }, signal },
+    ),
+  clearCollection: (category: string, signal?: AbortSignal) =>
+    request<CollectionListResponse>(
+      `/state/collections/${encodeURIComponent(category)}`,
+      { method: "DELETE", signal },
+    ),
 };

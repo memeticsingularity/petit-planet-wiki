@@ -676,6 +676,7 @@ export function CategoryPage() {
               onClear={() => {
                 if (window.confirm("确定清空菜肴勾勾册的全部收集记录？")) collection.clear();
               }}
+              syncStatus={collection.status}
             />
           ) : null}
 
