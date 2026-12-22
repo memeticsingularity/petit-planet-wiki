@@ -13,14 +13,13 @@ $python = Join-Path $backend ".venv\Scripts\python.exe"
 $siteUrl = "http://127.0.0.1:5206/"
 $healthUrl = "http://127.0.0.1:8207/api/v1/health"
 
-# 优先使用华为浏览器；找不到时退回系统默认浏览器。
-$huaweiBrowserCandidates = @(
-    "D:\Program Files\Huawei\Browser\HuaweiBrowser.exe",
-    (Join-Path $env:ProgramFiles "Huawei\Browser\HuaweiBrowser.exe"),
-    (Join-Path ${env:ProgramFiles(x86)} "Huawei\Browser\HuaweiBrowser.exe"),
-    (Join-Path $env:LOCALAPPDATA "Huawei\Browser\HuaweiBrowser.exe")
+# 优先使用 Edge；找不到时退回系统默认浏览器。
+$edgeBrowserCandidates = @(
+    (Join-Path ${env:ProgramFiles(x86)} "Microsoft\Edge\Application\msedge.exe"),
+    (Join-Path $env:ProgramFiles "Microsoft\Edge\Application\msedge.exe"),
+    (Join-Path $env:LOCALAPPDATA "Microsoft\Edge\Application\msedge.exe")
 )
-$huaweiBrowser = $huaweiBrowserCandidates |
+$edgeBrowser = $edgeBrowserCandidates |
     Where-Object { $_ -and (Test-Path -LiteralPath $_) } |
     Select-Object -First 1
 
@@ -117,15 +116,15 @@ try {
     }
 
     if (-not $NoBrowser) {
-        if ($huaweiBrowser) {
+        if ($edgeBrowser) {
             $browserInfo = New-Object System.Diagnostics.ProcessStartInfo
-            $browserInfo.FileName = $huaweiBrowser
+            $browserInfo.FileName = $edgeBrowser
             $browserInfo.Arguments = $siteUrl
             $browserInfo.UseShellExecute = $true
             [System.Diagnostics.Process]::Start($browserInfo) | Out-Null
         }
         else {
-            # 没有安装华为浏览器时不要让快捷方式失效，退回默认浏览器。
+            # 没有安装 Edge 时不要让快捷方式失效，退回默认浏览器。
             Start-Process $siteUrl
         }
     }
